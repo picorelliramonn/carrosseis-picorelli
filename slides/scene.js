@@ -44,6 +44,12 @@
     r.style.opacity = f(E.bump(t, t0, dur), 4);
   };
 
+  // Zoom da foto de fundo: 1,00 → 1,03 → 1,00 entre 0 e "end" (derivada nula nas pontas).
+  S.photo = (t, end) => {
+    const img = document.querySelector(".photo img");
+    if (img) img.style.transform = `scale(${f(1 + 0.03 * E.bump(t, 0, end), 5)})`;
+  };
+
   // Mistura de cores hex (u: 0..1).
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   S.mix = (a, b, u) => {
@@ -77,7 +83,8 @@
   S.boot = (seek) => {
     S.corners();
     window.seek = seek;
-    window.ready = document.fonts.ready.then(() => { seek(0); return true; });
+    const imgs = Array.from(document.images).map((i) => (i.complete ? i.decode().catch(() => {}) : new Promise((r) => { i.onload = i.onerror = r; }).then(() => i.decode().catch(() => {}))));
+    window.ready = Promise.all([document.fonts.ready, ...imgs]).then(() => { seek(0); return true; });
     seek(0);
   };
 

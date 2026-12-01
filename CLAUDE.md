@@ -30,6 +30,13 @@ Vídeos curtos para carrossel do Instagram feitos **sem Remotion**: HTML/JS puro
 - Palavras entre [colchetes] no roteiro = faixa verde-oliva com hastes.
 - Proibido: neon, degradê linear de tela cheia, texto gradiente, brilho/glow em caixa, explosão de partículas e @ na arte.
 - Rodapé discreto no canto inferior esquerdo: "PICORELLI ASSESSORIA ESPORTIVA" sobre uma linha fina.
+- Sem numeração de slide na arte (nada de "02 / 07" ou similar).
+
+## Fotos de fundo
+- Foto do slide XX fica em `fotos/foto-XX.jpg` (HEIC/outros formatos: converter para JPG ~1440px de largura com `pillow-heif`).
+- Aplicar com `<div class="photo"><img src="../fotos/foto-XX.jpg" style="object-position: …"><i class="veil"></i></div>` logo após `<body>` e `S.photo(t, fim)` no `seek`.
+- `object-fit: cover`, posição escolhida para não cortar rostos; película escura uniforme `rgba(11, 11, 12, 0.72)`.
+- Zoom suave em loop 1,00 → 1,03 → 1,00, terminando antes dos últimos 0,8s.
 
 ## Estrutura
 - `slides/slide-XX.html` — cena de cada slide (usa `slides/engine.js`).
