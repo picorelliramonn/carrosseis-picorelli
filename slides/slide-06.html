@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Slide 06 — A turma sai do asfalto</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .title { top: 196px; font-size: 86px; }
+  .row { position: absolute; left: 72px; width: 936px; height: 170px; border-bottom: 1px solid var(--line); }
+  .row .card { left: 0; top: 14px; width: 142px; height: 142px; }
+  .row .card svg { left: -1px; top: -1px; }
+  .row .num { position: absolute; left: 180px; top: 42px; font: 600 22px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--ill); }
+  .row .txt { position: absolute; left: 180px; top: 78px; width: 740px; font: 600 38px/1.2 "InterText", sans-serif; color: var(--fg); letter-spacing: -0.01em; }
+  #r1 { top: 470px; } #r2 { top: 660px; } #r3 { top: 850px; }
+  #base { top: 1076px; width: 800px; }
+</style>
+</head>
+<body>
+  <div class="kicker"><span class="tick"></span>06 / 07</div>
+
+  <h1 class="title">
+    <span class="line">A turma também</span>
+    <span class="line">sai do <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">asfalto.</span></span></span>
+  </h1>
+
+  <div class="row" id="r1">
+    <div class="card"><svg width="144" height="144" viewBox="0 0 144 144">
+      <path class="s" d="M18 112 L54 62 L70 82 L92 46 L126 112"/>
+      <path class="s acc" d="M42 112 C 62 106, 58 96, 72 92 S 86 74, 92 52" stroke-dasharray="5 6"/>
+      <path id="trace" class="s" d="M42 112 C 62 106, 58 96, 72 92 S 86 74, 92 52" style="stroke-width:3.5"/>
+      <g id="summit"><line class="s" x1="92" y1="46" x2="92" y2="22"/><path class="fa" d="M92 22 H112 L106 29 L112 36 H92 Z"/></g>
+      <line class="s dim thin" x1="12" y1="120" x2="132" y2="120"/>
+    </svg></div>
+    <div class="num">01</div><div class="txt">Trilhas com o Picorelli Adventure</div>
+  </div>
+
+  <div class="row" id="r2">
+    <div class="card"><svg width="144" height="144" viewBox="0 0 144 144">
+      <g id="kb">
+        <path class="s" d="M54 66 C 50 34, 94 34, 90 66"/>
+        <circle class="s" cx="72" cy="88" r="28"/>
+        <line class="s acc" x1="56" y1="88" x2="88" y2="88"/>
+      </g>
+      <g id="ground"><line class="s" x1="34" y1="120" x2="110" y2="120"/><line class="s dim thin" x1="22" y1="128" x2="40" y2="128"/><line class="s dim thin" x1="104" y1="128" x2="122" y2="128"/></g>
+    </svg></div>
+    <div class="num">02</div><div class="txt">Corrida e força no Hybrid Training</div>
+  </div>
+
+  <div class="row" id="r3">
+    <div class="card"><svg width="144" height="144" viewBox="0 0 144 144">
+      <circle class="s" cx="72" cy="72" r="46"/>
+      <circle class="s dim thin" cx="72" cy="72" r="36"/>
+      <g class="s thin"><line x1="72" y1="26" x2="72" y2="34"/><line x1="72" y1="110" x2="72" y2="118"/><line x1="26" y1="72" x2="34" y2="72"/><line x1="110" y1="72" x2="118" y2="72"/></g>
+      <g id="needle"><path class="fa" d="M72 42 L80 72 L64 72 Z"/><path class="s" d="M64 72 L72 102 L80 72"/></g>
+      <circle class="ff" cx="72" cy="72" r="4"/>
+    </svg></div>
+    <div class="num">03</div><div class="txt">Todo mês, um desafio novo ao ar livre</div>
+  </div>
+
+  <p class="p" id="base">Outro jeito de evoluir com a <b>mesma turma.</b></p>
+
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f;
+  const NEEDLE = 32; // ângulo de repouso
+
+  function seek(t) {
+    S.titleLines(t, 0, -20);
+    S.bands(t, [B]);
+
+    // Cascata: linhas pisam nas batidas 2, 3 e 4 (1,0 / 1,5 / 2,0s).
+    ["r1", "r2", "r3"].forEach((id, i) => S.kick(S.$(id), t, 1.0 + i * B, 14, { axis: "x", dur: 0.8, squash: 0 }));
+
+    // 01 Trilha: traço sobe a trilha e a bandeira crava no cume (2,0s).
+    S.tracer(S.$("trace"), t, 1.0, 1.0, 26);
+    const sk = E.kick(t, 2.0, 0.7, -8, 0.10);
+    S.g(S.$("summit"), { y: sk.y, sx: sk.sx, sy: sk.sy, ox: 92, oy: 46 });
+
+    // 02 Kettlebell: sobe e desce com peso, impacto na batida 6 (3,0s).
+    const lift = -24 * (E.ease.outCubic(E.prog(t, 2.4, 0.35)) - E.ease.inOutCubic(E.prog(t, 2.75, 0.25)) * 1);
+    const fall = E.prog(t, 2.75, 0.25);
+    const kbY = t < 2.75 ? lift : -24 * (1 - fall * fall);      // queda com gravidade
+    const imp = E.kick(t, 3.0, 0.7, 4, 0.16);
+    S.g(S.$("kb"), { y: kbY + imp.y, sx: imp.sx, sy: imp.sy, ox: 72, oy: 116 });
+    const gs = 1 + 0.25 * E.bump(t, 3.0, 0.4);
+    S.g(S.$("ground"), { sx: gs, ox: 72, oy: 120 });
+
+    // 03 Bússola: agulha gira e trava na batida 8 (4,0s), com leve balanço.
+    const spin = 360 * 2 * E.ease.inOutCubic(E.prog(t, 3.0, 1.0));
+    const lock = E.spring(t, 4.0, 0.8, 26);
+    S.g(S.$("needle"), { r: NEEDLE + (spin % 360) + lock, ox: 72, oy: 72 });
+
+    S.kick(S.$("base"), t, 4.0, -8, { dur: 0.8, squash: 0.01 });
+    S.footer(t, 1.0, 3.6);
+  }
+  S.boot(seek);
+</script>
+</body>
+</html>

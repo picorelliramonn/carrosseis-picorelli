@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Slide 02 — O treino começa antes</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .title { top: 196px; font-size: 86px; }
+  #txt { top: 516px; width: 920px; font-size: 35px; }
+  .ill-card { top: 650px; width: 296px; height: 278px; }
+  .ill-card svg { left: -1px; top: -1px; }
+  .ill-card .cap { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; }
+  #c1 { left: 72px; } #c2 { left: 392px; } #c3 { left: 712px; }
+  #tip { left: 72px; top: 958px; width: 936px; height: 168px; }
+  #tip svg { left: 34px; top: 22px; }
+  #tip .p { left: 168px; top: 37px; width: 720px; font-size: 34px; color: var(--fg2); }
+</style>
+</head>
+<body>
+  <div class="kicker"><span class="tick"></span>02 / 07</div>
+
+  <h1 class="title">
+    <span class="line">O treino começa</span>
+    <span class="line">antes da</span>
+    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">corrida.</span></span></span>
+  </h1>
+
+  <p class="p" id="txt">Chega, guarda suas coisas, <span id="w-cafe">toma café</span> e <span id="w-crea">creatina</span>, <span id="w-sol">vê o sol nascer</span> e coloca o papo em dia.</p>
+
+  <!-- 1. Sol nascendo -->
+  <div class="card ill-card" id="c1">
+    <svg width="296" height="210" viewBox="0 0 296 210">
+      <defs><clipPath id="sky"><rect x="0" y="0" width="296" height="150"/></clipPath></defs>
+      <g id="rays"></g>
+      <g clip-path="url(#sky)"><g id="sun">
+        <circle class="s" cx="148" cy="150" r="46"/>
+        <circle class="s acc" cx="148" cy="150" r="30"/>
+      </g></g>
+      <line class="s" x1="34" y1="150" x2="262" y2="150"/>
+      <line class="s dim thin" x1="78" y1="168" x2="218" y2="168"/>
+      <line class="s dim thin" x1="118" y1="184" x2="178" y2="184"/>
+    </svg>
+    <div class="cap" id="cap1">Nascer do sol</div>
+  </div>
+
+  <!-- 2. Café -->
+  <div class="card ill-card" id="c2">
+    <svg width="296" height="210" viewBox="0 0 296 210">
+      <g id="steam">
+        <path class="s thin" id="st1" d="M128 100 C 118 88, 138 78, 128 66 S 118 46, 128 34" stroke-dasharray="12 10"/>
+        <path class="s thin acc" id="st2" d="M148 96 C 138 84, 158 72, 148 58 S 138 38, 148 24" stroke-dasharray="12 10"/>
+        <path class="s thin" id="st3" d="M168 100 C 158 88, 178 78, 168 66 S 158 46, 168 34" stroke-dasharray="12 10"/>
+      </g>
+      <g id="cup">
+        <path class="s" d="M104 112 H192 L184 176 Q183 182 177 182 H119 Q113 182 112 176 Z"/>
+        <path class="s" d="M190 126 H200 A16 16 0 0 1 200 158 H186"/>
+        <line class="s acc" x1="110" y1="128" x2="186" y2="128"/>
+        <line class="s" x1="88" y1="194" x2="208" y2="194"/>
+      </g>
+    </svg>
+    <div class="cap" id="cap2">Café</div>
+  </div>
+
+  <!-- 3. Creatina -->
+  <div class="card ill-card" id="c3">
+    <svg width="296" height="210" viewBox="0 0 296 210">
+      <g transform="translate(150 128) scale(1.25) translate(-170 -128)">
+      <g id="scoop">
+        <path class="s" d="M150 62 H194 V86 A8 8 0 0 1 186 94 H158 A8 8 0 0 1 150 86 Z"/>
+        <line class="s" x1="150" y1="72" x2="92" y2="64"/>
+        <g id="heap"><rect class="fa" x="160" y="56" width="6" height="6"/><rect class="ff" x="168" y="54" width="6" height="6"/><rect class="fa" x="176" y="56" width="6" height="6"/><rect class="ff" x="184" y="58" width="5" height="5"/></g>
+      </g>
+      <g id="drops"></g>
+      <g id="pile"></g>
+      <path class="s" d="M160 128 L164 186 H204 L208 128"/>
+      <line class="s dim thin" x1="110" y1="196" x2="250" y2="196"/>
+      </g>
+    </svg>
+    <div class="cap" id="cap3">Creatina</div>
+  </div>
+
+  <!-- Card inferior -->
+  <div class="card" id="tip">
+    <svg width="100" height="124" viewBox="0 0 100 124" id="board">
+      <rect class="s" x="16" y="16" width="68" height="96" rx="4"/>
+      <rect class="s acc" x="34" y="8" width="32" height="15" rx="3"/>
+      <line class="s dim thin" x1="30" y1="42" x2="70" y2="42"/>
+      <line class="s dim thin" x1="30" y1="54" x2="60" y2="54"/>
+      <g id="check"><path class="s" style="stroke-width:4" d="M33 82 L44 93 L67 68"/></g>
+    </svg>
+    <p class="p" id="tiptxt"><b>Dúvida na planilha?</b> O treinador ajusta com você antes da largada.</p>
+  </div>
+
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f;
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+
+  // Raios curtos do sol (metade superior)
+  const rays = [];
+  for (let i = 0; i < 7; i++) {
+    const a = Math.PI + (Math.PI * (i + 0.5)) / 7;
+    rays.push({ a, n: mk(S.$("rays"), "line", { class: "s" + (i % 3 === 1 ? " acc" : "") }) });
+  }
+  // Pilha de pó (posições fixas)
+  const pileRows = [[5, 180], [4, 174], [3, 168], [2, 162]];
+  pileRows.forEach(([n, y], r) => { for (let i = 0; i < n; i++) mk(S.$("pile"), "rect", { class: (i + r) % 2 ? "fa" : "ff", x: 184 - n * 3 + i * 6, y, width: 5, height: 5 }); });
+  // Partículas que caem (posições fixas, sem aleatoriedade)
+  const dropSpec = [[-6, 0], [2, 0.05], [8, 0.1], [-2, 0.14], [5, 0.19], [-8, 0.24]];
+  const drops = dropSpec.map(([dx, delay], i) => ({ dx, delay, n: mk(S.$("drops"), "rect", { class: i % 2 ? "fa" : "ff", width: 5, height: 5, x: 0, y: 0 }) }));
+  const LIP = { x: 183, y: 107 }; const FLOOR = 158;
+
+  function seek(t) {
+    S.titleLines(t, 0, -20);
+    S.bands(t, [2 * B]);
+
+    // 1. Sol: afunda rápido e nasce com peso (ultrapassa e assenta); raios expandem na batida 4 (2,0s).
+    const sink = 62 * E.ease.inOutCubic(E.prog(t, 0.6, 0.35));
+    const rise = 1 - E.outBack(E.prog(t, 1.0, 1.0), 1.3);
+    const sy = t < 1.0 ? sink : 62 * rise;
+    S.g(S.$("sun"), { y: sy });
+    const k = 1 - E.clamp(sy / 62, -0.2, 1);
+    const pop = 1 + 0.45 * E.bump(t, 2.0, 0.5);
+    rays.forEach(({ a, n }) => {
+      const r0 = 58 + sy, r1 = r0 + 16 * k * pop;
+      n.setAttribute("x1", f(148 + Math.cos(a) * r0)); n.setAttribute("y1", f(150 + Math.sin(a) * r0));
+      n.setAttribute("x2", f(148 + Math.cos(a) * r1)); n.setAttribute("y2", f(150 + Math.sin(a) * r1));
+      n.style.opacity = f(E.clamp(k, 0, 1), 4);
+    });
+    S.word(S.$("w-sol"), t, 1.0, 0.8);
+    S.word(S.$("cap1"), t, 1.0, 0.8);
+
+    // 2. Café: vapor sobe em curva (4 períodos inteiros); xícara pisa na batida 5 (2,5s).
+    ["st1", "st2", "st3"].forEach((id, i) => S.scroll(S.$(id), t, 0.5, 4.0, 22, 4 + i % 2, -1));
+    const ck = E.kick(t, 2.5, 0.8, -10, 0.05);
+    S.g(S.$("cup"), { y: ck.y, sx: ck.sx, sy: ck.sy, ox: 148, oy: 194 });
+    S.word(S.$("w-cafe"), t, 2.5, 0.3);
+    S.word(S.$("cap2"), t, 2.5, 0.3);
+
+    // 3. Creatina: scoop inclina até a batida 6 (3,0s); pó cai com gravidade e bate na batida 7 (3,5s).
+    const tilt = 38 * (E.ease.inOutCubic(E.prog(t, 2.7, 0.3)) - E.ease.inOutCubic(E.prog(t, 3.35, 0.45))) + E.spring(t, 3.8, 0.7, 10);
+    S.g(S.$("scoop"), { r: tilt, ox: 120, oy: 68 });
+    S.$("heap").style.opacity = f(1 - E.prog(t, 3.0, 0.25) + E.ease.inOutCubic(E.prog(t, 4.0, 0.6)), 4);
+    drops.forEach(({ dx, delay, n }) => {
+      const t0 = 3.0 + delay * 0.4, u = E.prog(t, t0, 0.5 - delay * 0.4);
+      const live = t > t0 && t < 3.62;
+      const y = LIP.y + (FLOOR - LIP.y) * u * u;              // gravidade
+      n.setAttribute("x", f(LIP.x + dx * u - 2.5)); n.setAttribute("y", f(y));
+      n.style.opacity = live ? f(1 - E.prog(t, 3.5, 0.12), 4) : "0";
+    });
+    const pk = E.kick(t, 3.5, 0.8, 6, 0.10);
+    S.g(S.$("pile"), { y: pk.y, sx: pk.sx, sy: pk.sy, ox: 184, oy: 186 });
+    S.word(S.$("w-crea"), t, 3.0, 0.6);
+    S.word(S.$("cap3"), t, 3.0, 0.6);
+
+    // Card inferior: check sai e entra com estalo na batida 8 (4,0s); prancheta pisa junto.
+    const out = E.ease.inOutCubic(E.prog(t, 3.65, 0.25));
+    const inn = E.outBack(E.prog(t, 4.0, 0.35), 2.2);
+    const cs = 1 - 0.45 * out + 0.45 * inn;
+    S.g(S.$("check"), { sx: cs, sy: cs, ox: 50, oy: 80 });
+    S.$("check").style.opacity = f(1 - out + inn, 4);
+    S.kick(S.$("tip"), t, 4.0, -8, { dur: 0.8, squash: 0.012 });
+
+    S.footer(t, 1.0, 3.6);
+  }
+  S.boot(seek);
+</script>
+</body>
+</html>

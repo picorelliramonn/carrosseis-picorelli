@@ -48,5 +48,20 @@
     return s * s;
   }
 
-  window.Engine = { BPM, BEAT, clamp, lerp, ease, prog, spring, springVel, kick, bump };
+  // Pulso com platô: sobe (up s), segura (hold s), desce (down s). 0 fora do intervalo.
+  function pulse(t, t0, hold, up = 0.25, down = 0.35) {
+    const a = ease.inOutCubic(prog(t, t0, up));
+    const b = ease.inOutCubic(prog(t, t0 + up + hold, down));
+    return a * (1 - b);
+  }
+
+  // Ease-out com leve ultrapassagem (peso ao assentar). Exato em 0 e 1.
+  function outBack(u, s = 1.6) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    const c3 = s + 1;
+    return 1 + c3 * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2);
+  }
+
+  window.Engine = { BPM, BEAT, clamp, lerp, ease, prog, spring, springVel, kick, bump, pulse, outBack };
 })();

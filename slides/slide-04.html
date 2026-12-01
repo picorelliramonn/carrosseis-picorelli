@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Slide 04 — Vai em qual ritmo hoje?</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .title { top: 196px; font-size: 104px; }
+  .title .line + .line { margin-top: 22px; }
+  #track { left: 72px; top: 496px; }
+  .blk { position: absolute; left: 72px; width: 900px; padding-left: 34px; }
+  .blk .bar { position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: var(--fg); transform-origin: 50% 0%; }
+  .blk .cap { display: block; margin-bottom: 14px; }
+  .blk .p { position: static; }
+  #b1 { top: 806px; } #b2 { top: 980px; }
+</style>
+</head>
+<body>
+  <div class="kicker"><span class="tick"></span>04 / 07</div>
+
+  <h1 class="title">
+    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">Vai em qual</span></span></span>
+    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">ritmo hoje?</span></span></span>
+  </h1>
+
+  <svg id="track" width="936" height="250" viewBox="0 0 936 250">
+    <line class="s" x1="0" y1="60" x2="936" y2="60"/>
+    <line class="s dim" x1="0" y1="130" x2="936" y2="130"/>
+    <line class="s" x1="0" y1="200" x2="936" y2="200"/>
+    <line id="lane1" class="s thin dim" x1="0" y1="95" x2="936" y2="95" stroke-dasharray="18 22"/>
+    <line id="lane2" class="s thin dim" x1="0" y1="165" x2="936" y2="165" stroke-dasharray="18 22"/>
+    <g id="ticks"></g>
+    <line id="link" class="s acc" x1="0" y1="95" x2="0" y2="165" stroke-dasharray="4 6"/>
+    <g id="r1"><line class="s" x1="-90" y1="0" x2="-18" y2="0" style="opacity:.55"/><line class="s thin" x1="-62" y1="-8" x2="-24" y2="-8" style="opacity:.3"/><circle class="ff" r="11"/><text class="svgt" x="22" y="6" style="fill:#F5F5F5">VOCÊ</text></g>
+    <g id="r2"><line class="s acc" x1="-90" y1="0" x2="-18" y2="0" style="opacity:.7"/><line class="s acc thin" x1="-62" y1="8" x2="-24" y2="8" style="opacity:.4"/><circle class="fa" r="11"/><text class="svgt" x="22" y="6">TURMA</text></g>
+  </svg>
+
+  <div class="blk" id="b1"><i class="bar"></i><span class="cap">01 · Primeiros km</span><p class="p">Você chega sem conhecer ninguém e <b>encontra companhia</b> nos primeiros km.</p></div>
+  <div class="blk" id="b2"><i class="bar"></i><span class="cap">02 · Depois</span><p class="p">Da corrida pra resenha, logo já tem alguém te chamando pro <b>longão de sábado.</b></p></div>
+
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f;
+  const NS = "http://www.w3.org/2000/svg";
+  for (let i = 0; i <= 12; i++) {
+    const l = document.createElementNS(NS, "line");
+    const x = 36 + i * 72;
+    Object.entries({ class: "s thin dim", x1: x, x2: x, y1: 214, y2: i % 4 === 0 ? 232 : 222 }).forEach(([k, v]) => l.setAttribute(k, v));
+    S.$("ticks").appendChild(l);
+  }
+
+  const REST = 600;            // juntos, lado a lado
+  // Separação inicial e aproximação passo a passo nas batidas 3–6 (1,5s → 3,0s).
+  function pos(t) {
+    const apart = E.ease.inOutCubic(E.prog(t, 0.4, 0.6));          // você fica pra trás, a turma segue
+    let back = 360 * apart, ahead = 90 * apart;
+    for (let k = 0; k < 4; k++) back -= 90 * E.ease.inOutCubic(E.prog(t, 1.25 + k * B, 0.25)); // passos na batida
+    ahead -= 90 * E.ease.inOutSine(E.prog(t, 1.5, 1.5));
+    return { x1: REST - back, x2: REST + ahead };
+  }
+
+  function seek(t) {
+    S.titleLines(t, 0, -22);
+    S.bands(t, [0, B]);
+
+    const { x1, x2 } = pos(t);
+    // Passada: pequeno quique com impacto em cada batida, só durante a corrida.
+    const env = E.bump(t, 0.4, 4.2);
+    const hop = (ph) => -6 * Math.abs(Math.sin(Math.PI * (t + ph) / B)) * env;
+    const sq = (ph) => 1 - 0.18 * (1 - Math.abs(Math.sin(Math.PI * (t + ph) / B))) * env;
+    S.g(S.$("r1"), { x: x1, y: 95 + hop(0), sx: 1 / Math.sqrt(sq(0)), sy: sq(0) });
+    S.g(S.$("r2"), { x: x2, y: 165 + hop(0.25), sx: 1 / Math.sqrt(sq(0.25)), sy: sq(0.25) });
+
+    // Ligação entre os dois aparece quando estão lado a lado.
+    const gap = Math.abs(x2 - x1);
+    const L = S.$("link");
+    L.setAttribute("x1", f(x1)); L.setAttribute("x2", f(x2));
+    L.style.opacity = f(E.clamp(1 - gap / 60), 4);
+
+    // Faixas da pista rolam (períodos inteiros → fim igual ao início).
+    S.scroll(S.$("lane1"), t, 0.4, 4.2, 40, 9, 1);
+    S.scroll(S.$("lane2"), t, 0.4, 4.2, 40, 9, 1);
+
+    // Blocos: 01 pisa quando você chega sozinho; 02 quando vocês se juntam.
+    S.kick(S.$("b1"), t, 1.0, 12, { axis: "x", dur: 0.8, squash: 0 });
+    S.kick(S.$("b2"), t, 3.0, 12, { axis: "x", dur: 0.8, squash: 0 });
+    S.$$(".blk .bar").forEach((b, i) => (b.style.transform = `scaleY(${f(1 - 0.5 * E.bump(t, i ? 3.0 : 1.0, 0.6), 5)})`));
+
+    S.footer(t, 1.0, 3.6);
+  }
+  S.boot(seek);
+</script>
+</body>
+</html>

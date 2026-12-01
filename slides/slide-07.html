@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Slide 07 — Só falta você</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .title { top: 196px; font-size: 100px; }
+  #sub { top: 440px; width: 860px; }
+  #strip { position: absolute; left: 72px; top: 556px; width: 936px; height: 230px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; }
+  .it { position: relative; flex: 1; height: 100%; }
+  .it svg { left: 50%; top: 34px; margin-left: -44px; }
+  .it .cap { position: absolute; left: 0; right: 0; top: 150px; text-align: center; letter-spacing: 0.2em; }
+  .it .ul { position: absolute; left: 50%; top: 184px; width: 56px; margin-left: -28px; height: 3px; background: var(--ill); transform: scaleX(0); }
+  .it + .it::before { content: ""; position: absolute; left: -3px; top: 150px; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: var(--fg2); }
+  #cta { position: absolute; left: 72px; top: 870px; width: 936px; padding: 44px 48px 48px; border: 2px solid var(--fg); }
+  #cta .cap { display: block; margin-bottom: 22px; color: var(--fg2); }
+  #cta .msg { font: 700 50px/1.18 "InterDisplay", sans-serif; letter-spacing: -0.01em; color: var(--fg); }
+  #cta .hl { padding: 0 0.22em; }
+  #arrow { position: absolute; right: 44px; bottom: 44px; }
+</style>
+</head>
+<body>
+  <div class="kicker"><span class="tick"></span>07 / 07</div>
+
+  <h1 class="title">
+    <span class="line">Só falta você</span>
+    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">nessa turma.</span></span></span>
+  </h1>
+
+  <p class="p" id="sub">Aqui tem espaço pro seu ritmo e pro seu objetivo.</p>
+
+  <div id="strip">
+    <div class="it"><svg width="88" height="96" viewBox="0 0 88 96"><g class="ic">
+      <path class="s thin st" d="M34 34 C 28 26, 40 20, 34 12" stroke-dasharray="7 6"/><path class="s thin acc st" d="M48 34 C 42 26, 54 20, 48 10" stroke-dasharray="7 6"/>
+      <path class="s" d="M18 44 H66 L62 80 Q61 84 57 84 H27 Q23 84 22 80 Z"/><path class="s" d="M65 52 H71 A9 9 0 0 1 71 70 H63"/>
+    </g></svg><div class="cap">Café</div><i class="ul"></i></div>
+
+    <div class="it"><svg width="88" height="96" viewBox="0 0 88 96"><g class="ic">
+      <circle class="s" cx="44" cy="54" r="30"/><line class="s" x1="44" y1="16" x2="44" y2="24"/><rect class="s acc" x="36" y="8" width="16" height="7" rx="2"/>
+      <g id="hand"><line class="s acc" x1="44" y1="54" x2="44" y2="32" style="stroke-width:3"/></g><circle class="ff" cx="44" cy="54" r="3.5"/>
+    </g></svg><div class="cap">Corrida</div><i class="ul"></i></div>
+
+    <div class="it"><svg width="88" height="96" viewBox="0 0 88 96"><g class="ic">
+      <path class="s" d="M12 78 C 30 78, 24 50, 44 50 S 58 24, 76 24"/>
+      <path id="lgTrace" class="s acc" d="M12 78 C 30 78, 24 50, 44 50 S 58 24, 76 24" style="stroke-width:3.5"/>
+      <circle class="ff" cx="12" cy="78" r="5"/><circle class="s" cx="76" cy="24" r="7"/><circle class="fa" cx="76" cy="24" r="3"/>
+    </g></svg><div class="cap">Longão</div><i class="ul"></i></div>
+
+    <div class="it"><svg width="88" height="96" viewBox="0 0 88 96"><g class="ic">
+      <path class="s" d="M6 82 L32 42 L44 58 L60 30 L82 82"/>
+      <path class="s acc" d="M26 82 C 40 76, 38 68, 48 64 S 56 48, 60 36" stroke-dasharray="4 5"/>
+    </g></svg><div class="cap">Trilha</div><i class="ul"></i></div>
+
+    <div class="it"><svg width="88" height="96" viewBox="0 0 88 96"><g class="ic">
+      <path class="s" d="M8 20 H54 V54 H28 L18 64 V54 H8 Z"/>
+      <path class="s acc" d="M36 40 H80 V72 H70 V82 L60 72 H36 Z"/>
+      <line class="s thin" x1="18" y1="32" x2="44" y2="32"/><line class="s thin" x1="18" y1="42" x2="36" y2="42"/>
+    </g></svg><div class="cap">Resenha</div><i class="ul"></i></div>
+  </div>
+
+  <div id="cta">
+    <svg id="arrow" width="60" height="30" viewBox="0 0 60 30"><g id="arw"><line class="s" x1="4" y1="15" x2="52" y2="15"/><path class="s" d="M40 4 L54 15 L40 26"/></g></svg>
+    <p class="msg">Comenta <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">“RUNNERS”</span></span> ou chama no direct pra treinar com a gente.</p>
+  </div>
+
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f;
+  const items = S.$$(".it");
+
+  function seek(t) {
+    S.titleLines(t, 0, -20);
+    S.bands(t, [B, 3.5]);
+    S.kick(S.$("sub"), t, 1.0, -8, { dur: 0.7, squash: 0 });
+
+    // Onda: um ícone por batida, de 1,5s a 3,5s — pula com peso, acende rótulo e sublinhado.
+    items.forEach((it, i) => {
+      const t0 = 1.5 + i * B;
+      const k = E.kick(t, t0, 0.8, -26, 0.06);
+      S.g(it.querySelector(".ic"), { y: k.y, sx: k.sx, sy: k.sy, ox: 44, oy: 88 });
+      const on = E.pulse(t, t0, 0.35, 0.18, 0.4);
+      it.querySelector(".cap").style.color = S.mix("#B8BBC2", "#F5F5F5", on);
+      it.querySelector(".ul").style.transform = `scaleX(${f(on, 4)})`;
+    });
+
+    // Micro-animações internas.
+    S.$$(".it .st").forEach((p) => S.scroll(p, t, 1.0, 3.0, 13, 4, -1));        // vapor do café
+    const tick = [0, 1, 2, 3, 4, 5].reduce((a, k) => a + 60 * E.ease.inOutCubic(E.prog(t, 1.75 + k * B, 0.18)), 0);
+    S.g(S.$("hand"), { r: tick % 360, ox: 44, oy: 54 });                       // ponteiro: 6 passos na batida
+    S.tracer(S.$("lgTrace"), t, 2.2, 0.8, 22);                                   // longão: percurso
+
+    // CTA: pisa na batida 8 (4,0s), seta dá um passo.
+    S.kick(S.$("cta"), t, 4.0, -10, { dur: 0.8, squash: 0.012 });
+    S.g(S.$("arw"), { x: E.spring(t, 4.0, 0.8, 18) });
+
+    S.footer(t, 1.0, 3.6);
+  }
+  S.boot(seek);
+</script>
+</body>
+</html>

@@ -4,7 +4,14 @@
   "version": "1.0.0",
   "description": "Slides em vídeo para carrossel do Instagram (HTML/JS + Playwright + FFmpeg)",
   "scripts": {
-    "render:01": "node render.js slides/slide-01.html slide-01.mp4 4"
+    "render:01": "node render.js slides/slide-01.html slide-01.mp4 4",
+    "render:02": "node render.js slides/slide-02.html slide-02.mp4 6",
+    "render:03": "node render.js slides/slide-03.html slide-03.mp4 6",
+    "render:04": "node render.js slides/slide-04.html slide-04.mp4 6",
+    "render:05": "node render.js slides/slide-05.html slide-05.mp4 6",
+    "render:06": "node render.js slides/slide-06.html slide-06.mp4 6",
+    "render:07": "node render.js slides/slide-07.html slide-07.mp4 6",
+    "render:all": "npm run -s render:01 && npm run -s render:02 && npm run -s render:03 && npm run -s render:04 && npm run -s render:05 && npm run -s render:06 && npm run -s render:07"
   },
   "dependencies": {
     "playwright": "1.63.0"

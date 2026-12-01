@@ -11,6 +11,7 @@ Vídeos curtos para carrossel do Instagram feitos **sem Remotion**: HTML/JS puro
 - Cada slide é uma função pura do tempo exposta como `window.seek(t)` (t em segundos).
 - Proibido: `setTimeout`, `setInterval`, `requestAnimationFrame` no render, transições/animações CSS, `Math.random`, `Date.now`.
 - O quadro 0 já nasce completo e legível (estado de repouso = estado final).
+- Sem `will-change` e sem `translate3d` (camadas do compositor tornam o pixel dependente do histórico); o `render.js` recarrega a página a cada quadro e falha se os últimos 0,8s diferirem do quadro 0.
 - Nenhum movimento nos últimos 0,8s (o loop volta ao repouso antes disso).
 
 ## Área segura do Instagram
@@ -25,12 +26,15 @@ Vídeos curtos para carrossel do Instagram feitos **sem Remotion**: HTML/JS puro
 - Fundo preto fosco `#0B0B0C`.
 - Texto principal branco `#F5F5F5`; secundário `#B8BBC2`.
 - Destaque verde-oliva `#4F5E34` usado **apenas** como faixa retangular com hastes verticais nas pontas, atrás de palavras-chave brancas.
+- Ilustrações/motion graphics: SVG puro minimalista, traço fino branco `#F5F5F5` com detalhes em verde-oliva `#73874D` (estética editorial/tática). Proibido emoji ou desenho infantil.
+- Palavras entre [colchetes] no roteiro = faixa verde-oliva com hastes.
 - Proibido: neon, degradê linear de tela cheia, texto gradiente, brilho/glow em caixa, explosão de partículas e @ na arte.
 - Rodapé discreto no canto inferior esquerdo: "PICORELLI ASSESSORIA ESPORTIVA" sobre uma linha fina.
 
 ## Estrutura
 - `slides/slide-XX.html` — cena de cada slide (usa `slides/engine.js`).
-- `slides/engine.js` — utilitários puros de tempo (easing, batidas, mola).
+- `slides/engine.js` — utilitários puros de tempo (easing, batidas, mola, pulso).
+- `slides/base.css` + `slides/scene.js` — estilo e helpers de cena compartilhados (slides 02+).
 - `fonts/` — Inter / Inter Display (licença OFL), carregadas localmente.
-- `render.js` — `node render.js slides/slide-01.html slide-01.mp4 4` (captura, áudio, mixagem -14 LUFS e MP4 final).
+- `render.js` — `node render.js slides/slide-01.html slide-01.mp4 4` (captura, áudio, mixagem -14 LUFS e MP4 final). Atalhos: `npm run render:02` … `npm run render:all`.
 - FFmpeg: usa o do sistema; se não existir, usa o pacote npm `ffmpeg-static`.

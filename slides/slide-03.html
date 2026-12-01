@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Slide 03 — Você já chega sabendo</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .title { top: 196px; font-size: 92px; }
+  #chart { left: 72px; top: 536px; }
+  #tags { position: absolute; left: 72px; top: 930px; display: flex; gap: 18px; align-items: center; }
+  .tag { position: relative; display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 24px; border: 2px solid var(--fg); font: 600 22px/1 "InterText", sans-serif; letter-spacing: 0.2em; color: var(--fg); }
+  .tag i { width: 9px; height: 9px; background: var(--ill); display: block; }
+  .sep { width: 6px; height: 6px; background: var(--fg2); border-radius: 50%; }
+  #txt { top: 1036px; width: 800px; }
+</style>
+</head>
+<body>
+  <div class="kicker"><span class="tick"></span>03 / 07</div>
+
+  <h1 class="title">
+    <span class="line">Você já chega</span>
+    <span class="line">sabendo o</span>
+    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">que fazer.</span></span></span>
+  </h1>
+
+  <svg id="chart" width="936" height="350" viewBox="0 0 936 350">
+    <g id="grid"></g>
+    <g id="bars"></g>
+    <path id="pace" class="s" d=""/>
+    <g id="dots"></g>
+    <g id="goal">
+      <line id="goalLine" class="s acc thin" x1="40" x2="936" stroke-dasharray="8 8"/>
+      <g id="goalFlag"><line class="s" x1="0" y1="0" x2="0" y2="-40"/><path class="fa" d="M0 -40 H26 L20 -32 L26 -24 H0 Z"/></g>
+      <text id="goalTxt" class="svgt" text-anchor="end" x="864">META</text>
+    </g>
+    <line class="s" x1="40" y1="300" x2="936" y2="300"/>
+    <g id="xl"></g>
+  </svg>
+
+  <div id="tags">
+    <div class="tag" id="t1"><i></i>RITMO</div><span class="sep"></span>
+    <div class="tag" id="t2"><i></i>INTENSIDADE</div><span class="sep"></span>
+    <div class="tag" id="t3"><i></i>OBJETIVO</div>
+  </div>
+
+  <p class="p" id="txt">No <b>SisRUN</b>, cada treino respeita a sua rotina, o seu nível e a sua meta.</p>
+
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f;
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (p, tag, a, txt) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (txt) n.textContent = txt; p.appendChild(n); return n; };
+
+  const BASE = 300, N = 12, X0 = 70, STEP = 72, BW = 40;
+  const ZONES = [{ y: 252, l: "Z1" }, { y: 204, l: "Z2" }, { y: 156, l: "Z3" }, { y: 108, l: "Z4" }, { y: 60, l: "Z5" }];
+  ZONES.forEach((z) => { mk(S.$("grid"), "line", { class: "s dim thin", x1: 40, x2: 936, y1: z.y, y2: z.y }); mk(S.$("grid"), "text", { class: "svgt", x: 0, y: z.y + 5 }, z.l); });
+
+  // Plano ajustado (repouso) × plano bagunçado (sem orientação) — valores fixos.
+  const FIT = [96, 120, 150, 112, 170, 196, 140, 206, 222, 150, 236, 250];
+  const RAW = [210, 70, 230, 60, 120, 250, 90, 170, 60, 230, 100, 140];
+  const PFIT = [150, 142, 128, 136, 112, 96, 118, 88, 78, 106, 70, 58];
+  const PRAW = [118, 120, 116, 121, 117, 119, 115, 120, 118, 117, 121, 119];
+  const GOAL = 26;
+
+  const bars = FIT.map((_, i) => ({
+    r: mk(S.$("bars"), "rect", { class: "s thin", x: X0 + i * STEP, width: BW }),
+    fill: mk(S.$("bars"), "rect", { class: "fa", x: X0 + i * STEP + 6, width: BW - 12 }),
+  }));
+  const dots = FIT.map(() => mk(S.$("dots"), "circle", { class: "ff", r: 4.5 }));
+  FIT.forEach((_, i) => mk(S.$("xl"), "text", { class: "svgt", x: X0 + i * STEP + BW / 2, y: 332, "text-anchor": "middle" }, String(i + 1).padStart(2, "0")));
+
+  const T1 = 2.0, T2 = 3.0, T3 = 4.0; // os 3 passos (batidas 4, 6 e 8)
+  // Desarruma em 0,5–1,2s; cada passo reassenta com peso (leve ultrapassagem).
+  const up = (t) => E.ease.inOutCubic(E.prog(t, 0.5, 0.7));
+  const settle = (t, t0) => 1 - E.outBack(E.prog(t, t0, 0.45), 2.0);
+  const tagOn = (t, t0) => 1 - up(t) * (1 - E.ease.outCubic(E.prog(t, t0, 0.2)));
+
+  function seek(t) {
+    S.titleLines(t, 0, -20);
+    S.bands(t, [2 * B]);
+
+    // Passo 1 — RITMO: linha de pace assenta.
+    const mp = up(t) * settle(t, T1);
+    const pts = PFIT.map((v, i) => [X0 + i * STEP + BW / 2, v + (PRAW[i] - v) * mp]);
+    S.$("pace").setAttribute("d", pts.map((p, i) => (i ? "L" : "M") + f(p[0]) + " " + f(p[1])).join(" "));
+    dots.forEach((d, i) => { d.setAttribute("cx", f(pts[i][0])); d.setAttribute("cy", f(pts[i][1])); });
+
+    // Passo 2 — INTENSIDADE: barras assentam nas zonas certas; zonas-chave ganham preenchimento.
+    const mb = up(t) * settle(t, T2);
+    const fillOn = 1 - up(t) * (1 - E.ease.outCubic(E.prog(t, T2 + 0.1, 0.3)));
+    bars.forEach((b, i) => {
+      const h = FIT[i] + (RAW[i] - FIT[i]) * mb;
+      b.r.setAttribute("y", f(BASE - h)); b.r.setAttribute("height", f(Math.max(h, 0)));
+      const key = FIT[i] >= 196;
+      const fh = key ? Math.max(h - 12, 0) * fillOn : 0;
+      b.fill.setAttribute("y", f(BASE - 6 - fh)); b.fill.setAttribute("height", f(fh));
+    });
+
+    // Passo 3 — OBJETIVO: linha de meta trava com impacto.
+    const gOn = tagOn(t, T3);
+    const drop = -36 * (1 - E.outBack(E.prog(t, T3, 0.35), 2.2)) * up(t) * (t < T3 + 0.35 ? 1 : 0);
+    const gk = E.kick(t, T3 + 0.35, 0.6, 5, 0.12);
+    S.$("goalLine").setAttribute("y1", GOAL); S.$("goalLine").setAttribute("y2", GOAL);
+    S.$("goalLine").style.opacity = f(gOn, 4);
+    S.$("goalTxt").setAttribute("y", GOAL - 12); S.$("goalTxt").style.opacity = f(gOn, 4);
+    S.g(S.$("goalFlag"), { x: X0 + 11 * STEP + BW / 2, y: GOAL - 0 + drop + gk.y, sx: gk.sx, sy: gk.sy });
+    S.$("goalFlag").style.opacity = f(gOn, 4);
+
+    // Tags acendem nas mesmas batidas.
+    [["t1", T1], ["t2", T2], ["t3", T3]].forEach(([id, t0]) => {
+      const on = tagOn(t, t0), n = S.$(id);
+      n.style.borderColor = S.mix("#3A3C40", "#F5F5F5", on);
+      n.style.color = S.mix("#6E7178", "#F5F5F5", on);
+      n.querySelector("i").style.opacity = f(on, 4);
+      const k = E.kick(t, t0, 0.8, -10, 0.06);
+      n.style.transform = `translate(0px, ${f(k.y)}px) scale(${f(k.sx, 5)}, ${f(k.sy, 5)})`;
+    });
+
+    S.kick(S.$("txt"), t, 4.0, 10, { axis: "x", dur: 0.7, squash: 0 });
+    S.footer(t, 1.0, 3.6);
+  }
+  S.boot(seek);
+</script>
+</body>
+</html>

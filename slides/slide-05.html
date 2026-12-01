@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Slide 05 — Sábado é dia de longão</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .title { top: 196px; font-size: 104px; }
+  #route { left: 72px; top: 520px; }
+  .blk { position: absolute; left: 72px; width: 936px; height: 170px; }
+  .blk svg { left: 26px; top: 26px; }
+  .blk .p { left: 150px; top: 32px; width: 740px; }
+  #b1 { top: 770px; } #b2 { top: 964px; }
+</style>
+</head>
+<body>
+  <div class="kicker"><span class="tick"></span>05 / 07</div>
+
+  <h1 class="title">
+    <span class="line">Sábado é dia</span>
+    <span class="line">de <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">longão.</span></span></span>
+  </h1>
+
+  <svg id="route" width="936" height="190" viewBox="0 0 936 190">
+    <line class="s dim" x1="20" y1="96" x2="916" y2="96" stroke-dasharray="10 10"/>
+    <line id="done" class="s" x1="20" y1="96" x2="916" y2="96" style="stroke-width:4"/>
+    <g id="ticks"></g>
+    <circle class="ff" cx="20" cy="96" r="7"/>
+    <g id="end"><circle class="s" cx="916" cy="96" r="11"/><circle class="fa" cx="916" cy="96" r="5"/></g>
+    <g id="mk"><path class="fa" d="M0 -22 L-12 -42 H12 Z"/><circle class="ff" r="9"/><line class="s thin" x1="0" y1="-14" x2="0" y2="-20"/></g>
+    <text class="svgt" x="20" y="148">KM 0</text>
+    <text class="svgt" x="916" y="148" text-anchor="end">ÚLTIMO KM</text>
+  </svg>
+
+  <div class="card blk" id="b1">
+    <svg width="92" height="118" viewBox="0 0 92 118" id="flagIco">
+      <line class="s" x1="22" y1="8" x2="22" y2="110"/>
+      <g id="flag"><path class="s acc" d="M22 12 H72 L62 30 L72 48 H22"/></g>
+      <line class="s dim thin" x1="6" y1="110" x2="62" y2="110"/>
+    </svg>
+    <p class="p"><b>Na pista:</b> cada um na sua distância, com a turma puxando junto.</p>
+  </div>
+  <div class="card blk" id="b2">
+    <svg width="92" height="118" viewBox="0 0 92 118" id="dropIco">
+      <defs><clipPath id="lvl"><rect id="lvlRect" x="0" y="0" width="92" height="118"/></clipPath>
+        <clipPath id="dropShape"><path d="M46 8 C 46 8, 18 44, 18 70 A28 28 0 0 0 74 70 C 74 44, 46 8, 46 8 Z"/></clipPath></defs>
+      <g clip-path="url(#dropShape)"><rect class="fa" x="0" y="0" width="92" height="118" clip-path="url(#lvl)"/></g>
+      <g id="drop"><path class="s" d="M46 8 C 46 8, 18 44, 18 70 A28 28 0 0 0 74 70 C 74 44, 46 8, 46 8 Z"/>
+      <path class="s thin" d="M32 70 A14 14 0 0 0 44 84" style="opacity:.8"/></g>
+    </svg>
+    <p class="p" id="t2"><b>No último km:</b> hidratação, recovery, parceiros e resenha.</p>
+  </div>
+
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f;
+  const NS = "http://www.w3.org/2000/svg";
+  const X0 = 20, X1 = 916, STEPS = 7, W = (X1 - X0) / STEPS;
+  const ticks = [];
+  for (let k = 1; k < STEPS; k++) {
+    const l = document.createElementNS(NS, "line");
+    [["x1", X0 + k * W], ["x2", X0 + k * W], ["y1", 84], ["y2", 108], ["class", "s thin"]].forEach(([a, v]) => l.setAttribute(a, v));
+    S.$("ticks").appendChild(l); ticks.push(l);
+  }
+
+  // Volta rápida ao KM 0 (0,3–0,9s) e avanço de 1 km por batida, chegando em 1,0s, 1,5s … 4,0s.
+  const REW = (t) => E.ease.inOutCubic(E.prog(t, 0.3, 0.6));
+  const stepT = (k) => 1.0 + (k - 1) * B; // k = 1..7
+  function pos(t) {
+    let p = STEPS * (1 - REW(t));
+    for (let k = 1; k <= STEPS; k++) p += E.ease.inOutCubic(E.prog(t, stepT(k) - 0.28, 0.28));
+    return p;
+  }
+
+  function seek(t) {
+    S.titleLines(t, 0, -22);
+    S.bands(t, [B]);
+
+    const p = pos(t), x = X0 + p * W;
+    // Pequeno impacto a cada km cravado.
+    let ky = 0, ksx = 1, ksy = 1;
+    for (let k = 1; k <= STEPS; k++) { const kk = E.kick(t, stepT(k), 0.45, 6, 0.10); ky += kk.y; ksx *= kk.sx; ksy *= kk.sy; }
+    const fade = 1 - 0.55 * E.bump(t, 0.3, 0.6);
+    S.g(S.$("mk"), { x, y: 96 + ky, sx: ksx, sy: ksy });
+    S.$("mk").style.opacity = f(fade, 4);
+    S.$("done").setAttribute("x2", f(x));
+    ticks.forEach((l, i) => (l.style.stroke = (i + 1) <= p + 1e-6 ? "#F5F5F5" : "rgba(184,187,194,0.35)"));
+
+    // Chegada (4,0s): ponto final pulsa e a gota enche com peso.
+    const endS = 1 + 0.5 * E.bump(t, 4.0, 0.5);
+    S.g(S.$("end"), { sx: endS, sy: endS, ox: 916, oy: 96 });
+
+    const empty = E.ease.inOutCubic(E.prog(t, 0.3, 0.5));
+    const refill = E.outBack(E.prog(t, 4.0, 0.5), 1.8);
+    const level = 0.62 * (1 - empty + refill);   // fração cheia da gota
+    S.$("lvlRect").setAttribute("y", f(8 + (1 - level) * 90));
+    const dk = E.kick(t, 4.0, 0.8, -8, 0.06);
+    S.g(S.$("drop"), { y: dk.y, sx: dk.sx, sy: dk.sy, ox: 46, oy: 98 });
+    S.$("drop").style.stroke = S.mix("#F5F5F5", "#6E7178", empty * (1 - refill));
+    S.$("drop").querySelectorAll("path").forEach((pa) => (pa.style.stroke = S.mix("#F5F5F5", "#6E7178", empty * (1 - refill))));
+
+    // Blocos: 01 na largada (1,0s), 02 na chegada (4,0s).
+    S.kick(S.$("b1"), t, 1.0, 10, { axis: "x", dur: 0.8, squash: 0 });
+    S.kick(S.$("b2"), t, 4.0, 10, { axis: "x", dur: 0.8, squash: 0 });
+    const fk = E.kick(t, 1.0, 0.8, 8, 0.0);
+    S.g(S.$("flag"), { sx: 1 + fk.y * 0.02, ox: 22, oy: 30 });
+
+    S.footer(t, 1.0, 3.6);
+  }
+  S.boot(seek);
+</script>
+</body>
+</html>

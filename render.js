@@ -68,7 +68,8 @@ function makeAudio(wavRaw, wavFinal) {
 
   makeAudio(wavRaw, wavFinal);
 
-  const browser = await chromium.launch();
+  // Rasterização completa e sem cache de escala por quadro → mesmo t, mesmos pixels.
+  const browser = await chromium.launch({ args: ["--run-all-compositor-stages-before-draw", "--disable-partial-raster", "--disable-lcd-text", "--force-color-profile=srgb"] });
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   await page.goto("file://" + htmlPath);
   await page.evaluate(() => window.ready);
@@ -85,6 +86,9 @@ function makeAudio(wavRaw, wavFinal) {
   const stillFrom = Math.round((DUR - STILL_TAIL) * FPS);
   const moving = [];
   for (let i = 0; i < FRAMES; i++) {
+    // Página recarregada a cada quadro: o pixel depende só de t, nunca do histórico do compositor.
+    await page.goto("file://" + htmlPath);
+    await page.evaluate(() => window.ready);
     await page.evaluate((t) => window.seek(t), i / FPS);
     const png = await page.screenshot({ type: "png", animations: "disabled" });
     if (i === 0) first = png;
