@@ -1,0 +1,15 @@
+{
+  "name": "carrosseis-picorelli",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Slides em vídeo para carrossel do Instagram (HTML/JS + Playwright + FFmpeg)",
+  "scripts": {
+    "render:01": "node render.js slides/slide-01.html slide-01.mp4 4"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0"
+  }
+}
