@@ -2,40 +2,42 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Carrossel 02 · Slide 05 — Método</title>
+<title>Carrossel 02 · Slide 05 — Sem método trava</title>
 <link rel="stylesheet" href="../../slides/base.css">
 <link rel="stylesheet" href="c2.css">
 <style>
-  .title { top: 178px; font-size: 104px; }
-  #duo { left: 72px; top: 712px; }
+  .title { top: 178px; font-size: 100px; }
+  #duo { left: 72px; top: 488px; }
+  #sup { top: 1000px; width: 936px; font-size: 31px; }
 </style>
 </head>
 <body>
   <div class="tag2" id="tag"><i></i><span>Sair correndo, qualquer um sai.</span></div>
 
   <h1 class="title">
-    <span class="line">Mas pra</span>
-    <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">evoluir,</span></span></span>
-    <span class="line">método faz</span>
-    <span class="line">diferença.</span>
+    <span class="line">Sem método,</span>
+    <span class="line hll">o corpo <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">trava.</span></span></span>
   </h1>
 
-  <svg id="duo" class="nomap" width="936" height="400" viewBox="0 0 936 400">
-    <line class="t h" x1="468" y1="0" x2="468" y2="380"/>
-    <!-- SÓ CORRER: platô -->
-    <text class="lab" x="0" y="16">SÓ CORRER</text>
-    <line class="t m" x1="0" y1="40" x2="0" y2="330"/><line class="t m" x1="0" y1="330" x2="420" y2="330"/>
-    <line class="t" x1="0" y1="220" x2="420" y2="220" style="stroke:rgba(245,245,245,0.6)"/>
-    <line class="t h" x1="0" y1="120" x2="420" y2="120" stroke-dasharray="4 8"/>
-    <g id="stuck"><circle class="ff" r="9"/></g>
-    <text class="lab" x="0" y="372">MESMO NÍVEL</text>
-    <!-- COM MÉTODO: degraus -->
-    <text class="lab w" x="516" y="16">COM MÉTODO</text>
-    <line class="t m" x1="516" y1="40" x2="516" y2="330"/><line class="t m" x1="516" y1="330" x2="936" y2="330"/>
-    <path id="steps" class="t" d="" style="stroke-width:2.5"/>
-    <g id="head"><circle class="fa" r="9"/><circle class="t f" r="15"/></g>
-    <text class="lab w" x="516" y="372">EVOLUÇÃO</text>
+  <svg id="duo" class="nomap" width="936" height="440" viewBox="0 0 936 440">
+    <line class="t h" x1="468" y1="0" x2="468" y2="420"/>
+    <!-- SOZINHO: sobe rápido demais, cai e trava -->
+    <text class="big" x="0" y="24">SOZINHO</text>
+    <line class="t h" x1="0" y1="340" x2="420" y2="340"/>
+    <path id="solo" class="t" d="M4 330 C 60 320, 90 120, 150 112 C 190 108, 200 230, 236 236 L 420 236" style="stroke-width:3"/>
+    <g id="sx"><path class="t o" d="M-10 -10 L10 10 M10 -10 L-10 10" style="stroke-width:3"/></g>
+    <circle id="d1" class="ff" r="9"/>
+    <text class="big sec" x="0" y="408">PLATÔ · LESÃO</text>
+    <!-- COM MÉTODO: onda controlada subindo -->
+    <text class="big" x="516" y="24">COM MÉTODO</text>
+    <line class="t h" x1="516" y1="340" x2="936" y2="340"/>
+    <path id="meth" class="t" d="" style="stroke-width:3"/>
+    <circle id="ring2" fill="none" stroke="#73874D" stroke-width="2.5" r="12"/>
+    <circle id="d2" class="ff" r="9"/>
+    <text class="big" x="516" y="408">EVOLUÇÃO REAL</text>
   </svg>
+
+  <p class="p" id="sup">Direcionamento evita lesão e acelera o seu resultado.</p>
 
   <div class="footer">
     <div class="rule"><div class="runner" id="runner"></div></div>
@@ -49,10 +51,17 @@
   const E = Engine, S = Scene, B = E.BEAT, f = S.f;
   C2.layers();
 
-  const N = 6, X0 = 530, Y0 = 312, SX = 64, SY = 44;
-  const pts = [[X0, Y0]];
-  for (let k = 0; k < N; k++) { const [x, y] = pts[pts.length - 1]; pts.push([x + SX, y]); pts.push([x + SX, y - SY]); }
-  const ST = (k) => 1.5 + k * B;                                    // um degrau por batida (1,5 → 4,0s)
+  // Onda controlada: sobe, alivia, sobe mais — até o alto.
+  const P = [[520, 330], [600, 270], [660, 286], [740, 196], [800, 212], [910, 64]];
+  let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, P.length - 1)];
+    d += ` C ${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)}, ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)}, ${p2[0]} ${p2[1]}`;
+  }
+  S.$("meth").setAttribute("d", d);
+  const A = S.$("solo"), AL = A.getTotalLength(), M = S.$("meth"), ML = M.getTotalLength();
+  const draw = (p, L, u) => { p.style.strokeDasharray = `${f(L, 2)} ${f(L, 2)}`; p.style.strokeDashoffset = f(L * (1 - u), 2); };
+  const X = A.getPointAtLength(AL * 0.93);
 
   function seek(t) {
     C2.mapSeek(t, 6);
@@ -60,27 +69,32 @@
     S.bands(t, [B]);
     S.kick(S.$("tag"), t, 0, 8, { axis: "x", dur: 0.6, squash: 0 });
 
-    // SÓ CORRER: o ponto quica nas mesmas batidas, mas fica preso no mesmo nível.
-    let sy = 0, sq = 1;
-    for (let k = 0; k < N; k++) { const kk = E.kick(t, ST(k), 0.4, -16, 0.2); sy += kk.y; sq *= kk.sy; }
-    S.g(S.$("stuck"), { x: 300, y: 220 + sy, sx: 2 - sq, sy: sq });
-
-    // COM MÉTODO: degraus somem (0,3–0,5s) e sobem firmes, um por batida.
     const reset = E.ease.inOutCubic(E.prog(t, 0.3, 0.2));
-    let prog = t < ST(0) - 0.25 ? N * (1 - reset) : 0;
-    if (t >= ST(0) - 0.25) for (let k = 0; k < N; k++) prog += E.ease.inOutCubic(E.prog(t, ST(k) - 0.25, 0.25));
-    const full = Math.floor(prog + 1e-9), part = prog - full;
-    const path = pts.slice(0, 1 + 2 * Math.min(full, N));
-    if (full < N && part > 0) {
-      const [x, y] = path[path.length - 1], a = Math.min(1, part * 2), b = Math.max(0, part * 2 - 1);
-      path.push([x + SX * a, y]); if (b > 0) path.push([x + SX, y - SY * b]);
-    }
-    S.$("steps").setAttribute("d", path.map((p, i) => (i ? "L" : "M") + f(p[0], 2) + " " + f(p[1], 2)).join(" "));
-    const h = path[path.length - 1];
-    let ky = 0, ks = 1;
-    for (let k = 0; k < N; k++) { const kk = E.kick(t, ST(k), 0.4, 6, 0.18); ky += kk.y; ks *= kk.sy; }
-    S.g(S.$("head"), { x: h[0], y: h[1] + ky, sx: 2 - ks, sy: ks });
+    // SOZINHO: dispara rápido (1,0 → 1,5s), despenca e bate em 2,0s, depois arrasta no platô até 3,0s.
+    const ua = t < 1.0 ? 1 - reset : t < 1.5 ? 0.38 * E.ease.outCubic(E.prog(t, 1.0, 0.5)) : t < 2.0 ? 0.38 + 0.24 * E.prog(t, 1.5, 0.5) ** 2 : 0.62 + 0.38 * E.ease.inOutSine(E.prog(t, 2.0, 1.0));
+    draw(A, AL, ua);
+    const pa = A.getPointAtLength(AL * E.clamp(ua));
+    const hit = E.kick(t, 2.0, 0.5, 5, 0.22);
+    S.g(S.$("d1"), { x: pa.x, y: pa.y + hit.y, sx: hit.sx, sy: hit.sy });
+    S.$("d1").setAttribute("cx", 0); S.$("d1").setAttribute("cy", 0);
+    S.$("d1").style.opacity = f(t > 0.9 && t < 3.3 ? E.clamp(5 * E.bump(t, 0.95, 2.3)) : 0, 4);
+    const xk = E.kick(t, 3.0, 0.5, 1, 0);
+    S.g(S.$("sx"), { x: X.x, y: X.y - 34, sx: 1 + 0.4 * xk.y, sy: 1 + 0.4 * xk.y });
+    S.$("sx").style.opacity = f(t < 1.0 ? 1 - reset : E.clamp(E.prog(t, 3.0, 0.12)), 4);
 
+    // COM MÉTODO: sobe firme no ritmo (1,0 → 4,0s) e crava no alto com anel oliva.
+    const ub = t < 1.0 ? 1 - reset : E.ease.inOutSine(E.prog(t, 1.0, 3.0));
+    draw(M, ML, ub);
+    const pb = M.getPointAtLength(ML * ub);
+    let bk = 0; for (let k = 3; k <= 8; k++) bk += E.kick(t, k * B, 0.35, -4, 0).y;
+    S.$("d2").setAttribute("cx", f(pb.x)); S.$("d2").setAttribute("cy", f(pb.y + bk));
+    S.$("d2").style.opacity = f(t < 1.0 ? 1 - reset : 1, 4);
+    const ru = E.prog(t, 4.0, 0.7);
+    S.$("ring2").setAttribute("cx", P[5][0]); S.$("ring2").setAttribute("cy", P[5][1]);
+    S.$("ring2").setAttribute("r", f(12 + 30 * E.ease.outCubic(ru)));
+    S.$("ring2").style.opacity = f(t < 4.0 ? 0 : 1 - ru, 4);
+
+    S.kick(S.$("sup"), t, 4.0, 10, { axis: "x", dur: 0.7, squash: 0 });
     S.footer(t, 1.0, 3.6);
   }
   C2.boot(seek);

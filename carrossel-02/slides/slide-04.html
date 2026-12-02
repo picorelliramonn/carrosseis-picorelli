@@ -7,8 +7,9 @@
 <link rel="stylesheet" href="c2.css">
 <style>
   .title { top: 178px; font-size: 92px; }
-  #sup { top: 440px; width: 936px; }
-  #fit { left: 72px; top: 610px; }
+  #sup { top: 428px; width: 936px; }
+  #wave { left: 72px; top: 520px; }
+  #quote { top: 948px; }
 </style>
 </head>
 <body>
@@ -17,18 +18,18 @@
     <span class="line hll">como <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">treinador.</span></span></span>
   </h1>
 
-  <p class="p" id="sup"><b>Organizar cada variável</b> e ajustar<br>o treino conforme você evolui.</p>
+  <p class="p" id="sup">Saber a hora de acelerar e a hora de recuperar.</p>
 
-  <svg id="fit" class="nomap" width="936" height="500" viewBox="0 0 936 500">
-    <line class="t m" x1="0" y1="420" x2="936" y2="420"/>
-    <path id="guide" class="t h" d="" stroke-dasharray="4 8" style="stroke:rgba(255,255,255,0.22)"/>
-    <path id="curve" class="t" d=""/>
-    <g id="cursor"><line class="t f" x1="0" y1="18" x2="0" y2="420"/><path class="ff" d="M-9 4 H9 L0 16 Z"/></g>
+  <svg id="wave" class="nomap" width="936" height="380" viewBox="0 0 936 380">
+    <path id="curve" class="t" d="" style="stroke-width:3"/>
+    <path id="rec" d="" fill="none" stroke="#73874D" stroke-width="4" stroke-linecap="round"/>
     <g id="marks"></g>
-    <text class="lab" x="0" y="462">BASE</text>
-    <text class="lab" x="468" y="462" text-anchor="middle">AJUSTE</text>
-    <text class="lab w" x="936" y="462" text-anchor="end">EVOLUÇÃO</text>
+    <circle id="dot" class="ff" r="9"/>
   </svg>
+
+  <p class="quote" id="quote"><i></i>Treinar não é acumular esforço.<br>É dirigir a adaptação.</p>
+
+  <p class="hook" id="hook">E quando você só acelera?<span class="ar">→</span></p>
 
   <div class="footer">
     <div class="rule"><div class="runner" id="runner"></div></div>
@@ -42,18 +43,38 @@
   const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
   C2.layers();
 
-  // 7 variáveis: posição-alvo na curva de evolução × posição desalinhada (fixa).
-  const N = 7, XS = Array.from({ length: N }, (_, i) => 40 + i * 140);
-  const TY = XS.map((_, i) => 380 - 320 * Math.pow(i / (N - 1), 1.35));
-  const OFF = [[-14, 70], [18, -96], [-10, 64], [16, -118], [-18, 84], [12, -70], [-8, 56]];
-  const TT = XS.map((_, i) => 1.0 + i * B);                    // cursor alinha uma variável por batida
-  S.$("guide").setAttribute("d", XS.map((x, i) => (i ? "L" : "M") + x + " " + f(TY[i])).join(" "));
-  const marks = XS.map((x, i) => {
-    const ring = mk(S.$("marks"), "circle", { cx: 0, cy: 0, r: 12, fill: "none", stroke: "#73874D", "stroke-width": 2 });
-    const g = mk(S.$("marks"), "g", {});
-    mk(g, "rect", { x: -9, y: -9, width: 18, height: 18, rx: 2, fill: i === N - 1 ? "#73874D" : "#0B0B0C", stroke: "#F5F5F5", "stroke-width": 2 });
-    return { g, ring, i };
+  // Uma única curva em onda: base → carga → recuperação (descida) → pico.
+  const P = [[16, 300], [190, 252], [400, 136], [580, 206], [740, 132], [880, 52]];
+  let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {                           // Catmull-Rom → Bézier
+    const p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, P.length - 1)];
+    d += ` C ${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)}, ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)}, ${p2[0]} ${p2[1]}`;
+  }
+  const C = S.$("curve"); C.setAttribute("d", d); S.$("rec").setAttribute("d", d);
+  const L = C.getTotalLength();
+  const lenAt = (x) => { let lo = 0, hi = L; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; C.getPointAtLength(m).x < x ? (lo = m) : (hi = m); } return lo; };
+  // Trecho de recuperação destacado em oliva (da carga ao vale).
+  const r0 = lenAt(P[2][0]), r1 = lenAt(P[3][0]);
+  S.$("rec").style.strokeDasharray = `0 ${f(r0, 2)} ${f(r1 - r0, 2)} ${f(L, 2)}`;
+
+  // 4 marcos, acesos um por batida.
+  const MK = [
+    { i: 1, txt: "BASE", t: 1.5, lx: 0, ly: 46, cls: "big" },
+    { i: 2, txt: "CARGA", t: 2.5, lx: 0, ly: -30, cls: "big" },
+    { i: 3, txt: "RECUPERAÇÃO", t: 3.0, lx: 0, ly: 50, cls: "big o" },
+    { i: 5, txt: "PICO", t: 4.0, lx: 0, ly: -30, cls: "big" },
+  ].map((m) => {
+    const [x, y] = P[m.i], len = lenAt(x);
+    const ring = mk(S.$("marks"), "circle", { cx: x, cy: y, r: 12, fill: "none", stroke: "#73874D", "stroke-width": 2.5 });
+    const c = mk(S.$("marks"), "circle", { cx: x, cy: y, r: m.i === 5 ? 11 : 8, fill: "#0B0B0C", stroke: "#F5F5F5", "stroke-width": 2.5 });
+    const core = mk(S.$("marks"), "circle", { cx: x, cy: y, r: m.i === 5 ? 5 : 3.5, fill: m.i === 5 ? "#73874D" : "#F5F5F5" });
+    const anchor = m.i === 5 ? "end" : m.i === 1 ? "start" : "middle";
+    const tx = mk(S.$("marks"), "text", { class: m.cls, x: m.i === 5 ? x + 12 : m.i === 1 ? x - 12 : x, y: y + m.ly, "text-anchor": anchor }); tx.textContent = m.txt;
+    return Object.assign(m, { x, y, len, ring, c, core, tx });
   });
+  // Ponto percorre a curva chegando a cada marco na batida.
+  const WP = [[1.0, 0], ...MK.map((m) => [m.t, m.len])];
+  const dotLen = (t) => { for (let i = 1; i < WP.length; i++) if (t <= WP[i][0]) return WP[i - 1][1] + (WP[i][1] - WP[i - 1][1]) * E.ease.inOutCubic(E.prog(t, WP[i - 1][0], WP[i][0] - WP[i - 1][0])); return L; };
 
   function seek(t) {
     C2.mapSeek(t, 6);
@@ -61,31 +82,27 @@
     S.bands(t, [B]);
     S.kick(S.$("sup"), t, 0.5, 10, { axis: "x", dur: 0.7, squash: 0 });
 
-    // Variáveis se desalinham (0,3–0,7s); a régua passa e encaixa cada uma na curva (1,0 → 4,0s).
-    const scatter = E.ease.inOutCubic(E.prog(t, 0.3, 0.4));
-    const pos = marks.map((m, i) => {
-      const snap = t < TT[i] ? 0 : E.outBack(E.prog(t, TT[i], 0.3), 1.8);
-      const off = scatter * (1 - snap);
-      const x = XS[i] + OFF[i][0] * off, y = TY[i] + OFF[i][1] * off;
-      const k = E.kick(t, TT[i], 0.45, 1, 0);
-      S.g(m.g, { x, y, sx: 1 + 0.35 * k.y, sy: 1 + 0.35 * k.y });
-      const ru = E.prog(t, TT[i], 0.6);
-      m.ring.setAttribute("cx", f(x)); m.ring.setAttribute("cy", f(y));
-      m.ring.setAttribute("r", f(12 + 24 * E.ease.outCubic(ru)));
-      m.ring.style.opacity = f(t < TT[i] ? 0 : 1 - ru, 4);
-      return [x, y, t < 0.3 || t >= TT[i] + 0.15];
+    const reset = E.ease.inOutCubic(E.prog(t, 0.3, 0.2));
+    MK.forEach((m) => {
+      const on = t < m.t ? 1 - reset : 1;
+      m.core.style.opacity = f(on, 4);
+      m.tx.style.opacity = f(0.35 + 0.65 * on, 4);
+      const k = E.kick(t, m.t, 0.45, 1, 0);
+      const big = m.i === 5 ? 0.5 : 0.3;
+      S.g(m.c, { sx: 1 + big * k.y, sy: 1 + big * k.y, ox: m.x, oy: m.y });
+      const ru = E.prog(t, m.t, m.i === 5 ? 0.7 : 0.5);
+      m.ring.setAttribute("r", f(12 + (m.i === 5 ? 34 : 18) * E.ease.outCubic(ru)));
+      m.ring.style.opacity = f(t < m.t ? 0 : 1 - ru, 4);
     });
-    // Curva desenhada só entre variáveis já alinhadas.
-    let d = "", open = true;
-    pos.forEach(([x, y, ok]) => { if (!ok) { open = false; return; } if (open) d += (d ? "L" : "M") + f(x) + " " + f(y); });
-    S.$("curve").setAttribute("d", d || "M0 0");
-    S.$("curve").style.opacity = d.includes("L") ? "1" : "0";
 
-    // Régua/cursor: vai de ponto em ponto nas batidas e some no fim.
-    let cx = XS[0] - 30;
-    for (let i = 0; i < N; i++) { const a = i ? XS[i - 1] : XS[0] - 30; if (t >= (i ? TT[i - 1] : 0.7)) cx = a + (XS[i] - a) * E.ease.inOutCubic(E.prog(t, i ? TT[i - 1] : 0.7, (i ? TT[i] - TT[i - 1] : 0.3))); }
-    S.g(S.$("cursor"), { x: cx });
-    S.$("cursor").style.opacity = f(E.ease.inOutCubic(E.prog(t, 0.6, 0.2)) * (1 - E.ease.inOutCubic(E.prog(t, 4.2, 0.3))), 4);
+    const p = C.getPointAtLength(dotLen(t));
+    S.$("dot").setAttribute("cx", f(p.x)); S.$("dot").setAttribute("cy", f(p.y));
+    S.$("dot").style.opacity = f(E.ease.inOutCubic(E.prog(t, 0.8, 0.2)) * (1 - E.ease.inOutCubic(E.prog(t, 4.1, 0.25))), 4);
+
+    // Frase forte entra com a barra oliva; gancho aponta pro próximo slide.
+    S.kick(S.$("quote"), t, 4.0, 10, { axis: "x", dur: 0.7, squash: 0 });
+    S.$("quote").querySelector("i").style.transform = `scaleY(${f(1 - 0.6 * E.bump(t, 4.0, 0.5), 5)})`;
+    S.$("hook").querySelector(".ar").style.transform = `translate(${f(E.spring(t, 4.5, 0.5, 14))}px, 0px)`;
 
     S.footer(t, 1.0, 3.6);
   }

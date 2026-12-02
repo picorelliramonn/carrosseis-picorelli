@@ -40,3 +40,12 @@
 .lab.w { fill: var(--fg); }
 .val { font: 700 24px "InterDisplay", sans-serif; letter-spacing: 0.01em; fill: var(--fg); }
 .row { font: 600 22px "InterText", sans-serif; letter-spacing: 0.12em; fill: var(--fg); }
+
+/* Leitura rápida: gancho acima do rodapé, rótulos grandes de gráfico, frase com barra oliva */
+.hook { position: absolute; left: var(--safe); top: 1140px; font: 600 26px/1.2 "InterText", sans-serif; color: var(--sup); letter-spacing: -0.005em; }
+.hook .ar { display: inline-block; margin-left: 10px; color: var(--fg); }
+.big { font: 600 24px "InterText", sans-serif; letter-spacing: 0.12em; fill: var(--fg); }
+.big.sec { fill: var(--sup); }
+.big.o { fill: var(--ill); }
+.quote { position: absolute; left: var(--safe); padding-left: 30px; font: 700 40px/1.14 "InterDisplay", sans-serif; letter-spacing: -0.015em; color: var(--fg); }
+.quote i { position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: var(--ill); transform-origin: 50% 0%; }

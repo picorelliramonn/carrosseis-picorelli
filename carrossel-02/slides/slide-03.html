@@ -23,6 +23,8 @@
     <g id="rows"></g>
   </svg>
 
+  <p class="hook" id="hook">Mas sem ordem, isso só vira cansaço<span class="ar">→</span></p>
+
   <div class="footer">
     <div class="rule"><div class="runner" id="runner"></div></div>
     <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
@@ -35,7 +37,7 @@
   const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
   C2.layers();
 
-  const X0 = 56, X1 = 936, XC = 916, W = XC - X0, STEP = 120, Y0 = 96;   // XC: fim dos controles (marcador cabe na margem)
+  const X0 = 56, X1 = 936, XC = 916, W = XC - X0, STEP = 112, Y0 = 96;   // XC: fim dos controles (marcador cabe na margem)
   const rows = [];
   const head = (i, name, metric) => {
     const y = Y0 + i * STEP, g = mk(S.$("rows"), "g", {});
@@ -108,6 +110,7 @@
       S.g(r.v, { y: vk.y, sx: vk.sx, sy: vk.sy, ox: X1, oy: r.y });
     });
 
+    S.$("hook").querySelector(".ar").style.transform = `translate(${f(E.spring(t, 3.5, 0.5, 14) + E.spring(t, 4.0, 0.5, 10))}px, 0px)`;
     S.footer(t, 1.0, 3.6);
   }
   C2.boot(seek);

@@ -1,7 +1,7 @@
 // Carrossel 02 — ajustes locais sobre ../../slides/scene.js (sem alterar o motor do carrossel 1).
 (function () {
   const S = window.Scene, NS = "http://www.w3.org/2000/svg";
-  const OP = { grid: 0.10, av: 0.12, route: 0.14, pulse: 0.14 };   // camada de fundo: no máximo 10–14%
+  const OP = { grid: 0.10, av: 0.12, route: 0.12, pulse: 0.12 };   // camada de fundo: no máximo 10–12%
 
   window.C2 = {
     // Fundo escuro + linhas do carrossel 1, bem sutis; rota pontilhada na faixa acima do rodapé.
@@ -17,7 +17,7 @@
     },
 
     // Máscara: as linhas de fundo nunca passam atrás de letras, tags ou gráficos.
-    maskText(sel = ".tag2, .title .line, .p, .close, .footer, .nomap") {
+    maskText(sel = ".tag2, .title .line, .p, .close, .quote, .hook, #cta, .footer, .nomap") {
       const svg = S.mapSvg;
       const defs = document.createElementNS(NS, "defs"), m = document.createElementNS(NS, "mask");
       m.setAttribute("id", "c2mask"); m.setAttribute("maskUnits", "userSpaceOnUse");
