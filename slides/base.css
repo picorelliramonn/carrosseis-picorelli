@@ -69,3 +69,5 @@ svg { position: absolute; overflow: visible; }
 .photo { position: absolute; inset: 0; overflow: hidden; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
 .photo .veil { position: absolute; inset: 0; background: rgba(11, 11, 12, 0.72); }
+.maplayer { position: absolute; left: 0; top: 0; overflow: hidden; }
+.kw { display: inline-block; transform-origin: 50% 70%; }

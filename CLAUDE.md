@@ -32,16 +32,18 @@ Vídeos curtos para carrossel do Instagram feitos **sem Remotion**: HTML/JS puro
 - Rodapé discreto no canto inferior esquerdo: "PICORELLI ASSESSORIA ESPORTIVA" sobre uma linha fina.
 - Sem numeração de slide na arte (nada de "02 / 07" ou similar).
 
-## Fotos de fundo
-- Foto do slide XX fica em `fotos/foto-XX.jpg` (HEIC/outros formatos: converter para JPG ~1440px de largura com `pillow-heif`).
-- Aplicar com `<div class="photo"><img src="../fotos/foto-XX.jpg" style="object-position: …"><i class="veil"></i></div>` logo após `<body>` e `S.photo(t, fim)` no `seek`.
-- `object-fit: cover`, posição escolhida para não cortar rostos; película escura uniforme `rgba(11, 11, 12, 0.72)`.
-- Zoom suave em loop 1,00 → 1,03 → 1,00, terminando antes dos últimos 0,8s.
+## Camadas dos slides 2+ (de trás para frente) — `S.layers({...})` em `scene.js`
+- **slide-01.html é a capa aprovada: não mexer.** Ele é a fonte do sistema de linhas.
+1. **Foto** (opcional): `fotos/foto-XX.jpg`, `object-fit: cover`, `object-position` escolhido para não cortar rostos; zoom suave em loop 1,00 → 1,03 → 1,00 só com `transform: scale()` (sem `translate3d`, sem `will-change`), voltando ao repouso antes dos últimos 0,8s (`S.photo(t, 5.0)`). Sem foto, o arquivo ausente é ignorado e fica o fundo preto fosco `#0B0B0C`. HEIC/outros formatos: converter para JPG ~1440px de largura com `pillow-heif`.
+2. **Película editorial**: camada uniforme `rgba(11, 11, 12, 0.72)` (pode subir até 0.76 quando os gráficos pedirem); nunca degradê.
+3. **Linhas do Slide 1**: malha de ruas inclinada (-14°), avenidas brancas finas e rota pontilhada oliva `#73874D` com opacidade discreta; fluxo nas batidas (`S.mapSeek(t)`: a rota avança 1 casa por batida e pulsos brancos percorrem as linhas). Sem foto, as linhas podem ficar mais presentes (`mapNoPhoto`).
+4. **Conteúdo**: tipografia cinética + SVG minimalista (branco `#F5F5F5` + oliva `#73874D`).
+- Casos especiais de enquadramento ficam no próprio slide (ex.: slide 7 com escala-base 1,22 ancorada no topo para esconder barra de interface → zoom 1,22 → 1,25 → 1,22).
 
 ## Estrutura
 - `slides/slide-XX.html` — cena de cada slide (usa `slides/engine.js`).
 - `slides/engine.js` — utilitários puros de tempo (easing, batidas, mola, pulso).
-- `slides/base.css` + `slides/scene.js` — estilo e helpers de cena compartilhados (slides 02+).
+- `slides/base.css` + `slides/scene.js` — estilo, camadas (foto/película/linhas) e helpers de cena compartilhados (slides 02+).
 - `fonts/` — Inter / Inter Display (licença OFL), carregadas localmente.
 - `render.js` — `node render.js slides/slide-01.html slide-01.mp4 4` (captura, áudio, mixagem -14 LUFS e MP4 final). Atalhos: `npm run render:02` … `npm run render:all`.
 - FFmpeg: usa o do sistema; se não existir, usa o pacote npm `ffmpeg-static`.

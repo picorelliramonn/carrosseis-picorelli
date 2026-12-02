@@ -6,33 +6,35 @@
 <link rel="stylesheet" href="base.css">
 <style>
   .title { top: 196px; font-size: 104px; }
-  #route { left: 72px; top: 520px; }
-  .blk { position: absolute; left: 72px; width: 936px; height: 170px; }
-  .blk svg { left: 26px; top: 26px; }
+  #route { left: 72px; top: 460px; }
+  .count { font: 900 68px "InterDisplay", sans-serif; fill: var(--fg); letter-spacing: -0.02em; }
+  .blk { position: absolute; left: 72px; width: 936px; height: 170px; background: rgba(11, 11, 12, 0.35); }
+  .blk svg.ico { left: 26px; top: 26px; }
   .blk .p { left: 150px; top: 32px; width: 740px; }
   #b1 { top: 770px; } #b2 { top: 964px; }
+  #ring { left: 7px; top: 7px; }
 </style>
 </head>
 <body>
-
   <h1 class="title">
     <span class="line">Sábado é dia</span>
     <span class="line">de <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">longão.</span></span></span>
   </h1>
 
-  <svg id="route" width="936" height="190" viewBox="0 0 936 190">
-    <line class="s dim" x1="20" y1="96" x2="916" y2="96" stroke-dasharray="10 10"/>
-    <line id="done" class="s" x1="20" y1="96" x2="916" y2="96" style="stroke-width:4"/>
+  <svg id="route" width="936" height="250" viewBox="0 0 936 250">
+    <text id="cnt" class="count" x="20" y="64">21,1</text><text class="svgt" x="178" y="62">KM</text>
+    <line class="s dim" x1="20" y1="156" x2="916" y2="156" stroke-dasharray="10 10"/>
+    <line id="done" class="s" x1="20" y1="156" x2="916" y2="156" style="stroke-width:4"/>
+    <line id="streak" class="s" x1="20" y1="156" x2="20" y2="156" style="stroke-width:4"/>
     <g id="ticks"></g>
-    <circle class="ff" cx="20" cy="96" r="7"/>
-    <g id="end"><circle class="s" cx="916" cy="96" r="11"/><circle class="fa" cx="916" cy="96" r="5"/></g>
-    <g id="mk"><path class="fa" d="M0 -22 L-12 -42 H12 Z"/><circle class="ff" r="9"/><line class="s thin" x1="0" y1="-14" x2="0" y2="-20"/></g>
-    <text class="svgt" x="20" y="148">KM 0</text>
-    <text class="svgt" x="916" y="148" text-anchor="end">ÚLTIMO KM</text>
+    <circle class="ff" cx="20" cy="156" r="7"/>
+    <g id="mk"><path class="fa" d="M0 -22 L-12 -42 H12 Z"/><circle class="ff" r="9"/></g>
+    <text class="svgt" x="20" y="206">KM 0</text>
+    <text id="chegada" class="svgt" x="916" y="206" text-anchor="end">CHEGADA</text>
   </svg>
 
   <div class="card blk" id="b1">
-    <svg width="92" height="118" viewBox="0 0 92 118" id="flagIco">
+    <svg class="ico" width="92" height="118" viewBox="0 0 92 118">
       <line class="s" x1="22" y1="8" x2="22" y2="110"/>
       <g id="flag"><path class="s acc" d="M22 12 H72 L62 30 L72 48 H22"/></g>
       <line class="s dim thin" x1="6" y1="110" x2="62" y2="110"/>
@@ -40,14 +42,16 @@
     <p class="p"><b>Na pista:</b> cada um na sua distância, com a turma puxando junto.</p>
   </div>
   <div class="card blk" id="b2">
-    <svg width="92" height="118" viewBox="0 0 92 118" id="dropIco">
-      <defs><clipPath id="lvl"><rect id="lvlRect" x="0" y="0" width="92" height="118"/></clipPath>
-        <clipPath id="dropShape"><path d="M46 8 C 46 8, 18 44, 18 70 A28 28 0 0 0 74 70 C 74 44, 46 8, 46 8 Z"/></clipPath></defs>
-      <g clip-path="url(#dropShape)"><rect class="fa" x="0" y="0" width="92" height="118" clip-path="url(#lvl)"/></g>
-      <g id="drop"><path class="s" d="M46 8 C 46 8, 18 44, 18 70 A28 28 0 0 0 74 70 C 74 44, 46 8, 46 8 Z"/>
-      <path class="s thin" d="M32 70 A14 14 0 0 0 44 84" style="opacity:.8"/></g>
+    <svg id="ring" width="920" height="154" viewBox="0 0 920 154"><rect id="ringR" x="2" y="2" width="916" height="150" fill="none" stroke="#73874D" stroke-width="3"/></svg>
+    <svg class="ico" width="92" height="118" viewBox="0 0 92 118">
+      <g id="drop">
+        <path class="fa" d="M46 48 C 30 60, 22 64, 22 74 A24 24 0 0 0 70 74 C 70 64, 62 60, 46 48 Z" style="opacity:.9"/>
+        <path class="s" d="M46 10 C 46 10, 18 46, 18 72 A28 28 0 0 0 74 72 C 74 46, 46 10, 46 10 Z"/>
+        <path class="s thin" d="M32 72 A14 14 0 0 0 44 86" style="opacity:.8"/>
+      </g>
+      <line class="s dim thin" x1="14" y1="112" x2="78" y2="112"/>
     </svg>
-    <p class="p" id="t2"><b>No último km:</b> hidratação, recovery, parceiros e resenha.</p>
+    <p class="p"><b>Após o longão:</b> hidratação, recovery, parceria e um café da manhã.</p>
   </div>
 
   <div class="footer">
@@ -58,56 +62,72 @@
 <script src="engine.js"></script>
 <script src="scene.js"></script>
 <script>
-  const E = Engine, S = Scene, B = E.BEAT, f = S.f;
-  const NS = "http://www.w3.org/2000/svg";
-  const X0 = 20, X1 = 916, STEPS = 7, W = (X1 - X0) / STEPS;
-  const ticks = [];
-  for (let k = 1; k < STEPS; k++) {
-    const l = document.createElementNS(NS, "line");
-    [["x1", X0 + k * W], ["x2", X0 + k * W], ["y1", 84], ["y2", 108], ["class", "s thin"]].forEach(([a, v]) => l.setAttribute(a, v));
-    S.$("ticks").appendChild(l); ticks.push(l);
-  }
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  S.layers({ foto: "foto-05.jpg", pos: "center 35%", veil: 0.72 });
 
-  // Volta rápida ao KM 0 (0,3–0,9s) e avanço de 1 km por batida, chegando em 1,0s, 1,5s … 4,0s.
-  const REW = (t) => E.ease.inOutCubic(E.prog(t, 0.3, 0.6));
-  const stepT = (k) => 1.0 + (k - 1) * B; // k = 1..7
-  function pos(t) {
-    let p = STEPS * (1 - REW(t));
-    for (let k = 1; k <= STEPS; k++) p += E.ease.inOutCubic(E.prog(t, stepT(k) - 0.28, 0.28));
-    return p;
-  }
+  const X0 = 20, X1 = 916, KM = 21.1;
+  const MARKS = [5, 10, 15, 21.1].map((km, i) => {
+    const x = X0 + (X1 - X0) * (km / KM);
+    const g = mk(S.$("ticks"), "g", {});
+    mk(g, "line", { class: "s thin", x1: x, x2: x, y1: 142, y2: 170 });
+    const dot = mk(g, "circle", { cx: x, cy: 156, r: 6, class: "fa" });
+    const tx = mk(g, "text", { class: "svgt", x: i === 3 ? x - 22 : x, y: 122, "text-anchor": i === 3 ? "end" : "middle" }); tx.textContent = ["5K", "10K", "15K", "21K"][i];
+    return { km, x, g, dot, tx };
+  });
+
+  // Progresso: volta rápida ao KM 0 (0,25–0,65s) e corrida em velocidade até a CHEGADA em 3,0s.
+  const RUN0 = 0.8, RUN1 = 3.0;
+  const prog = (t) => (t < RUN0 ? 1 - E.ease.inOutCubic(E.prog(t, 0.25, 0.4)) : E.ease.inOutSine(E.prog(t, RUN0, RUN1 - RUN0)));
+  // Instante em que cada marca é cruzada (inverso do ease, calculado uma vez).
+  MARKS.forEach((m) => { const u = m.km / KM; m.t = RUN0 + (RUN1 - RUN0) * (Math.acos(1 - 2 * u) / Math.PI); });
 
   function seek(t) {
+    S.mapSeek(t);
+    S.photo(t, 5.0);
     S.titleLines(t, 0, -22);
     S.bands(t, [B]);
 
-    const p = pos(t), x = X0 + p * W;
-    // Pequeno impacto a cada km cravado.
-    let ky = 0, ksx = 1, ksy = 1;
-    for (let k = 1; k <= STEPS; k++) { const kk = E.kick(t, stepT(k), 0.45, 6, 0.10); ky += kk.y; ksx *= kk.sx; ksy *= kk.sy; }
-    const fade = 1 - 0.55 * E.bump(t, 0.3, 0.6);
-    S.g(S.$("mk"), { x, y: 96 + ky, sx: ksx, sy: ksy });
-    S.$("mk").style.opacity = f(fade, 4);
+    const p = prog(t), x = X0 + p * (X1 - X0);
     S.$("done").setAttribute("x2", f(x));
-    ticks.forEach((l, i) => (l.style.stroke = (i + 1) <= p + 1e-6 ? "#F5F5F5" : "rgba(184,187,194,0.35)"));
+    // Traço de velocidade atrás do marcador enquanto corre.
+    const sp = E.bump(t, RUN0, RUN1 - RUN0);
+    S.$("streak").setAttribute("x1", f(Math.max(X0, x - 140 * sp))); S.$("streak").setAttribute("x2", f(x));
+    S.$("streak").style.opacity = f(sp, 4);
+    const mkk = E.kick(t, RUN1, 0.6, 7, 0.14);
+    S.g(S.$("mk"), { x, y: 156 + mkk.y, sx: mkk.sx, sy: mkk.sy });
 
-    // Chegada (4,0s): ponto final pulsa e a gota enche com peso.
-    const endS = 1 + 0.5 * E.bump(t, 4.0, 0.5);
-    S.g(S.$("end"), { sx: endS, sy: endS, ox: 916, oy: 96 });
+    // Contador sincronizado ao marcador.
+    S.$("cnt").textContent = (KM * p).toFixed(1).replace(".", ",");
 
-    const empty = E.ease.inOutCubic(E.prog(t, 0.3, 0.5));
-    const refill = E.outBack(E.prog(t, 4.0, 0.5), 1.8);
-    const level = 0.62 * (1 - empty + refill);   // fração cheia da gota
-    S.$("lvlRect").setAttribute("y", f(8 + (1 - level) * 90));
-    const dk = E.kick(t, 4.0, 0.8, -8, 0.06);
-    S.g(S.$("drop"), { y: dk.y, sx: dk.sx, sy: dk.sy, ox: 46, oy: 98 });
-    S.$("drop").style.stroke = S.mix("#F5F5F5", "#6E7178", empty * (1 - refill));
-    S.$("drop").querySelectorAll("path").forEach((pa) => (pa.style.stroke = S.mix("#F5F5F5", "#6E7178", empty * (1 - refill))));
+    // Marcas 5K · 10K · 15K · 21K acendem ao serem cruzadas.
+    MARKS.forEach((m) => {
+      const lit = t < 0.25 || t >= m.t || p >= m.km / KM - 1e-6 ? 1 : 0;
+      const pop = 1 + 0.9 * E.bump(t, m.t, 0.35);
+      S.g(m.dot, { sx: lit * pop, sy: lit * pop, ox: m.x, oy: 156 });
+      m.tx.style.fill = lit ? "#F5F5F5" : "#6E7178";
+    });
+    S.$("chegada").style.fill = S.mix("#B8BBC2", "#F5F5F5", E.pulse(t, RUN1, 0.5));
 
-    // Blocos: 01 na largada (1,0s), 02 na chegada (4,0s).
-    S.kick(S.$("b1"), t, 1.0, 10, { axis: "x", dur: 0.8, squash: 0 });
-    S.kick(S.$("b2"), t, 4.0, 10, { axis: "x", dur: 0.8, squash: 0 });
-    const fk = E.kick(t, 1.0, 0.8, 8, 0.0);
+    // Gota: some na volta, cai com peso após a chegada (estica na queda, achata no impacto em 3,5s).
+    const away = E.ease.inOutCubic(E.prog(t, 0.25, 0.3));
+    const fall = E.prog(t, 3.1, 0.4);
+    let dy, sY = 1, op;
+    if (t < 3.1) { dy = -90 * away; op = 1 - away; }
+    else { dy = -90 * (1 - fall * fall); op = E.clamp(fall * 4); sY = 1 + 0.28 * fall * (t < 3.5 ? 1 : 0); }
+    const dk = E.kick(t, 3.5, 0.8, 6, 0.22);
+    S.g(S.$("drop"), { y: dy + dk.y, sx: dk.sx / Math.sqrt(sY), sy: dk.sy * sY, ox: 46, oy: 100 });
+    S.$("drop").style.opacity = f(op, 4);
+
+    // Anel oliva em volta do bloco de recovery abre no impacto.
+    const R = S.$("ringR"), P = 2 * (916 + 150);
+    const drawn = (1 - E.ease.inOutCubic(E.prog(t, 0.25, 0.3))) * (t < 3.5 ? 1 : 0) + (t >= 3.5 ? E.ease.outCubic(E.prog(t, 3.5, 0.6)) : 0);
+    R.style.strokeDasharray = `${f(P, 2)} ${f(P, 2)}`;
+    R.style.strokeDashoffset = f(P * (1 - drawn), 2);
+    S.g(R, { sx: 1 + 0.01 * E.bump(t, 3.5, 0.5), sy: 1 + 0.06 * E.bump(t, 3.5, 0.5), ox: 460, oy: 77 });
+
+    S.kick(S.$("b1"), t, RUN0, 10, { axis: "x", dur: 0.8, squash: 0 });
+    S.kick(S.$("b2"), t, 3.5, 10, { axis: "x", dur: 0.8, squash: 0 });
+    const fk = E.kick(t, RUN0, 0.8, 8, 0.0);
     S.g(S.$("flag"), { sx: 1 + fk.y * 0.02, ox: 22, oy: 30 });
 
     S.footer(t, 1.0, 3.6);

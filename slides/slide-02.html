@@ -7,26 +7,25 @@
 <style>
   .title { top: 196px; font-size: 86px; }
   #txt { top: 516px; width: 920px; font-size: 35px; }
-  .ill-card { top: 650px; width: 296px; height: 278px; }
+  .ill-card { top: 650px; width: 296px; height: 278px; background: rgba(11, 11, 12, 0.35); }
   .ill-card svg { left: -1px; top: -1px; }
   .ill-card .cap { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; }
   #c1 { left: 72px; } #c2 { left: 392px; } #c3 { left: 712px; }
-  #tip { left: 72px; top: 958px; width: 936px; height: 168px; }
+  #tip { left: 72px; top: 958px; width: 936px; height: 168px; background: rgba(11, 11, 12, 0.35); }
   #tip svg { left: 34px; top: 22px; }
   #tip .p { left: 168px; top: 37px; width: 720px; font-size: 34px; color: var(--fg2); }
 </style>
 </head>
 <body>
-
   <h1 class="title">
     <span class="line">O treino começa</span>
     <span class="line">antes da</span>
     <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">corrida.</span></span></span>
   </h1>
 
-  <p class="p" id="txt">Chega, guarda suas coisas, <span id="w-cafe">toma café</span> e <span id="w-crea">creatina</span>, <span id="w-sol">vê o sol nascer</span> e coloca o papo em dia.</p>
+  <p class="p" id="txt">Chega, guarda suas coisas, <span class="kw" id="w-cafe">toma café</span> e <span class="kw" id="w-crea">creatina</span>, <span class="kw" id="w-sol">vê o sol nascer</span> e coloca o papo em dia.</p>
 
-  <!-- 1. Sol nascendo -->
+  <!-- Ato 1: sol nascendo -->
   <div class="card ill-card" id="c1">
     <svg width="296" height="210" viewBox="0 0 296 210">
       <defs><clipPath id="sky"><rect x="0" y="0" width="296" height="150"/></clipPath></defs>
@@ -42,7 +41,7 @@
     <div class="cap" id="cap1">Nascer do sol</div>
   </div>
 
-  <!-- 2. Café -->
+  <!-- Ato 2: café -->
   <div class="card ill-card" id="c2">
     <svg width="296" height="210" viewBox="0 0 296 210">
       <g id="steam">
@@ -54,40 +53,40 @@
         <path class="s" d="M104 112 H192 L184 176 Q183 182 177 182 H119 Q113 182 112 176 Z"/>
         <path class="s" d="M190 126 H200 A16 16 0 0 1 200 158 H186"/>
         <line class="s acc" x1="110" y1="128" x2="186" y2="128"/>
-        <line class="s" x1="88" y1="194" x2="208" y2="194"/>
       </g>
+      <line class="s" id="saucer" x1="88" y1="194" x2="208" y2="194"/>
     </svg>
     <div class="cap" id="cap2">Café</div>
   </div>
 
-  <!-- 3. Creatina -->
+  <!-- Ato 3: creatina -->
   <div class="card ill-card" id="c3">
     <svg width="296" height="210" viewBox="0 0 296 210">
       <g transform="translate(150 128) scale(1.25) translate(-170 -128)">
-      <g id="scoop">
-        <path class="s" d="M150 62 H194 V86 A8 8 0 0 1 186 94 H158 A8 8 0 0 1 150 86 Z"/>
-        <line class="s" x1="150" y1="72" x2="92" y2="64"/>
-        <g id="heap"><rect class="fa" x="160" y="56" width="6" height="6"/><rect class="ff" x="168" y="54" width="6" height="6"/><rect class="fa" x="176" y="56" width="6" height="6"/><rect class="ff" x="184" y="58" width="5" height="5"/></g>
-      </g>
-      <g id="drops"></g>
-      <g id="pile"></g>
-      <path class="s" d="M160 128 L164 186 H204 L208 128"/>
-      <line class="s dim thin" x1="110" y1="196" x2="250" y2="196"/>
+        <g id="scoop">
+          <path class="s" d="M150 62 H194 V86 A8 8 0 0 1 186 94 H158 A8 8 0 0 1 150 86 Z"/>
+          <line class="s" x1="150" y1="72" x2="92" y2="64"/>
+          <g id="heap"><rect class="fa" x="160" y="56" width="6" height="6"/><rect class="ff" x="168" y="54" width="6" height="6"/><rect class="fa" x="176" y="56" width="6" height="6"/><rect class="ff" x="184" y="58" width="5" height="5"/></g>
+        </g>
+        <g id="drops"></g>
+        <g id="pile"></g>
+        <path class="s" d="M160 128 L164 186 H204 L208 128"/>
+        <line class="s dim thin" x1="110" y1="196" x2="250" y2="196"/>
       </g>
     </svg>
     <div class="cap" id="cap3">Creatina</div>
   </div>
 
-  <!-- Card inferior -->
+  <!-- Card do treinador -->
   <div class="card" id="tip">
-    <svg width="100" height="124" viewBox="0 0 100 124" id="board">
+    <svg width="100" height="124" viewBox="0 0 100 124">
       <rect class="s" x="16" y="16" width="68" height="96" rx="4"/>
       <rect class="s acc" x="34" y="8" width="32" height="15" rx="3"/>
       <line class="s dim thin" x1="30" y1="42" x2="70" y2="42"/>
       <line class="s dim thin" x1="30" y1="54" x2="60" y2="54"/>
-      <g id="check"><path class="s" style="stroke-width:4" d="M33 82 L44 93 L67 68"/></g>
+      <path id="check" class="s" style="stroke-width:4" d="M33 82 L44 93 L67 68"/>
     </svg>
-    <p class="p" id="tiptxt"><b>Dúvida na planilha?</b> O treinador ajusta com você antes da largada.</p>
+    <p class="p"><b>Dúvida na planilha?</b> O treinador ajusta com você antes da largada.</p>
   </div>
 
   <div class="footer">
@@ -98,74 +97,79 @@
 <script src="engine.js"></script>
 <script src="scene.js"></script>
 <script>
-  const E = Engine, S = Scene, B = E.BEAT, f = S.f;
-  const NS = "http://www.w3.org/2000/svg";
-  const mk = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  S.layers({ foto: "foto-02.jpg", pos: "center 20%", veil: 0.72 });
 
-  // Raios curtos do sol (metade superior)
   const rays = [];
   for (let i = 0; i < 7; i++) {
     const a = Math.PI + (Math.PI * (i + 0.5)) / 7;
     rays.push({ a, n: mk(S.$("rays"), "line", { class: "s" + (i % 3 === 1 ? " acc" : "") }) });
   }
-  // Pilha de pó (posições fixas)
-  const pileRows = [[5, 180], [4, 174], [3, 168], [2, 162]];
-  pileRows.forEach(([n, y], r) => { for (let i = 0; i < n; i++) mk(S.$("pile"), "rect", { class: (i + r) % 2 ? "fa" : "ff", x: 184 - n * 3 + i * 6, y, width: 5, height: 5 }); });
-  // Partículas que caem (posições fixas, sem aleatoriedade)
-  const dropSpec = [[-6, 0], [2, 0.05], [8, 0.1], [-2, 0.14], [5, 0.19], [-8, 0.24]];
-  const drops = dropSpec.map(([dx, delay], i) => ({ dx, delay, n: mk(S.$("drops"), "rect", { class: i % 2 ? "fa" : "ff", width: 5, height: 5, x: 0, y: 0 }) }));
-  const LIP = { x: 183, y: 107 }; const FLOOR = 158;
+  [[5, 180], [4, 174], [3, 168], [2, 162]].forEach(([n, y], r) => { for (let i = 0; i < n; i++) mk(S.$("pile"), "rect", { class: (i + r) % 2 ? "fa" : "ff", x: 184 - n * 3 + i * 6, y, width: 5, height: 5 }); });
+  const drops = [[-6, 0], [2, 0.05], [8, 0.1], [-2, 0.14], [5, 0.19], [-8, 0.24]]
+    .map(([dx, delay], i) => ({ dx, delay, n: mk(S.$("drops"), "rect", { class: i % 2 ? "fa" : "ff", width: 5, height: 7, x: 0, y: 0 }) }));
+  const LIP = { x: 183, y: 107 }, FLOOR = 158;
+  const ACT1 = 0.5, ACT2 = 1.5, ACT3 = 2.5, CHECK = 3.5;
 
   function seek(t) {
+    S.mapSeek(t);
+    S.photo(t, 5.0);
     S.titleLines(t, 0, -20);
     S.bands(t, [2 * B]);
 
-    // 1. Sol: afunda rápido e nasce com peso (ultrapassa e assenta); raios expandem na batida 4 (2,0s).
-    const sink = 62 * E.ease.inOutCubic(E.prog(t, 0.6, 0.35));
-    const rise = 1 - E.outBack(E.prog(t, 1.0, 1.0), 1.3);
-    const sy = t < 1.0 ? sink : 62 * rise;
+    // Ato 1 (0,5s): sol afunda rápido e nasce com peso; raios pulsam em 1,0s e 1,5s.
+    const sink = 62 * E.ease.inOutCubic(E.prog(t, 0.1, 0.3));
+    const sy = t < ACT1 ? sink : 62 * (1 - E.outBack(E.prog(t, ACT1, 0.8), 1.4));
     S.g(S.$("sun"), { y: sy });
-    const k = 1 - E.clamp(sy / 62, -0.2, 1);
-    const pop = 1 + 0.45 * E.bump(t, 2.0, 0.5);
+    const k = E.clamp(1 - sy / 62, 0, 1.2);
+    const pop = 1 + 0.5 * E.bump(t, 1.0, 0.4) + 0.3 * E.bump(t, 1.5, 0.4);
     rays.forEach(({ a, n }) => {
       const r0 = 58 + sy, r1 = r0 + 16 * k * pop;
       n.setAttribute("x1", f(148 + Math.cos(a) * r0)); n.setAttribute("y1", f(150 + Math.sin(a) * r0));
       n.setAttribute("x2", f(148 + Math.cos(a) * r1)); n.setAttribute("y2", f(150 + Math.sin(a) * r1));
-      n.style.opacity = f(E.clamp(k, 0, 1), 4);
+      n.style.opacity = f(E.clamp(k), 4);
     });
-    S.word(S.$("w-sol"), t, 1.0, 0.8);
-    S.word(S.$("cap1"), t, 1.0, 0.8);
+    S.wordK(S.$("w-sol"), t, ACT1, 0.5);
+    S.word(S.$("cap1"), t, ACT1, 0.5);
 
-    // 2. Café: vapor sobe em curva (4 períodos inteiros); xícara pisa na batida 5 (2,5s).
-    ["st1", "st2", "st3"].forEach((id, i) => S.scroll(S.$(id), t, 0.5, 4.0, 22, 4 + i % 2, -1));
-    const ck = E.kick(t, 2.5, 0.8, -10, 0.05);
-    S.g(S.$("cup"), { y: ck.y, sx: ck.sx, sy: ck.sy, ox: 148, oy: 194 });
-    S.word(S.$("w-cafe"), t, 2.5, 0.3);
-    S.word(S.$("cap2"), t, 2.5, 0.3);
+    // Ato 2 (1,5s): xícara sobe e cai com impacto elástico; vapor sobe em onda.
+    const lift = -34 * E.ease.outCubic(E.prog(t, 1.08, 0.3));
+    const fall = E.prog(t, 1.38, 0.12);
+    const cy = t < 1.38 ? lift : -34 * (1 - fall * fall);
+    const ck = E.kick(t, ACT2, 0.8, 7, 0.16);
+    const stretch = t > 1.38 && t < ACT2 ? 1 + 0.08 * fall : 1;
+    S.g(S.$("cup"), { y: cy + ck.y, sx: ck.sx / Math.sqrt(stretch), sy: ck.sy * stretch, ox: 148, oy: 186 });
+    S.g(S.$("saucer"), { sx: 1 + 0.12 * E.bump(t, ACT2, 0.35), ox: 148, oy: 194 });
+    ["st1", "st2", "st3"].forEach((id, i) => S.scroll(S.$(id), t, 0.5, 4.0, 22, 4 + (i % 2), -1));
+    S.wordK(S.$("w-cafe"), t, ACT2, 0.4);
+    S.word(S.$("cap2"), t, ACT2, 0.4);
 
-    // 3. Creatina: scoop inclina até a batida 6 (3,0s); pó cai com gravidade e bate na batida 7 (3,5s).
-    const tilt = 38 * (E.ease.inOutCubic(E.prog(t, 2.7, 0.3)) - E.ease.inOutCubic(E.prog(t, 3.35, 0.45))) + E.spring(t, 3.8, 0.7, 10);
+    // Ato 3 (2,5s): medidor inclina; pó cai com gravidade e bate em 3,0s (achatamento).
+    const tilt = 38 * (E.ease.inOutCubic(E.prog(t, 2.2, 0.3)) - E.ease.inOutCubic(E.prog(t, 2.85, 0.45))) + E.spring(t, 3.3, 0.7, 10);
     S.g(S.$("scoop"), { r: tilt, ox: 120, oy: 68 });
-    S.$("heap").style.opacity = f(1 - E.prog(t, 3.0, 0.25) + E.ease.inOutCubic(E.prog(t, 4.0, 0.6)), 4);
+    S.$("heap").style.opacity = f(1 - E.prog(t, ACT3, 0.25) + E.ease.inOutCubic(E.prog(t, 3.5, 0.6)), 4);
     drops.forEach(({ dx, delay, n }) => {
-      const t0 = 3.0 + delay * 0.4, u = E.prog(t, t0, 0.5 - delay * 0.4);
-      const live = t > t0 && t < 3.62;
-      const y = LIP.y + (FLOOR - LIP.y) * u * u;              // gravidade
+      const t0 = ACT3 + delay * 0.4, u = E.prog(t, t0, 0.5 - delay * 0.4);
+      const y = LIP.y + (FLOOR - LIP.y) * u * u;
       n.setAttribute("x", f(LIP.x + dx * u - 2.5)); n.setAttribute("y", f(y));
-      n.style.opacity = live ? f(1 - E.prog(t, 3.5, 0.12), 4) : "0";
+      n.setAttribute("height", f(5 + 4 * u));                    // estica na queda
+      n.style.opacity = t > t0 && t < 3.12 ? f(1 - E.prog(t, 3.0, 0.12), 4) : "0";
     });
-    const pk = E.kick(t, 3.5, 0.8, 6, 0.10);
+    const pk = E.kick(t, 3.0, 0.8, 6, 0.12);
     S.g(S.$("pile"), { y: pk.y, sx: pk.sx, sy: pk.sy, ox: 184, oy: 186 });
-    S.word(S.$("w-crea"), t, 3.0, 0.6);
-    S.word(S.$("cap3"), t, 3.0, 0.6);
+    S.wordK(S.$("w-crea"), t, ACT3, 0.4);
+    S.word(S.$("cap3"), t, ACT3, 0.4);
 
-    // Card inferior: check sai e entra com estalo na batida 8 (4,0s); prancheta pisa junto.
-    const out = E.ease.inOutCubic(E.prog(t, 3.65, 0.25));
-    const inn = E.outBack(E.prog(t, 4.0, 0.35), 2.2);
-    const cs = 1 - 0.45 * out + 0.45 * inn;
-    S.g(S.$("check"), { sx: cs, sy: cs, ox: 50, oy: 80 });
-    S.$("check").style.opacity = f(1 - out + inn, 4);
-    S.kick(S.$("tip"), t, 4.0, -8, { dur: 0.8, squash: 0.012 });
+    // Card do treinador: check fecha com estalo em 3,5s.
+    const L = 52;
+    const undraw = E.ease.inOutCubic(E.prog(t, 3.05, 0.2));
+    const draw = E.ease.outCubic(E.prog(t, CHECK, 0.3));
+    const ch = S.$("check");
+    ch.style.strokeDasharray = `${L} ${L}`;
+    ch.style.strokeDashoffset = f(L * (undraw - draw), 3);
+    const cs = E.kick(t, CHECK + 0.3, 0.6, 1, 0);
+    S.g(ch, { sx: 1 + 0.12 * cs.y, sy: 1 + 0.12 * cs.y, ox: 50, oy: 80 });
+    S.kick(S.$("tip"), t, CHECK, -8, { dur: 0.8, squash: 0.012 });
 
     S.footer(t, 1.0, 3.6);
   }

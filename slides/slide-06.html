@@ -6,17 +6,16 @@
 <link rel="stylesheet" href="base.css">
 <style>
   .title { top: 196px; font-size: 86px; }
-  .row { position: absolute; left: 72px; width: 936px; height: 170px; border-bottom: 1px solid var(--line); }
-  .row .card { left: 0; top: 14px; width: 142px; height: 142px; }
+  .row { position: absolute; left: 72px; width: 936px; height: 170px; border-bottom: 1px solid var(--line); transform-origin: 0% 50%; }
+  .row .card { left: 0; top: 14px; width: 142px; height: 142px; background: rgba(11, 11, 12, 0.45); }
   .row .card svg { left: -1px; top: -1px; }
   .row .num { position: absolute; left: 180px; top: 42px; font: 600 22px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--ill); }
   .row .txt { position: absolute; left: 180px; top: 78px; width: 740px; font: 600 38px/1.2 "InterText", sans-serif; color: var(--fg); letter-spacing: -0.01em; }
   #r1 { top: 470px; } #r2 { top: 660px; } #r3 { top: 850px; }
-  #base { top: 1076px; width: 800px; }
+  #base { top: 1072px; width: 770px; }
 </style>
 </head>
 <body>
-
   <h1 class="title">
     <span class="line">A turma também</span>
     <span class="line">sai do <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">asfalto.</span></span></span>
@@ -24,8 +23,8 @@
 
   <div class="row" id="r1">
     <div class="card"><svg width="144" height="144" viewBox="0 0 144 144">
-      <path class="s" d="M18 112 L54 62 L70 82 L92 46 L126 112"/>
-      <path class="s acc" d="M42 112 C 62 106, 58 96, 72 92 S 86 74, 92 52" stroke-dasharray="5 6"/>
+      <path id="ridge" class="s" d="M18 112 L54 62 L70 82 L92 46 L126 112"/>
+      <path id="trail" class="s acc" d="M42 112 C 62 106, 58 96, 72 92 S 86 74, 92 52" stroke-dasharray="5 6"/>
       <path id="trace" class="s" d="M42 112 C 62 106, 58 96, 72 92 S 86 74, 92 52" style="stroke-width:3.5"/>
       <g id="summit"><line class="s" x1="92" y1="46" x2="92" y2="22"/><path class="fa" d="M92 22 H112 L106 29 L112 36 H92 Z"/></g>
       <line class="s dim thin" x1="12" y1="120" x2="132" y2="120"/>
@@ -50,13 +49,14 @@
       <circle class="s" cx="72" cy="72" r="46"/>
       <circle class="s dim thin" cx="72" cy="72" r="36"/>
       <g class="s thin"><line x1="72" y1="26" x2="72" y2="34"/><line x1="72" y1="110" x2="72" y2="118"/><line x1="26" y1="72" x2="34" y2="72"/><line x1="110" y1="72" x2="118" y2="72"/></g>
-      <g id="needle"><path class="fa" d="M72 42 L80 72 L64 72 Z"/><path class="s" d="M64 72 L72 102 L80 72"/></g>
+      <text class="svgt" x="72" y="20" text-anchor="middle" style="fill:#F5F5F5">N</text>
+      <g id="needle"><path class="fa" d="M72 40 L80 72 L64 72 Z"/><path class="s" d="M64 72 L72 104 L80 72"/></g>
       <circle class="ff" cx="72" cy="72" r="4"/>
     </svg></div>
     <div class="num">03</div><div class="txt">Todo mês, um desafio novo ao ar livre</div>
   </div>
 
-  <p class="p" id="base">Outro jeito de evoluir com a <b>mesma turma.</b></p>
+  <p class="p" id="base">Um método para você sair da monotonia e fortalecer com a <b>mesma turma.</b></p>
 
   <div class="footer">
     <div class="rule"><div class="runner" id="runner"></div></div>
@@ -67,35 +67,51 @@
 <script src="scene.js"></script>
 <script>
   const E = Engine, S = Scene, B = E.BEAT, f = S.f;
-  const NEEDLE = 32; // ângulo de repouso
+  S.layers({ foto: "foto-06.jpg", pos: "center 75%", veil: 0.72 });
+  const STAMP = [0.5, 1.0, 1.5];   // batidas 1, 2 e 3
+
+  // Carimbo tático: some em 0,15s e crava na batida (cai de 1,08 → 1 em 0,12s e achata).
+  function stamp(n, t, t0) {
+    const out = E.ease.inOutCubic(E.prog(t, 0.12, 0.14));
+    const land = E.prog(t, t0 - 0.12, 0.12);
+    const k = E.kick(t, t0, 0.55, 1, 0);
+    let s, op;
+    if (t < t0 - 0.12) { s = 1 + 0.08 * out; op = 1 - out; }
+    else { s = 1 + 0.08 * (1 - land * land) - 0.025 * k.y; op = E.clamp(land * 3); }
+    const kx = E.kick(t, t0, 0.5, -10, 0);
+    n.style.transform = `translate(${f(kx.y)}px, 0px) scale(${f(s, 5)}, ${f(s - 0.03 * k.y, 5)})`;
+    n.style.opacity = f(op, 4);
+  }
 
   function seek(t) {
+    S.mapSeek(t);
+    S.photo(t, 5.0);
     S.titleLines(t, 0, -20);
     S.bands(t, [B]);
+    ["r1", "r2", "r3"].forEach((id, i) => stamp(S.$(id), t, STAMP[i]));
 
-    // Cascata: linhas pisam nas batidas 2, 3 e 4 (1,0 / 1,5 / 2,0s).
-    ["r1", "r2", "r3"].forEach((id, i) => S.kick(S.$(id), t, 1.0 + i * B, 14, { axis: "x", dur: 0.8, squash: 0 }));
-
-    // 01 Trilha: traço sobe a trilha e a bandeira crava no cume (2,0s).
-    S.tracer(S.$("trace"), t, 1.0, 1.0, 26);
-    const sk = E.kick(t, 2.0, 0.7, -8, 0.10);
+    // 01: perfil da trilha se desenha após o carimbo; bandeira crava no cume em 1,5s.
+    const rg = S.$("ridge"), RL = rg._L || (rg._L = rg.getTotalLength());
+    const dr = t < STAMP[0] ? 1 - E.prog(t, 0.12, 0.14) : E.ease.inOutCubic(E.prog(t, STAMP[0], 0.9));
+    rg.style.strokeDasharray = `${f(RL, 2)} ${f(RL, 2)}`;
+    rg.style.strokeDashoffset = f(RL * (1 - dr), 2);
+    S.tracer(S.$("trace"), t, 0.6, 0.9, 26);
+    const sk = E.kick(t, 1.5, 0.7, -9, 0.12);
     S.g(S.$("summit"), { y: sk.y, sx: sk.sx, sy: sk.sy, ox: 92, oy: 46 });
 
-    // 02 Kettlebell: sobe e desce com peso, impacto na batida 6 (3,0s).
-    const lift = -24 * (E.ease.outCubic(E.prog(t, 2.4, 0.35)) - E.ease.inOutCubic(E.prog(t, 2.75, 0.25)) * 1);
-    const fall = E.prog(t, 2.75, 0.25);
-    const kbY = t < 2.75 ? lift : -24 * (1 - fall * fall);      // queda com gravidade
-    const imp = E.kick(t, 3.0, 0.7, 4, 0.16);
+    // 02: kettlebell sobe e bate com peso em 2,0s.
+    const lift = -26 * E.ease.outCubic(E.prog(t, 1.4, 0.35));
+    const fall = E.prog(t, 1.75, 0.25);
+    const kbY = t < 1.75 ? lift : -26 * (1 - fall * fall);
+    const imp = E.kick(t, 2.0, 0.7, 5, 0.18);
     S.g(S.$("kb"), { y: kbY + imp.y, sx: imp.sx, sy: imp.sy, ox: 72, oy: 116 });
-    const gs = 1 + 0.25 * E.bump(t, 3.0, 0.4);
-    S.g(S.$("ground"), { sx: gs, ox: 72, oy: 120 });
+    S.g(S.$("ground"), { sx: 1 + 0.3 * E.bump(t, 2.0, 0.4), ox: 72, oy: 120 });
 
-    // 03 Bússola: agulha gira e trava na batida 8 (4,0s), com leve balanço.
-    const spin = 360 * 2 * E.ease.inOutCubic(E.prog(t, 3.0, 1.0));
-    const lock = E.spring(t, 4.0, 0.8, 26);
-    S.g(S.$("needle"), { r: NEEDLE + (spin % 360) + lock, ox: 72, oy: 72 });
+    // 03: agulha gira rápido (3 voltas) e trava no norte em 2,5s.
+    const spin = 1080 * E.ease.inOutCubic(E.prog(t, 1.6, 0.9));
+    S.g(S.$("needle"), { r: (spin % 360) + E.spring(t, 2.5, 0.8, 24), ox: 72, oy: 72 });
 
-    S.kick(S.$("base"), t, 4.0, -8, { dur: 0.8, squash: 0.01 });
+    S.kick(S.$("base"), t, 3.0, -8, { dur: 0.8, squash: 0.01 });
     S.footer(t, 1.0, 3.6);
   }
   S.boot(seek);
