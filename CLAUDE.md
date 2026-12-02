@@ -38,7 +38,7 @@ Vídeos curtos para carrossel do Instagram feitos **sem Remotion**: HTML/JS puro
 2. **Película editorial**: camada uniforme `rgba(11, 11, 12, 0.72)` (pode subir até 0.76 quando os gráficos pedirem); nunca degradê.
 3. **Linhas do Slide 1**: malha de ruas inclinada (-14°), avenidas brancas finas e rota pontilhada oliva `#73874D` com opacidade discreta; fluxo nas batidas (`S.mapSeek(t)`: a rota avança 1 casa por batida e pulsos brancos percorrem as linhas). Sem foto, as linhas podem ficar mais presentes (`mapNoPhoto`).
 4. **Conteúdo**: tipografia cinética + SVG minimalista (branco `#F5F5F5` + oliva `#73874D`).
-- Casos especiais de enquadramento ficam no próprio slide (ex.: slide 7 com escala-base 1,22 ancorada no topo para esconder barra de interface → zoom 1,22 → 1,25 → 1,22).
+- Casos especiais de enquadramento ficam no próprio slide: se uma foto tiver barra de interface (ex.: print do Instagram), usar `scale` base > 1 com `origin` ancorado (ex.: 1,22 → 1,25 → 1,22). Conferir a foto real antes: a foto-07 atual não tem barra e usa `center 80%` para mostrar a bandeira.
 
 ## Estrutura
 - `slides/slide-XX.html` — cena de cada slide (usa `slides/engine.js`).

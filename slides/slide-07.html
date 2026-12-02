@@ -76,8 +76,7 @@
 <script src="scene.js"></script>
 <script>
   const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
-  // Foto com barra do Instagram nos 15% inferiores: escala-base 1,22 ancorada no topo (zoom 1,22 → 1,25 → 1,22).
-  S.layers({ foto: "foto-07.jpg", pos: "center 15%", origin: "50% 15%", scale: 1.22, veil: 0.72 });
+  S.layers({ foto: "foto-07.jpg", pos: "center 80%", veil: 0.72 });   // foto recebida sem barra de interface: enquadra a bandeira, mar e céu
 
   // Linhas do mapa convergindo para o centro da grade de ícones.
   const C = { x: 540, y: 690 };
