@@ -32,7 +32,7 @@
     position: absolute; left: var(--safe); top: 420px;
     font: 900 128px/1.0 "InterDisplay", sans-serif; letter-spacing: -0.02em; text-transform: uppercase;
   }
-  .line { display: block; transform-origin: 0% 100%; will-change: transform; white-space: nowrap; }
+  .line { display: block; transform-origin: 0% 100%; white-space: nowrap; }
   .line + .line { margin-top: 6px; }
 
   /* Faixa verde-oliva com hastes verticais atrás da palavra-chave */
@@ -53,7 +53,7 @@
   .support {
     position: absolute; left: var(--safe); top: 1000px; max-width: 900px;
     font: 500 42px/1.25 "InterText", sans-serif; color: var(--fg2); letter-spacing: -0.005em;
-    will-change: transform;
+   
   }
 
   /* Rodapé discreto — canto inferior esquerdo */
@@ -61,9 +61,38 @@
   .footer .rule { position: relative; width: 420px; height: 1px; background: rgba(184, 187, 194, 0.45); margin-bottom: 18px; overflow: hidden; }
   .footer .rule .runner { position: absolute; top: 0; left: 0; width: 72px; height: 1px; background: var(--fg); opacity: 0; }
   .footer .label { font: 600 20px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--fg2); }
+  /* Mapa tático de João Pessoa (fundo vetorial) */
+  #map { position: absolute; left: 0; top: 0; }
+  #map .lbl { font: 600 16px "InterText", sans-serif; letter-spacing: 0.2em; fill: var(--fg2); }
+  .geo { position: absolute; left: var(--safe); top: 1138px; font: 600 17px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--fg2); opacity: 0.8; }
 </style>
 </head>
 <body>
+  <svg id="map" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <clipPath id="land"><path id="landPath" d=""/></clipPath>
+      <clipPath id="sea"><path id="seaPath" d=""/></clipPath>
+    </defs>
+    <path id="seaFill" fill="#0E0F11" d=""/>
+    <g clip-path="url(#land)"><g id="grid" stroke="rgba(184,187,194,0.075)" stroke-width="1"></g>
+      <g fill="none" stroke="rgba(184,187,194,0.16)" stroke-width="2">
+        <path d="M-20 968 C 300 950, 620 930, 1000 896"/>
+        <path d="M-20 1196 C 320 1176, 640 1140, 1000 1098"/>
+      </g>
+    </g>
+    <g clip-path="url(#sea)" id="waves" fill="none" stroke="rgba(184,187,194,0.2)" stroke-width="1.5" stroke-linecap="round"></g>
+    <g id="serra" fill="none" stroke-linejoin="round"></g>
+    <path id="coast" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="2" d=""/>
+    <path id="routeA" d="M320 292 C 450 246, 560 336, 700 302 S 860 280, 920 302" fill="none" stroke="#73874D" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+    <path id="routeB" d="M920 302 C 944 420, 948 540, 966 640" fill="none" stroke="#73874D" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+    <path id="trA" d="M320 292 C 450 246, 560 336, 700 302 S 860 280, 920 302" fill="none" stroke="#F5F5F5" stroke-width="3" stroke-linecap="round"/>
+    <path id="trB" d="M920 302 C 944 420, 948 540, 966 640" fill="none" stroke="#F5F5F5" stroke-width="3" stroke-linecap="round"/>
+    <g id="pins"></g>
+    <text class="lbl" x="320" y="258" text-anchor="middle">SERRA</text>
+    <text class="lbl" x="920" y="266" text-anchor="middle">ORLA</text>
+    <text class="lbl" x="974" y="688" text-anchor="end">ESTAÇÃO</text>
+    <text class="lbl" x="974" y="710" text-anchor="end">CABO BRANCO</text>
+  </svg>
   <p class="kicker"><span class="tick"></span>Correr sozinho cansa antes das pernas.</p>
 
   <h1 class="title">
@@ -75,12 +104,61 @@
 
   <p class="support" id="support">Muito mais que uma planilha de corrida.</p>
 
+  <div class="geo">JOÃO PESSOA · PB &nbsp;—&nbsp; 7°07′S 34°52′W</div>
+
   <div class="footer">
     <div class="rule"><div class="runner" id="runner"></div></div>
     <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
   </div>
 
 <script src="engine.js"></script>
+<script>
+  // Mapa: geometria fixa (sem aleatoriedade), montada uma vez.
+  (function buildMap() {
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (p, tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n; };
+    const COAST = "M904 -10 C 914 140, 936 236, 944 300 C 952 410, 990 540, 1000 640 C 1008 712, 972 770, 964 870 C 956 990, 972 1160, 984 1360";
+    document.getElementById("coast").setAttribute("d", COAST);
+    document.getElementById("landPath").setAttribute("d", COAST + " L -10 1360 L -10 -10 Z");
+    document.getElementById("seaPath").setAttribute("d", COAST + " L 1090 1360 L 1090 -10 Z");
+    document.getElementById("seaFill").setAttribute("d", COAST + " L 1090 1360 L 1090 -10 Z");
+    // Malha de ruas levemente girada
+    const grid = document.getElementById("grid");
+    const a = (-14 * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
+    for (let k = -30; k <= 30; k++) {
+      const d = k * 58;
+      mk(grid, "line", { x1: 540 + d * ca - 1600 * sa, y1: 675 + d * sa + 1600 * ca, x2: 540 + d * ca + 1600 * sa, y2: 675 + d * sa - 1600 * ca });
+      mk(grid, "line", { x1: 540 - d * sa - 1600 * ca, y1: 675 + d * ca - 1600 * sa, x2: 540 - d * sa + 1600 * ca, y2: 675 + d * ca + 1600 * sa });
+    }
+    // Ondas no mar
+    const waves = document.getElementById("waves");
+    for (let y = 20; y < 1350; y += 34) mk(waves, "line", { class: "wave", x1: 900, x2: 1090, y1: y, y2: y, "stroke-dasharray": "10 14", "stroke-dashoffset": (y * 7) % 24 });
+    // Serra: curvas de nível
+    const serra = document.getElementById("serra");
+    [150, 112, 76, 42].forEach((R, i) => {
+      let d = "";
+      for (let j = 0; j <= 72; j++) {
+        const th = (j / 72) * 2 * Math.PI;
+        const r = R * (1 + 0.10 * Math.sin(3 * th + i) + 0.05 * Math.sin(5 * th + 2 * i));
+        d += (j ? "L" : "M") + (320 + 1.55 * r * Math.cos(th)).toFixed(2) + " " + (300 + 0.58 * r * Math.sin(th)).toFixed(2);
+      }
+      mk(serra, "path", { d: d + "Z", stroke: i === 3 ? "rgba(115,135,77,0.7)" : "rgba(184,187,194," + (0.12 + i * 0.05) + ")", "stroke-width": i === 3 ? 2 : 1.5 });
+    });
+    // Marcadores: serra (pico), orla (barraca), Cabo Branco (estação circular)
+    const pins = document.getElementById("pins");
+    const glyph = {
+      serra: '<path d="M-8 5 L-2 -5 L1 0 L4 -3 L8 5 Z" fill="#73874D"/>',
+      orla: '<path d="M-8 5 L0 -7 L8 5 Z" fill="#73874D"/><line x1="0" y1="-7" x2="0" y2="5" stroke="#0B0B0C" stroke-width="1.5"/>',
+      cabo: '<circle r="6.5" fill="none" stroke="#73874D" stroke-width="2.5"/><circle r="2" fill="#F5F5F5"/>',
+    };
+    window.PINS = [["serra", 320, 292], ["orla", 920, 302], ["cabo", 966, 640]].map(([k, x, y]) => {
+      const ring = mk(pins, "circle", { cx: x, cy: y, r: 14, fill: "none", stroke: "#73874D", "stroke-width": 2, opacity: 0 });
+      const g = mk(pins, "g", {});
+      g.innerHTML = '<circle r="15" fill="#0B0B0C" stroke="#F5F5F5" stroke-width="2"/>' + glyph[k];
+      return { ring, g, x, y };
+    });
+  })();
+</script>
 <script>
   // Cena = função pura do tempo. Repouso em t=0 e de t=3,0s até 4,0s (loop sem emenda).
   const E = window.Engine;
@@ -90,7 +168,15 @@
 
   function lineAt(node, t, t0, amp) {
     const k = E.kick(t, t0, 0.9, amp, 0.035);
-    node.style.transform = `translate3d(0, ${k.y.toFixed(3)}px, 0) scale(${k.sx.toFixed(5)}, ${k.sy.toFixed(5)})`;
+    node.style.transform = `translate(0px, ${k.y.toFixed(3)}px) scale(${k.sx.toFixed(5)}, ${k.sy.toFixed(5)})`;
+  }
+
+  function tracer(p, t, t0, dur, seg = 70) {
+    const L = p._L || (p._L = p.getTotalLength());
+    const u = E.ease.inOutCubic(E.prog(t, t0, dur));
+    p.style.strokeDasharray = `${seg} ${(L + seg).toFixed(2)}`;
+    p.style.strokeDashoffset = (seg - u * (L + seg)).toFixed(2);
+    p.style.opacity = E.bump(t, t0, dur).toFixed(4);
   }
 
   window.seek = function (t) {
@@ -113,12 +199,29 @@
 
     // Batida 4 (2,0s): frase de apoio dá um passo curto à direita e assenta.
     const sx = E.spring(t, 4 * B, 0.9, 16);
-    el.support.style.transform = `translate3d(${sx.toFixed(3)}px, 0, 0)`;
+    el.support.style.transform = `translate(${sx.toFixed(3)}px, 0px)`;
 
     // Rodapé: um traço claro percorre a linha (1,0s → 3,0s), aparecendo e sumindo suavemente.
     const rp = E.ease.inOutCubic(E.prog(t, 2 * B, 2.0));
-    el.runner.style.transform = `translate3d(${(rp * (420 - 72)).toFixed(3)}px, 0, 0)`;
+    el.runner.style.transform = `translate(${(rp * (420 - 72)).toFixed(3)}px, 0px)`;
     el.runner.style.opacity = E.bump(t, 2 * B, 2.0).toFixed(4);
+
+    // Mapa: rota serra → orla (0,5–1,5s) → Cabo Branco (1,5–2,5s); marcadores batem na chegada.
+    tracer($("trA"), t, 0.5, 1.0); tracer($("trB"), t, 1.5, 1.0);
+    PINS.forEach((p, i) => {
+      const t0 = 0.5 + i * 2 * B;
+      const k = E.kick(t, t0, 0.6, 0.5, 0.0);
+      const sc = 1 + k.y;
+      p.g.setAttribute("transform", `translate(${p.x} ${p.y}) scale(${sc.toFixed(5)})`);
+      const u = E.prog(t, t0, 0.6);
+      p.ring.setAttribute("r", (15 + 30 * E.ease.outCubic(u)).toFixed(3));
+      p.ring.setAttribute("opacity", (0.8 * E.bump(t, t0, 0.6)).toFixed(4));
+    });
+    document.querySelectorAll(".wave").forEach((w, i) => {
+      const u = E.prog(t, 0, 3.0);
+      const base = Number(w.dataset.o ?? (w.dataset.o = w.getAttribute("stroke-dashoffset")));
+      w.setAttribute("stroke-dashoffset", (u <= 0 || u >= 1 ? base : base - 24 * 3 * E.ease.inOutSine(u)).toFixed(3));
+    });
   };
 
   window.ready = document.fonts.ready.then(() => { window.seek(0); return true; });
