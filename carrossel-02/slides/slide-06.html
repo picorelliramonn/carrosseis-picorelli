@@ -6,14 +6,12 @@
 <link rel="stylesheet" href="../../slides/base.css">
 <link rel="stylesheet" href="c2.css">
 <style>
-  .title { top: 206px; font-size: 96px; }
-  #sub { top: 448px; width: 880px; }
-  #dir { left: 72px; top: 540px; }
-  #cta { position: absolute; left: 72px; top: 850px; width: 936px; padding: 42px 48px 46px; border: 2px solid var(--fg); background: rgba(11, 11, 12, 0.6); }
-  #cta .msg { font: 700 46px/1.18 "InterDisplay", sans-serif; letter-spacing: -0.01em; color: var(--fg); }
-  #cta .go { display: inline-block; margin-top: 16px; position: relative; }
-  #cta .go i { position: absolute; left: 0; right: 0; bottom: -10px; height: 4px; background: var(--ill); transform-origin: 0% 50%; }
-  #arrow { position: absolute; right: 44px; bottom: 46px; }
+  .title { top: 178px; font-size: 96px; }
+  #route { left: 72px; top: 492px; }
+  #cta { position: absolute; left: 72px; top: 852px; width: 936px; padding: 40px 44px 44px; border: 1px solid rgba(255, 255, 255, 0.28); }
+  #cta .q { font: 600 32px/1.3 "InterText", sans-serif; color: var(--sup); }
+  #cta .go { margin-top: 12px; font: 800 66px/1.05 "InterDisplay", sans-serif; letter-spacing: -0.02em; color: var(--fg); }
+  #arrow { position: absolute; right: 44px; bottom: 52px; }
 </style>
 </head>
 <body>
@@ -21,24 +19,23 @@
 
   <h1 class="title">
     <span class="line">Treine com</span>
-    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">direcionamento.</span></span></span>
+    <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">direcionamento.</span></span></span>
   </h1>
 
-  <p class="p" id="sub">Por que continuar correndo sem planejamento?</p>
-
-  <svg id="dir" width="936" height="260" viewBox="0 0 936 260">
-    <path id="mess" d="M10 200 C 60 60, 120 230, 170 120 S 250 40, 290 170 S 380 210, 420 130" fill="none" stroke="#73874D" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 11"/>
-    <path id="straight" class="s" d="M420 130 L 880 130" style="stroke-width:3"/>
-    <path id="trace" d="M10 200 C 60 60, 120 230, 170 120 S 250 40, 290 170 S 380 210, 420 130 L 880 130" fill="none" stroke="#F5F5F5" stroke-width="3" stroke-linecap="round"/>
-    <g id="head"><path class="s" d="M862 112 L888 130 L862 148" style="stroke-width:3.5"/></g>
-    <circle class="fa" cx="420" cy="130" r="8"/>
-    <text class="svgt" x="10" y="250">SEM PLANO</text>
-    <text class="svgt" x="880" y="180" text-anchor="end" style="fill:#F5F5F5">COM DIRECIONAMENTO</text>
+  <svg id="route" class="nomap" width="936" height="270" viewBox="0 0 936 270">
+    <path id="mess" class="t" d="M8 208 L70 120 L118 196 L176 96 L226 184 L282 110 L330 160 L372 130" stroke-dasharray="7 9" style="stroke:rgba(245,245,245,0.6)"/>
+    <path id="straight" class="t" d="M372 130 L880 130" style="stroke-width:2.5"/>
+    <path id="trace" d="M8 208 L70 120 L118 196 L176 96 L226 184 L282 110 L330 160 L372 130 L880 130" fill="none" stroke="#F5F5F5" stroke-width="3" stroke-linecap="round"/>
+    <g id="tip"><path class="t" d="M858 110 L884 130 L858 150" style="stroke-width:2.5"/></g>
+    <circle class="fa" cx="372" cy="130" r="7"/>
+    <text class="lab" x="8" y="258">SEM PLANO</text>
+    <text class="lab w" x="884" y="182" text-anchor="end">COM DIRECIONAMENTO</text>
   </svg>
 
   <div id="cta">
-    <svg id="arrow" width="60" height="30" viewBox="0 0 60 30"><g id="arw"><line class="s" x1="4" y1="15" x2="52" y2="15"/><path class="s" d="M40 4 L54 15 L40 26"/></g></svg>
-    <p class="msg">Quer começar a treinar com direcionamento?<br><span class="go">Me chama no Direct.<i id="ul"></i></span></p>
+    <svg id="arrow" width="64" height="32" viewBox="0 0 64 32"><g id="arw"><line class="t" x1="4" y1="16" x2="56" y2="16"/><path class="t" d="M44 5 L58 16 L44 27"/></g></svg>
+    <div class="q">Quer começar a treinar com método?</div>
+    <div class="go">Me chama no Direct.</div>
   </div>
 
   <div class="footer">
@@ -55,30 +52,25 @@
 
   function seek(t) {
     C2.mapSeek(t, 6);
-    S.titleLines(t, 0, -20);
+    S.titleLines(t, 0, -18);
     S.bands(t, [B]);
     S.kick(S.$("tag"), t, 0, 8, { axis: "x", dur: 0.6, squash: 0 });
-    S.$("tag").querySelector("i").style.transform = `scaleY(${f(1 + 0.4 * E.bump(t, 0, 0.4), 5)})`;
-    S.kick(S.$("sub"), t, 1.0, 10, { axis: "x", dur: 0.7, squash: 0 });
 
-    // Do caos à direção: traço percorre a rota errática e endireita (1,0 → 2,5s); a seta crava em 2,5s.
-    S.tracer(S.$("trace"), t, 1.0, 1.5, 90);
-    S.scroll(S.$("mess"), t, 0.5, 2.0, 12, 3, -1);
-    const hk = E.kick(t, 2.5, 0.6, 14, 0);
-    S.g(S.$("head"), { x: hk.y });
-    S.g(S.$("straight"), { sx: 1 + 0.02 * E.bump(t, 2.5, 0.4), ox: 420, oy: 130 });
+    // Do zigue-zague à linha reta: o traço percorre (1,0 → 2,5s) e a ponta trava apontando pra frente.
+    S.tracer(S.$("trace"), t, 1.0, 1.5, 110);
+    S.scroll(S.$("mess"), t, 0.5, 2.0, 16, 3, -1);
+    const k = E.kick(t, 2.5, 0.6, 16, 0);
+    S.g(S.$("tip"), { x: k.y });
+    S.g(S.$("straight"), { sx: 1 + 0.015 * E.bump(t, 2.5, 0.4), ox: 372, oy: 130 });
 
-    // CTA: duplo pulso firme (3,5s e 4,0s), seta avançando e sublinhado oliva varrendo.
+    // CTA: duplo pulso firme (3,5s e 4,0s) e seta avançando.
     const p1 = E.kick(t, 3.5, 0.5, 1, 0), p2 = E.kick(t, 4.0, 0.6, 1, 0);
-    S.$("cta").style.transform = `scale(${f(1 + 0.025 * (p1.y + p2.y), 5)}, ${f(1 + 0.035 * (p1.y + p2.y), 5)})`;
-    S.g(S.$("arw"), { x: E.spring(t, 3.5, 0.5, 26) + E.spring(t, 4.0, 0.6, 30) });
-    const sweep = E.ease.inOutCubic(E.prog(t, 3.0, 0.15)) ;
-    const back = E.ease.outCubic(E.prog(t, 3.5, 0.5));
-    S.$("ul").style.transform = `scaleX(${f(1 - sweep + back, 4)})`;
+    S.$("cta").style.transform = `scale(${f(1 + 0.02 * (p1.y + p2.y), 5)}, ${f(1 + 0.03 * (p1.y + p2.y), 5)})`;
+    S.g(S.$("arw"), { x: E.spring(t, 3.5, 0.5, 24) + E.spring(t, 4.0, 0.6, 28) });
 
     S.footer(t, 1.0, 3.6);
   }
-  S.boot(seek);
+  C2.boot(seek);
 </script>
 </body>
 </html>

@@ -6,21 +6,22 @@
 <link rel="stylesheet" href="../../slides/base.css">
 <link rel="stylesheet" href="c2.css">
 <style>
-  .title { top: 196px; font-size: 88px; }
-  #cal { left: 72px; top: 540px; }
-  .num { font: 600 22px "InterText", sans-serif; letter-spacing: 0.2em; fill: var(--ill); }
-  .lb { font: 600 30px "InterText", sans-serif; letter-spacing: 0.12em; fill: var(--fg); }
-  .pc { font: 600 22px "InterText", sans-serif; letter-spacing: 0.12em; fill: var(--fg2); }
+  .title { top: 178px; font-size: 84px; }
+  #plan { left: 72px; top: 452px; }
 </style>
 </head>
 <body>
   <h1 class="title">
-    <span class="line">Na corrida</span>
-    <span class="line">também existe</span>
-    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">planilha.</span></span></span>
+    <span class="line">Corrida também</span>
+    <span class="line hll">tem <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">planilha.</span></span></span>
   </h1>
 
-  <svg id="cal" width="936" height="540" viewBox="0 0 936 540"><g id="rows"></g></svg>
+  <svg id="plan" class="nomap" width="936" height="660" viewBox="0 0 936 660">
+    <text class="lab w" x="0" y="20">PLANILHA DE CORRIDA</text>
+    <text class="lab" x="936" y="20" text-anchor="end">SEMANA 6</text>
+    <line class="t h" x1="0" y1="42" x2="936" y2="42"/>
+    <g id="rows"></g>
+  </svg>
 
   <div class="footer">
     <div class="rule"><div class="runner" id="runner"></div></div>
@@ -34,45 +35,82 @@
   const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
   C2.layers();
 
-  const ITEMS = [["VOLUME", 0.72], ["INTENSIDADE", 0.58], ["FREQUÊNCIA", 0.64], ["INTERVALOS", 0.46], ["PROGRESSÃO", 0.86]];
-  const W = 936, T0 = 1.0;
-  const rows = ITEMS.map(([txt, lvl], i) => {
-    const y = i * 106;
-    const g = mk(S.$("rows"), "g", {});
-    const n = mk(g, "text", { class: "num", x: 0, y: y + 30 }); n.textContent = String(i + 1).padStart(2, "0");
-    const lb = mk(g, "text", { class: "lb", x: 56, y: y + 32 }); lb.textContent = txt;
-    const pc = mk(g, "text", { class: "pc", x: W, y: y + 30, "text-anchor": "end" });
-    mk(g, "line", { class: "s dim", x1: 0, x2: W, y1: y + 66, y2: y + 66 });
-    for (let k = 1; k < 10; k++) mk(g, "line", { class: "s dim thin", x1: (W * k) / 10, x2: (W * k) / 10, y1: y + 60, y2: y + 72 });
-    const bar = mk(g, "rect", { class: "ff", x: 0, y: y + 61, height: 10, width: 0 });
-    const mkr = mk(g, "g", {});
-    mk(mkr, "rect", { class: "fa", x: -3, y: -16, width: 6, height: 32 });
-    mk(mkr, "path", { class: "fa", d: "M-9 -26 H9 L0 -16 Z" });
-    return { lvl, bar, mkr, pc, y, t0: T0 + i * B };
-  });
+  const X0 = 56, X1 = 936, XC = 916, W = XC - X0, STEP = 120, Y0 = 96;   // XC: fim dos controles (marcador cabe na margem)
+  const rows = [];
+  const head = (i, name, metric) => {
+    const y = Y0 + i * STEP, g = mk(S.$("rows"), "g", {});
+    const n = mk(g, "text", { class: "lab", x: 0, y: y }); n.textContent = String(i + 1).padStart(2, "0");
+    const l = mk(g, "text", { class: "row", x: X0, y: y + 2 }); l.textContent = name;
+    const v = mk(g, "text", { class: "val", x: X1, y: y + 3, "text-anchor": "end" }); v.textContent = metric;
+    if (i < 4) mk(g, "line", { class: "t h", x1: 0, x2: X1, y1: y + 80, y2: y + 80 });
+    const mkr = mk(g, "path", { class: "fa", d: "M-7 -9 H7 L0 0 Z" });
+    return { g, v, mkr, y, t0: 1.0 + i * B };
+  };
+
+  // 01 VOLUME — régua 0–50 km, preenchimento até 32 km.
+  { const r = head(0, "VOLUME", "32 KM"); const y = r.y + 40;
+    mk(r.g, "line", { class: "t m", x1: X0, x2: XC, y1: y, y2: y });
+    for (let k = 0; k <= 5; k++) { const x = X0 + (W * k) / 5; mk(r.g, "line", { class: "t m", x1: x, x2: x, y1: y - 6, y2: y + 6 }); }
+    r.bar = mk(r.g, "rect", { class: "ff", x: X0, y: y - 2, height: 4, width: 0 });
+    r.apply = (u) => { const w = W * 0.64 * u; r.bar.setAttribute("width", f(w)); r.v.textContent = Math.round(32 * E.clamp(u, 0, 1)) + " KM"; return X0 + w; };
+    rows.push(r); }
+  // 02 INTENSIDADE — 5 zonas, faixa Z2–Z4.
+  { const r = head(1, "INTENSIDADE", "Z2–Z4"); const y = r.y + 40, zw = W / 5;
+    r.z = [];
+    for (let k = 0; k < 5; k++) {
+      mk(r.g, "rect", { class: "t m", x: X0 + k * zw + 3, y: y - 7, width: zw - 6, height: 14, rx: 2 });
+      const tx = mk(r.g, "text", { class: "lab", x: X0 + k * zw + 3, y: y + 32 }); tx.textContent = "Z" + (k + 1);
+    }
+    r.fill = mk(r.g, "rect", { class: "ff", y: y - 7, height: 14, rx: 2 });
+    r.apply = (u) => { const c = X0 + 2.5 * zw, half = 1.5 * zw * u - 3; r.fill.setAttribute("x", f(c - Math.max(half, 0))); r.fill.setAttribute("width", f(2 * Math.max(half, 0))); return c + Math.max(half, 0); };
+    rows.push(r); }
+  // 03 FREQUÊNCIA — 7 dias, 4 treinos.
+  { const r = head(2, "FREQUÊNCIA", "4x/SEM"); const y = r.y + 40, DAYS = "STQQSSD", ON = [0, 2, 4, 5];
+    r.pips = [...DAYS].map((d, k) => {
+      const x = X0 + 12 + k * (W - 24) / 6;
+      mk(r.g, "circle", { class: "t m", cx: x, cy: y, r: 12 });
+      const dot = ON.includes(k) ? mk(r.g, "circle", { class: "ff", cx: x, cy: y, r: 12 }) : null;
+      const tx = mk(r.g, "text", { class: "lab", x, y: y + 40, "text-anchor": "middle" }); tx.textContent = d;
+      return { x, dot, k: ON.indexOf(k) };
+    });
+    r.apply = (u) => { let last = X0; r.pips.forEach((p) => { if (!p.dot) return; const s = E.clamp(u * 4 - p.k, 0, 1); S.g(p.dot, { sx: s, sy: s, ox: p.x, oy: y }); if (s > 0.5) last = p.x; }); return last; };
+    rows.push(r); }
+  // 04 INTERVALOS — 6 tiros de 1'30" com pausas.
+  { const r = head(3, "INTERVALOS", `1'30"`); const y = r.y + 40, bw = 110, gap = (W - 6 * bw) / 5;
+    mk(r.g, "line", { class: "t m", x1: X0, x2: XC, y1: y + 9, y2: y + 9 });
+    r.blk = Array.from({ length: 6 }, (_, k) => mk(r.g, "rect", { class: "ff", x: X0 + k * (bw + gap), y: y - 9, width: bw, height: 14, rx: 2 }));
+    r.apply = (u) => { let last = X0; r.blk.forEach((b, k) => { const s = E.clamp(u * 6 - k, 0, 1) * Math.max(1, u); S.g(b, { sx: Math.min(s, 1), sy: s, ox: X0 + k * (bw + gap), oy: y + 5 }); if (s > 0.5) last = X0 + k * (bw + gap) + bw; }); return last; };
+    rows.push(r); }
+  // 05 PROGRESSÃO — 4 semanas, +10% cada.
+  { const r = head(4, "PROGRESSÃO", "+10%"); const yb = r.y + 50, bw = 150, gap = (W - 4 * bw) / 3;
+    r.bars = [20, 28, 36, 44].map((h, k) => {
+      const x = X0 + k * (bw + gap);
+      const tx = mk(r.g, "text", { class: "lab", x, y: yb + 24 }); tx.textContent = "SEM " + (k + 1);
+      return { x, h, el: mk(r.g, "rect", { class: "ff", x, width: bw, rx: 2 }) };
+    });
+    r.apply = (u) => { let last = X0; r.bars.forEach((b, k) => { const hh = b.h * E.clamp(u * 1.3 - k * 0.1, 0, 1) * Math.max(1, u); b.el.setAttribute("y", f(yb - hh)); b.el.setAttribute("height", f(Math.max(hh, 0))); last = b.x + bw; }); return last; };
+    rows.push(r); }
 
   function seek(t) {
     C2.mapSeek(t, 6);
-    S.titleLines(t, 0, -20);
-    S.bands(t, [2 * B]);
+    S.titleLines(t, 0, -18);
+    S.bands(t, [B]);
 
-    // Barras recolhem rápido (0,25–0,5s) e se ajustam em cascata, uma por batida, com easing elástico.
-    const reset = E.ease.inOutCubic(E.prog(t, 0.25, 0.25));
+    // Controles zeram rápido (0,25–0,45s) e cada variável se ajusta na sua batida (1,0 → 3,0s), com elástico.
+    const reset = E.ease.inOutCubic(E.prog(t, 0.25, 0.2));
     rows.forEach((r) => {
-      const fill = t < r.t0 ? 1 - 0.92 * reset : 0.08 + 0.92 * E.outBack(E.prog(t, r.t0, 0.45), 1.7);
-      const w = W * r.lvl * fill;
-      r.bar.setAttribute("width", f(Math.max(0, w)));
-      r.pc.textContent = Math.round(100 * r.lvl * E.clamp(fill, 0, 1)) + "%";
-      // Marcador oliva trava no nível alvo quando a barra chega.
-      const k = E.kick(t, r.t0 + 0.3, 0.5, 8, 0.2);
-      const drop = -18 * (1 - E.ease.outCubic(E.prog(t, r.t0 + 0.15, 0.15))) * (t >= 0.25 && t < r.t0 + 0.3 ? 1 : 0);
-      S.g(r.mkr, { x: W * r.lvl, y: r.y + 66 + k.y + drop, sx: k.sx, sy: k.sy });
-      r.mkr.style.opacity = f(1 - reset + E.clamp(E.prog(t, r.t0 + 0.15, 0.1)), 4);
+      const u = t < r.t0 ? 1 - reset : E.outBack(E.prog(t, r.t0, 0.45), 1.6);
+      const x = r.apply(u);
+      const k = E.kick(t, r.t0 + 0.35, 0.45, 6, 0.2);         // marcador oliva trava no alvo
+      S.g(r.mkr, { x, y: r.y + 26 + k.y, sx: k.sx, sy: k.sy });
+      r.mkr.style.opacity = f(t < r.t0 ? 1 - reset : E.clamp(E.prog(t, r.t0 + 0.2, 0.12)), 4);
+      const vk = E.kick(t, r.t0 + 0.35, 0.45, -5, 0.08);
+      S.g(r.v, { y: vk.y, sx: vk.sx, sy: vk.sy, ox: X1, oy: r.y });
     });
 
     S.footer(t, 1.0, 3.6);
   }
-  S.boot(seek);
+  C2.boot(seek);
 </script>
 </body>
 </html>

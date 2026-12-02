@@ -1,11 +1,42 @@
-/* Carrossel 02 — estilos próprios (a base visual vem de ../../slides/base.css). */
+/* Carrossel 02 — direção de arte própria sobre ../../slides/base.css (sem alterar o carrossel 1). */
+:root {
+  --tag: #9A9D96;      /* tags superiores */
+  --sup: #C5C7C0;      /* texto de apoio */
+  --hair: rgba(255, 255, 255, 0.10);   /* divisórias finíssimas */
+}
 
-/* Tag superior esquerda com barra vertical oliva */
-.tag2 { position: absolute; left: var(--safe); top: 112px; display: flex; align-items: center; gap: 18px; font: 500 32px/1.2 "InterText", sans-serif; color: var(--fg2); }
-.tag2 i { display: block; width: 5px; height: 42px; background: var(--ill); transform-origin: 50% 100%; }
+/* Tag superior: pequena, espaçada, discreta */
+.tag2 { position: absolute; left: var(--safe); top: 118px; display: flex; align-items: center; gap: 16px;
+  font: 600 19px/1 "InterText", sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tag); }
+.tag2 i { display: block; width: 28px; height: 1.5px; background: var(--tag); transform-origin: 0% 50%; }
 
-/* Frase de fechamento em destaque */
-.close { position: absolute; left: var(--safe); font: 700 44px/1.15 "InterDisplay", sans-serif; color: var(--fg); letter-spacing: -0.01em; }
+/* Título dominante: entrelinha justa, tracking fechado */
+.title { line-height: 0.98; letter-spacing: -0.02em; }
+.title .line + .line { margin-top: 0.04em; }
+.title .line.hll { margin-top: 0.2em; }          /* respiro extra acima da faixa (Ç da linha anterior) */
 
-/* Card escuro com borda fina */
-.dcard { position: absolute; border: 1px solid var(--line); background: rgba(11, 11, 12, 0.6); }
+/* Faixa verde-oliva: padding superior maior → acentos (É, Ã, Ç) nunca encostam na borda */
+.hl .band { top: -0.085em; bottom: -0.02em; }
+.hl .haste { top: -0.2em; bottom: -0.14em; width: 4px; }
+
+/* Apoio com contraste secundário */
+.p { color: var(--sup); font-size: 33px; line-height: 1.38; }
+.p b { color: var(--fg); font-weight: 600; }
+
+/* Rótulos técnicos */
+.cap2 { font: 600 16px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--tag); text-transform: uppercase; }
+.hairline { position: absolute; left: var(--safe); width: 936px; height: 1px; background: var(--hair); }
+
+/* Fechamento forte */
+.close { position: absolute; left: var(--safe); font: 700 46px/1.12 "InterDisplay", sans-serif; color: var(--fg); letter-spacing: -0.015em; }
+
+/* SVG técnico: traço 1,5–2px */
+.t { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.t.f { stroke-width: 1.5; }
+.t.h { stroke: rgba(255, 255, 255, 0.10); stroke-width: 1; }
+.t.m { stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; }
+.t.o { stroke: var(--ill); }
+.lab { font: 600 15px "InterText", sans-serif; letter-spacing: 0.2em; fill: var(--tag); }
+.lab.w { fill: var(--fg); }
+.val { font: 700 24px "InterDisplay", sans-serif; letter-spacing: 0.01em; fill: var(--fg); }
+.row { font: 600 22px "InterText", sans-serif; letter-spacing: 0.12em; fill: var(--fg); }
