@@ -47,3 +47,8 @@ Vídeos curtos para carrossel do Instagram feitos **sem Remotion**: HTML/JS puro
 - `fonts/` — Inter / Inter Display (licença OFL), carregadas localmente.
 - `render.js` — `node render.js slides/slide-01.html slide-01.mp4 4` (captura, áudio, mixagem -14 LUFS e MP4 final). Atalhos: `npm run render:02` … `npm run render:all`.
 - FFmpeg: usa o do sistema; se não existir, usa o pacote npm `ffmpeg-static`.
+
+## Carrosséis seguintes (pastas separadas)
+- Cada carrossel novo vive em `carrossel-NN/` (HTML em `carrossel-NN/slides/`, vídeos em `carrossel-NN/slide-XX.mp4`); nunca sobrescrever os vídeos da raiz (carrossel 1).
+- Os slides reaproveitam o motor por referência (`../../slides/engine.js`, `scene.js`, `base.css`) sem editá-los; ajustes próprios ficam em `carrossel-NN/slides/` (ex.: `c2.css`, `c2.js` com a rota de fundo acima do rodapé e o fluxo do mapa ajustado a slides de 4s).
+- Atalhos: `npm run c2:01` … `npm run c2:all`.

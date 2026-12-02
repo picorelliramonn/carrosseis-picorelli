@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 02 · Slide 01 — Ficha</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="c2.css">
+<style>
+  .title { top: 206px; font-size: 92px; }
+  #sup { top: 534px; width: 900px; font-size: 34px; }
+  #cmp { left: 72px; top: 684px; }
+</style>
+</head>
+<body>
+  <div class="tag2" id="tag"><i></i><span>Uma coisa que eu acho engraçada:</span></div>
+
+  <h1 class="title">
+    <span class="line">Na academia</span>
+    <span class="line">você tem <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">ficha.</span></span></span>
+    <span class="line">E na corrida?</span>
+  </h1>
+
+  <p class="p" id="sup">Você entra na academia e pede uma <b>ficha de treino.</b> Na corrida, simplesmente sai correndo.</p>
+
+  <svg id="cmp" width="936" height="440" viewBox="0 0 936 440">
+    <line class="s dim" x1="468" y1="0" x2="468" y2="400" stroke-dasharray="6 8"/>
+    <g id="grid"></g>
+    <path id="wild" d="" fill="none" stroke="#73874D" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+    <path id="wildW" d="" fill="none" stroke="#F5F5F5" stroke-width="2.5" stroke-linecap="round"/>
+    <g id="runner2"><circle class="ff" r="9"/></g>
+    <g id="q"><text x="880" y="70" text-anchor="end" style="font:900 64px InterDisplay, sans-serif; fill:#F5F5F5">?</text></g>
+    <text class="svgt" x="234" y="430" text-anchor="middle" style="fill:#F5F5F5">ACADEMIA</text>
+    <text class="svgt" x="702" y="430" text-anchor="middle" style="fill:#F5F5F5">CORRIDA?</text>
+  </svg>
+
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="c2.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C2.layers();
+
+  // Lado esquerdo: ficha organizada (4 linhas × 4 blocos).
+  const cells = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const x = 40 + c * 98, y = 40 + r * 86;
+    const g = mk(S.$("grid"), "g", {});
+    mk(g, "rect", { class: "s thin", x, y, width: 80, height: 64 });
+    if ((r + c) % 3 === 0) mk(g, "rect", { class: "fa", x: x + 10, y: y + 10, width: 60, height: 44 });
+    else mk(g, "line", { class: "s thin", x1: x + 14, y1: y + 32, x2: x + 66, y2: y + 32 });
+    cells.push({ g, r, c, x: x + 40, y: y + 32 });
+  }
+  // Lado direito: rota errática (pontos fixos, sem aleatoriedade).
+  const P = [[506, 330], [560, 250], [520, 190], [610, 160], [650, 280], [700, 210], [690, 110], [770, 140], [740, 260], [820, 300], [860, 180], [800, 90], [890, 120]];
+  let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 1; i < P.length; i++) { const [x0, y0] = P[i - 1], [x1, y1] = P[i]; d += ` Q ${x0 + (x1 - x0) * 0.2 + (i % 2 ? 30 : -30)} ${y0 + (y1 - y0) * 0.8} ${x1} ${y1}`; }
+  S.$("wild").setAttribute("d", d); S.$("wildW").setAttribute("d", d);
+  const W = S.$("wildW"), WL = W.getTotalLength();
+
+  function seek(t) {
+    C2.mapSeek(t, 4);
+    S.titleLines(t, 0, -20);
+    S.bands(t, [2 * B]);                         // a faixa trava em FICHA. na batida 2 (1,0s)
+    S.kick(S.$("tag"), t, 0, 8, { axis: "x", dur: 0.6, squash: 0 });
+    S.$("tag").querySelector("i").style.transform = `scaleY(${f(1 + 0.4 * E.bump(t, 0, 0.4), 5)})`;
+
+    // ACADEMIA: cada linha da ficha "encaixa" numa batida (0,5 / 1,0 / 1,5 / 2,0s), em ordem.
+    cells.forEach((c) => {
+      const k = E.kick(t, (c.r + 1) * B + c.c * 0.04, 0.5, -8, 0.10);
+      S.g(c.g, { y: k.y, sx: k.sx, sy: k.sy, ox: c.x, oy: c.y + 32 });
+    });
+
+    // CORRIDA?: corredor sai sem rumo pela rota errática (0,5 → 2,6s); a interrogação balança nas batidas.
+    const u = E.ease.inOutSine(E.prog(t, 0.5, 2.1));
+    const p = W.getPointAtLength(WL * u);
+    const wob = Math.sin(t * 9) * 3 * E.bump(t, 0.5, 2.1);
+    S.g(S.$("runner2"), { x: p.x, y: p.y + wob });
+    S.$("runner2").style.opacity = f(E.clamp(4 * E.bump(t, 0.4, 2.3)), 4);
+    S.tracer(W, t, 0.5, 2.1, 70); W.style.opacity = f(0.8 * E.bump(t, 0.5, 2.1), 4);
+    S.scroll(S.$("wild"), t, 0.5, 2.4, 12, 4, -1);
+    const q = E.spring(t, 1.5, 0.6, 14) + E.spring(t, 2.0, 0.6, -10) + E.spring(t, 2.5, 0.5, 8);
+    S.g(S.$("q"), { r: q, ox: 862, oy: 64 });
+
+    S.kick(S.$("sup"), t, 2.0, 10, { axis: "x", dur: 0.7, squash: 0 });
+    S.footer(t, 1.0, 2.0);
+  }
+  S.boot(seek);
+</script>
+</body>
+</html>

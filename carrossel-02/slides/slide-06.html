@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 02 · Slide 06 — CTA</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="c2.css">
+<style>
+  .title { top: 206px; font-size: 96px; }
+  #sub { top: 448px; width: 880px; }
+  #dir { left: 72px; top: 540px; }
+  #cta { position: absolute; left: 72px; top: 850px; width: 936px; padding: 42px 48px 46px; border: 2px solid var(--fg); background: rgba(11, 11, 12, 0.6); }
+  #cta .msg { font: 700 46px/1.18 "InterDisplay", sans-serif; letter-spacing: -0.01em; color: var(--fg); }
+  #cta .go { display: inline-block; margin-top: 16px; position: relative; }
+  #cta .go i { position: absolute; left: 0; right: 0; bottom: -10px; height: 4px; background: var(--ill); transform-origin: 0% 50%; }
+  #arrow { position: absolute; right: 44px; bottom: 46px; }
+</style>
+</head>
+<body>
+  <div class="tag2" id="tag"><i></i><span>Na academia pode. Na corrida também.</span></div>
+
+  <h1 class="title">
+    <span class="line">Treine com</span>
+    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">direcionamento.</span></span></span>
+  </h1>
+
+  <p class="p" id="sub">Por que continuar correndo sem planejamento?</p>
+
+  <svg id="dir" width="936" height="260" viewBox="0 0 936 260">
+    <path id="mess" d="M10 200 C 60 60, 120 230, 170 120 S 250 40, 290 170 S 380 210, 420 130" fill="none" stroke="#73874D" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+    <path id="straight" class="s" d="M420 130 L 880 130" style="stroke-width:3"/>
+    <path id="trace" d="M10 200 C 60 60, 120 230, 170 120 S 250 40, 290 170 S 380 210, 420 130 L 880 130" fill="none" stroke="#F5F5F5" stroke-width="3" stroke-linecap="round"/>
+    <g id="head"><path class="s" d="M862 112 L888 130 L862 148" style="stroke-width:3.5"/></g>
+    <circle class="fa" cx="420" cy="130" r="8"/>
+    <text class="svgt" x="10" y="250">SEM PLANO</text>
+    <text class="svgt" x="880" y="180" text-anchor="end" style="fill:#F5F5F5">COM DIRECIONAMENTO</text>
+  </svg>
+
+  <div id="cta">
+    <svg id="arrow" width="60" height="30" viewBox="0 0 60 30"><g id="arw"><line class="s" x1="4" y1="15" x2="52" y2="15"/><path class="s" d="M40 4 L54 15 L40 26"/></g></svg>
+    <p class="msg">Quer começar a treinar com direcionamento?<br><span class="go">Me chama no Direct.<i id="ul"></i></span></p>
+  </div>
+
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="c2.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f;
+  C2.layers();
+
+  function seek(t) {
+    C2.mapSeek(t, 6);
+    S.titleLines(t, 0, -20);
+    S.bands(t, [B]);
+    S.kick(S.$("tag"), t, 0, 8, { axis: "x", dur: 0.6, squash: 0 });
+    S.$("tag").querySelector("i").style.transform = `scaleY(${f(1 + 0.4 * E.bump(t, 0, 0.4), 5)})`;
+    S.kick(S.$("sub"), t, 1.0, 10, { axis: "x", dur: 0.7, squash: 0 });
+
+    // Do caos à direção: traço percorre a rota errática e endireita (1,0 → 2,5s); a seta crava em 2,5s.
+    S.tracer(S.$("trace"), t, 1.0, 1.5, 90);
+    S.scroll(S.$("mess"), t, 0.5, 2.0, 12, 3, -1);
+    const hk = E.kick(t, 2.5, 0.6, 14, 0);
+    S.g(S.$("head"), { x: hk.y });
+    S.g(S.$("straight"), { sx: 1 + 0.02 * E.bump(t, 2.5, 0.4), ox: 420, oy: 130 });
+
+    // CTA: duplo pulso firme (3,5s e 4,0s), seta avançando e sublinhado oliva varrendo.
+    const p1 = E.kick(t, 3.5, 0.5, 1, 0), p2 = E.kick(t, 4.0, 0.6, 1, 0);
+    S.$("cta").style.transform = `scale(${f(1 + 0.025 * (p1.y + p2.y), 5)}, ${f(1 + 0.035 * (p1.y + p2.y), 5)})`;
+    S.g(S.$("arw"), { x: E.spring(t, 3.5, 0.5, 26) + E.spring(t, 4.0, 0.6, 30) });
+    const sweep = E.ease.inOutCubic(E.prog(t, 3.0, 0.15)) ;
+    const back = E.ease.outCubic(E.prog(t, 3.5, 0.5));
+    S.$("ul").style.transform = `scaleX(${f(1 - sweep + back, 4)})`;
+
+    S.footer(t, 1.0, 3.6);
+  }
+  S.boot(seek);
+</script>
+</body>
+</html>

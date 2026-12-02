@@ -1,0 +1,11 @@
+/* Carrossel 02 — estilos próprios (a base visual vem de ../../slides/base.css). */
+
+/* Tag superior esquerda com barra vertical oliva */
+.tag2 { position: absolute; left: var(--safe); top: 112px; display: flex; align-items: center; gap: 18px; font: 500 32px/1.2 "InterText", sans-serif; color: var(--fg2); }
+.tag2 i { display: block; width: 5px; height: 42px; background: var(--ill); transform-origin: 50% 100%; }
+
+/* Frase de fechamento em destaque */
+.close { position: absolute; left: var(--safe); font: 700 44px/1.15 "InterDisplay", sans-serif; color: var(--fg); letter-spacing: -0.01em; }
+
+/* Card escuro com borda fina */
+.dcard { position: absolute; border: 1px solid var(--line); background: rgba(11, 11, 12, 0.6); }
