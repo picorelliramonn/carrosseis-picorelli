@@ -1,0 +1,66 @@
+/* PROVA DOS GUERREIROS — base visual da série (Reels 1080x1920). Identidade do CLAUDE.md. */
+@font-face { font-family: "InterDisplay"; font-weight: 900; src: url("../../../fonts/InterDisplay-Black.otf") format("opentype"); }
+@font-face { font-family: "InterDisplay"; font-weight: 700; src: url("../../../fonts/InterDisplay-Bold.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 500; src: url("../../../fonts/Inter-Medium.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 600; src: url("../../../fonts/Inter-SemiBold.otf") format("opentype"); }
+
+:root {
+  --bg: #0B0B0C; --fg: #F5F5F5; --sup: #C5C7C0; --tag: #9A9D96;
+  --olive: #4F5E34;      /* faixa com hastes — exclusivo */
+  --ill: #73874D;        /* detalhes de ilustração */
+  --hair: rgba(255, 255, 255, 0.12);
+  /* Áreas seguras do Reels: topo 250 · base 380 · direita 120 · margem editorial esquerda 72 */
+  --top: 250px; --bottom: 380px; --right: 120px; --left: 72px;
+  --w: 888px;            /* largura útil: 1080 − 72 − 120 */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { position: relative; color: var(--fg); -webkit-font-smoothing: antialiased; font-family: "InterText", sans-serif; }
+svg { position: absolute; overflow: visible; }
+
+/* Cena: bloco absoluto dentro da área útil */
+.cena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.cena > * { position: absolute; left: var(--left); }
+
+/* Tag superior: pequena, espaçada */
+.tag { display: flex; align-items: center; gap: 16px; font: 600 24px/1 "InterText", sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tag); }
+.tag i { display: block; width: 34px; height: 2px; background: var(--tag); }
+
+/* Título dominante */
+.titulo { font: 900 112px/0.98 "InterDisplay", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; color: var(--fg); }
+.titulo .line { display: block; white-space: nowrap; transform-origin: 0% 100%; }
+.titulo .line + .line { margin-top: 0.04em; }
+.titulo .line.hll { margin-top: 0.2em; }
+
+/* Faixa verde-oliva com hastes — padding superior generoso p/ acentos */
+.hl { position: relative; display: inline-block; padding: 0 0.19em; }
+.hl .word { position: relative; z-index: 2; }
+.hl .band { position: absolute; left: 12px; right: 12px; top: -0.085em; bottom: -0.02em; background: var(--olive); transform-origin: 0% 50%; z-index: 1; }
+.hl .haste { position: absolute; width: 5px; top: -0.2em; bottom: -0.14em; background: var(--olive); z-index: 1; }
+.hl .haste.l { left: 0; } .hl .haste.r { right: 0; }
+
+/* Apoio e dados */
+.apoio { font: 500 36px/1.34 "InterText", sans-serif; color: var(--sup); width: var(--w); }
+.apoio b { color: var(--fg); font-weight: 600; }
+.item { display: flex; gap: 22px; align-items: baseline; font: 600 34px/1.3 "InterText", sans-serif; color: var(--fg); }
+.item .n { font: 700 26px "InterDisplay", sans-serif; color: var(--ill); letter-spacing: 0.06em; min-width: 52px; }
+.item .t { color: var(--sup); font-weight: 500; }
+.item .t b { color: var(--fg); font-weight: 600; }
+
+/* Selo técnico */
+.selo { border: 1.5px solid rgba(245, 245, 245, 0.45); padding: 22px 28px; font: 600 24px/1.45 "InterText", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg); }
+.selo .k { color: var(--tag); }
+
+/* Rótulos de SVG */
+.lab { font: 600 22px "InterText", sans-serif; letter-spacing: 0.18em; fill: var(--tag); }
+.lab.w { fill: var(--fg); }
+.big { font: 900 76px "InterDisplay", sans-serif; letter-spacing: -0.02em; fill: var(--fg); }
+.t2 { fill: none; stroke: var(--fg); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.t2.m { stroke: rgba(255, 255, 255, 0.3); stroke-width: 2; }
+.t2.o { stroke: var(--ill); }
+
+/* Rodapé discreto — dentro da área útil (acima dos 380px da base) */
+.rodape { position: absolute; left: var(--left); top: 1480px; }
+.rodape .rule { position: relative; width: 420px; height: 1px; background: rgba(184, 187, 194, 0.45); margin-bottom: 16px; overflow: hidden; }
+.rodape .rule i { position: absolute; left: 0; top: 0; width: 72px; height: 1px; background: var(--fg); opacity: 0; }
+.rodape .label { font: 600 20px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: #B8BBC2; }

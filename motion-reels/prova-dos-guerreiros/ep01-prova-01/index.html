@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prova dos Guerreiros · Ep. 01</title>
+<link rel="stylesheet" href="../_base/serie.css">
+<style>
+  .tag { top: 300px; }
+  .titulo { top: 366px; }
+  /* Cena 1 */
+  #c1 .apoio { top: 660px; }
+  #c1 #ret { top: 790px; }
+  #c1 .selo { top: 1262px; }
+  /* Cena 2 */
+  #c2 #slots { top: 664px; }
+  #c2 .lista { top: 1040px; display: grid; gap: 22px; }
+  #c2 .item .n { min-width: 20px; }
+  #c2 .item .q { display: block; width: 14px; height: 14px; background: var(--ill); margin-top: 12px; }
+  /* Cena 3 */
+  #c3 .dest { top: 664px; display: flex; align-items: center; gap: 20px; font: 700 56px/1 "InterDisplay", sans-serif; letter-spacing: 0.01em; }
+  #c3 .dest i { display: block; width: 5px; height: 56px; background: var(--ill); }
+  #c3 #cont { top: 800px; }
+  /* Cena 4 */
+  #c4 .titulo { top: 300px; }
+  #c4 .apoio { top: 700px; }
+  #c4 #mapa { top: 846px; }
+  /* Cena 5 */
+  #c5 .titulo { top: 300px; }
+  #c5 #zona { top: 600px; }
+  #c5 .lista { top: 948px; display: grid; gap: 24px; }
+  /* Cena 6 */
+  #c6 .gancho { top: 680px; font: 700 54px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; display: flex; gap: 18px; align-items: center; }
+  #c6 .gancho .ar { display: inline-block; }
+  #c6 .apoio2 { top: 772px; font: 500 30px/1.3 "InterText", sans-serif; color: var(--sup); }
+  #c6 #time { top: 900px; }
+</style>
+</head>
+<body>
+
+  <!-- 1 · 0,0–4,0s · ABERTURA DO EVENTO -->
+  <section class="cena" id="c1">
+    <div class="tag txt"><i></i><span>Arena Picorelli · Track &amp; Field Experience</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Prova dos</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">Guerreiros</span></span></span>
+    </h1>
+    <p class="apoio txt">Corrida, escadaria, resistência<br>muscular e estratégia.</p>
+    <svg id="ret" width="888" height="430" viewBox="0 0 888 430">
+      <g id="retG">
+        <circle class="t2 m" cx="444" cy="215" r="190"/>
+        <circle class="t2" cx="444" cy="215" r="132"/>
+        <circle class="t2 o" cx="444" cy="215" r="64" style="stroke-width:3"/>
+        <g id="ticks"></g>
+        <path class="t2" d="M444 5 V105 M444 325 V425 M234 215 H334 M554 215 H654"/>
+      </g>
+      <circle id="retCore" cx="444" cy="215" r="10" fill="#F5F5F5"/>
+      <circle id="retRing" cx="444" cy="215" r="64" fill="none" stroke="#73874D" stroke-width="3"/>
+    </svg>
+    <div class="selo txt"><span class="k">19 de dezembro · 6h</span><br>Largo de N. Sra. da Penha</div>
+  </section>
+
+  <!-- 2 · 4,0–9,0s · FORMATO DA COMPETIÇÃO -->
+  <section class="cena" id="c2">
+    <div class="tag txt"><i></i><span>Formato da competição</span></div>
+    <h1 class="titulo txt">
+      <span class="line">4 atletas.</span>
+      <span class="line hll">4 <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">desafios.</span></span></span>
+    </h1>
+    <svg id="slots" width="888" height="340" viewBox="0 0 888 340"></svg>
+    <div class="lista">
+      <div class="item txt"><i class="q"></i><span><b>4 atletas</b> <span class="t">por equipe</span></span></div>
+      <div class="item txt"><i class="q"></i><span class="t"><b>Pontuação somada</b> das 4 provas</span></div>
+      <div class="item txt"><i class="q"></i><span class="t"><b>Obrigatório mín. 1 mulher</b><br>no ranking competitivo</span></div>
+    </div>
+  </section>
+
+  <!-- 3 · 9,0–13,0s · ANÚNCIO DA PROVA 1 -->
+  <section class="cena" id="c3">
+    <div class="tag txt"><i></i><span>Episódio 01 · Prova 1 de 4</span></div>
+    <h1 class="titulo txt">
+      <span class="line">O cerco</span>
+      <span class="line hll">da <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">Penha</span></span></span>
+    </h1>
+    <div class="dest txt"><i></i>REVEZAMENTO 4 × 800 M</div>
+    <svg id="cont" width="888" height="420" viewBox="0 0 888 420">
+      <text class="lab" x="0" y="26">800 M × 4 ATLETAS</text>
+      <g id="segs"></g>
+      <text id="num" class="big" x="0" y="290" style="font-size:168px">3.200</text>
+      <text class="lab w" x="0" y="350">METROS TOTAIS</text>
+    </svg>
+  </section>
+
+  <!-- 4 · 13,0–19,0s · O PERCURSO -->
+  <section class="cena" id="c4">
+    <h1 class="titulo txt">
+      <span class="line">1 volta de</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">800 m</span></span></span>
+      <span class="line">por atleta.</span>
+    </h1>
+    <p class="apoio txt">Um atleta corre por vez<br>no circuito da Penha.</p>
+    <svg id="mapa" width="888" height="560" viewBox="0 0 888 560">
+      <path id="rota" class="t2" d="" style="stroke-width:3"/>
+      <circle id="ring" fill="none" stroke="#73874D" stroke-width="3" r="14"/>
+      <circle id="start" fill="#73874D" r="10"/>
+      <circle id="dot" fill="#F5F5F5" r="11"/>
+      <text id="startLab" class="lab w" x="0" y="0">LARGADA / TRANSIÇÃO</text>
+      <text class="lab" x="0" y="550">CIRCUITO DA PENHA · 800 M</text>
+    </svg>
+  </section>
+
+  <!-- 5 · 19,0–24,5s · REGRAS DE EXECUÇÃO -->
+  <section class="cena" id="c5">
+    <h1 class="titulo txt">
+      <span class="line">Regras da</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">transição.</span></span></span>
+    </h1>
+    <svg id="zona" width="888" height="300" viewBox="0 0 888 300">
+      <text id="crono" class="big" x="0" y="70">00:00.0</text>
+      <text class="lab" x="0" y="108">TEMPO DA EQUIPE</text>
+      <line class="t2 m" x1="0" y1="210" x2="860" y2="210"/>
+      <rect class="t2 o" x="330" y="172" width="170" height="76" rx="4" style="stroke-width:2.5"/>
+      <text class="lab" x="415" y="282" text-anchor="middle">ZONA DE TROCA</text>
+      <line class="t2" x1="860" y1="168" x2="860" y2="252" style="stroke-width:4"/>
+      <text class="lab w" x="852" y="282" text-anchor="end">CHEGADA</text>
+      <g id="runner"><circle r="22" fill="#F5F5F5"/><text id="rn" x="0" y="9" text-anchor="middle" style="font:900 26px InterDisplay, sans-serif; fill:#0B0B0C">1</text></g>
+    </svg>
+    <div class="lista">
+      <div class="item txt"><span class="n">01.</span><span class="t">Equipe aguarda na <b>área demarcada.</b></span></div>
+      <div class="item txt"><span class="n">02.</span><span class="t">Próximo só sai após a transição<br>no <b>ponto certo.</b></span></div>
+      <div class="item txt"><span class="n">03.</span><span class="t">Cronômetro fecha quando o 4º<br>atleta <b>cruza a chegada.</b></span></div>
+    </div>
+  </section>
+
+  <!-- 6 · 24,5–28,0s · GANCHO PARA O EP. 2 + CTA -->
+  <section class="cena" id="c6">
+    <div class="tag txt"><i></i><span>Prova 1 revelada.</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Monte sua</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">equipe.</span></span></span>
+    </h1>
+    <div class="gancho txt">Próximo vídeo: Prova 2 <span class="ar">→</span></div>
+    <div class="apoio2 txt">19/12 · 6h · Penha · Rota no Footpath</div>
+    <svg id="time" width="888" height="260" viewBox="0 0 888 260"></svg>
+  </section>
+
+  <div class="rodape"><div class="rule"><i></i></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+
+<script src="../_base/engine.js"></script>
+<script src="../_base/serie.js"></script>
+<script>
+  const { E, B, f, $, $$, mk, cena, titulo, cascata, surge } = Serie;
+
+  // Slots de equipe (cena 2 e eco na cena 6): 4 atletas, o 4º em oliva = regra do ranking competitivo.
+  function desenharSlots(svg, comBarras) {
+    const out = [];
+    for (let i = 0; i < 4; i++) {
+      const x = i * 222, g = mk(svg, "g", {});
+      const box = mk(g, "rect", { x: x + 2, y: 2, width: 186, height: 186, rx: 6, fill: i === 3 ? "#73874D" : "none", stroke: i === 3 ? "#73874D" : "#F5F5F5", "stroke-width": 2.5 });
+      mk(g, "circle", { cx: x + 95, cy: 66, r: 22, fill: "none", stroke: i === 3 ? "#0B0B0C" : "#F5F5F5", "stroke-width": 2.5 });
+      mk(g, "path", { d: `M${x + 55} 150 Q${x + 95} 96 ${x + 135} 150`, fill: "none", stroke: i === 3 ? "#0B0B0C" : "#F5F5F5", "stroke-width": 2.5, "stroke-linecap": "round" });
+      const lab = mk(g, "text", { class: "lab" + (i === 3 ? " w" : ""), x: x + 2, y: 226 }); lab.textContent = `ATLETA ${i + 1}`;
+      if (i === 3) { const r = mk(g, "text", { class: "lab", x: x + 95, y: 178, "text-anchor": "middle", style: "fill:#0B0B0C" }); r.textContent = "RANKING"; }
+      let bar = null;
+      if (comBarras) {
+        mk(g, "rect", { x: x + 2, y: 262, width: 186, height: 12, fill: "rgba(255,255,255,0.12)" });
+        bar = mk(g, "rect", { x: x + 2, y: 262, width: 186, height: 12, fill: i === 3 ? "#73874D" : "#F5F5F5" });
+        const p = mk(g, "text", { class: "lab", x: x + 2, y: 312 }); p.textContent = `PROVA ${i + 1}`;
+      }
+      out.push({ g, box, bar, x });
+    }
+    return out;
+  }
+  const slots = desenharSlots($("#slots"), true);
+  const slots6 = desenharSlots($("#time"), false);
+
+  // Retícula da abertura: anel de marcações.
+  for (let k = 0; k < 36; k++) {
+    const a = (k / 36) * Math.PI * 2, r0 = k % 9 === 0 ? 150 : 160, r1 = 178;
+    mk($("#ticks"), "line", { class: "t2" + (k % 9 === 0 ? "" : " m"), x1: f(444 + r0 * Math.cos(a)), y1: f(215 + r0 * Math.sin(a)), x2: f(444 + r1 * Math.cos(a)), y2: f(215 + r1 * Math.sin(a)) });
+  }
+  // Contador da prova 1: 4 segmentos de 800 m.
+  const segs = Array.from({ length: 4 }, (_, i) => {
+    mk($("#segs"), "rect", { x: i * 222, y: 52, width: 206, height: 14, fill: "rgba(255,255,255,0.12)" });
+    const r = mk($("#segs"), "rect", { x: i * 222, y: 52, width: 206, height: 14, fill: i === 3 ? "#73874D" : "#F5F5F5" });
+    const l = mk($("#segs"), "text", { class: "lab", x: i * 222, y: 102 }); l.textContent = `${i + 1}º · 800 M`;
+    return r;
+  });
+
+  // Circuito da Penha — TRAÇADO PROVISÓRIO até receber o GPX/print do Footpath (só trocar ROTA_PONTOS).
+  const ROTA_PONTOS = [[120, 430], [96, 300], [150, 170], [300, 96], [470, 110], [610, 70], [760, 140], [800, 280], [720, 360], [600, 340], [520, 430], [360, 470], [200, 470], [120, 430]];
+  (function () {
+    const P = ROTA_PONTOS; let d = `M${P[0][0]} ${P[0][1]}`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, P.length - 1)];
+      d += ` C ${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)}, ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)}, ${p2[0]} ${p2[1]}`;
+    }
+    $("#rota").setAttribute("d", d + " Z");
+    const [sx, sy] = P[0];
+    ["#start", "#ring"].forEach((s) => { $(s).setAttribute("cx", sx); $(s).setAttribute("cy", sy); });
+    $("#startLab").setAttribute("x", sx - 48); $("#startLab").setAttribute("y", sy + 64);
+  })();
+  const ROTA = $("#rota"), RL = ROTA.getTotalLength();
+
+  // ── Cena 1 · Abertura ───────────────────────────────────────────────────
+  cena("#c1", 0, 4, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    surge($(".apoio", el), lt, 1.0);
+    // Retícula entra girando e trava no centro na batida (1,5s), com pulso seco nas batidas seguintes.
+    const lock = E.outBack(E.prog(lt, 0.5, 1.0), 1.3);
+    const pul = [2.0, 2.5, 3.0].reduce((a, tb) => a + E.kick(lt, tb, 0.35, 1, 0).y, 0) + E.kick(lt, 1.5, 0.5, 1, 0).y;
+    $("#retG").setAttribute("transform", `translate(${f(180 * (1 - lock))} 0) rotate(${f(-120 * (1 - lock))} 444 215)`);
+    $("#retG").style.opacity = f(E.clamp((lt - 0.4) / 0.2), 4);
+    $("#retCore").setAttribute("r", f(10 * E.clamp((lt - 1.4) / 0.1) * (1 + 0.5 * pul)));
+    const ru = (lt % B) / B;
+    $("#retRing").setAttribute("r", f(64 + 70 * E.ease.outCubic(ru)));
+    $("#retRing").style.opacity = f(lt >= 1.5 ? 0.9 * (1 - ru) : 0, 4);
+    surge($(".selo", el), lt, 2.0);
+  });
+
+  // ── Cena 2 · Formato ────────────────────────────────────────────────────
+  cena("#c2", 4, 9, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    slots.forEach((s, i) => {
+      const tb = 1.0 + i * B, on = E.clamp((lt - tb) / 0.12), k = E.kick(lt, tb, 0.45, -14, 0.1);
+      S_g(s.g, k.y, k.sx, k.sy, s.x + 95, 188);
+      s.g.style.opacity = f(0.18 + 0.82 * on, 4);
+      s.bar.setAttribute("width", f(186 * E.outBack(E.prog(lt, 3.0 + i * 0.25, 0.4), 1.5)));
+    });
+    cascata($$(".lista .item", el), lt, 2.0);
+  });
+
+  // ── Cena 3 · Prova 1 ────────────────────────────────────────────────────
+  cena("#c3", 9, 13, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    surge($(".dest", el), lt, 1.0);
+    let n = 0;
+    segs.forEach((r, i) => {
+      const tb = 1.5 + i * B, u = E.ease.outCubic(E.prog(lt, tb, 0.3));
+      r.setAttribute("width", f(206 * u)); n += 800 * u;
+    });
+    const k = E.kick(lt, 3.0, 0.6, -10, 0.06);
+    $("#num").textContent = Math.round(n).toLocaleString("pt-BR");
+    $("#num").setAttribute("transform", `translate(0 ${f(k.y)})`);
+  });
+
+  // ── Cena 4 · Percurso ───────────────────────────────────────────────────
+  cena("#c4", 13, 19, (lt, el) => {
+    titulo(el, lt, 0.0);
+    surge($(".apoio", el), lt, 1.5);
+    const u = E.ease.inOutSine(E.prog(lt, 1.0, 4.4));          // 1 volta completa
+    const p = ROTA.getPointAtLength(RL * u);
+    $("#dot").setAttribute("cx", f(p.x)); $("#dot").setAttribute("cy", f(p.y));
+    ROTA.style.strokeDasharray = `${f(RL, 2)} ${f(RL, 2)}`;
+    ROTA.style.strokeDashoffset = f(RL * (1 - E.ease.inOutCubic(E.prog(lt, 0.2, 0.8))), 2);
+    const ru = (lt % B) / B;
+    $("#ring").setAttribute("r", f(12 + 26 * E.ease.outCubic(ru)));
+    $("#ring").style.opacity = f(0.9 * (1 - ru), 4);
+  });
+
+  // ── Cena 5 · Regras ─────────────────────────────────────────────────────
+  cena("#c5", 19, 24.5, (lt, el) => {
+    titulo(el, lt, 0.0);
+    cascata($$(".lista .item", el), lt, 1.0, 1.0);
+    // 4 passagens rápidas: 1 → 2 → 3 → 4 pela zona de troca; o 4º cruza a chegada em 4,0s.
+    const marcas = [1.0, 1.75, 2.5, 3.25, 4.0];
+    let x = 30, num = 1;
+    for (let i = 0; i < 4; i++) if (lt >= marcas[i]) { num = i + 1; x = (i < 3 ? 30 : 415) + (i < 3 ? 385 : 445) * E.ease.inOutSine(E.prog(lt, marcas[i], marcas[i + 1] - marcas[i])); }
+    const k = E.kick(lt, marcas[Math.min(num, 4) - 1], 0.4, -8, 0.12);
+    $("#runner").setAttribute("transform", `translate(${f(x)} ${f(210 + k.y)})`);
+    $("#rn").textContent = num;
+    const tempo = 12 * 60 + 47.3, corre = E.clamp((lt - 1.0) / 3.0);
+    const s = tempo * corre, mm = Math.floor(s / 60), ss = s - mm * 60;
+    $("#crono").textContent = `${String(mm).padStart(2, "0")}:${ss.toFixed(1).padStart(4, "0")}`;
+    const ck = E.kick(lt, 4.0, 0.5, -10, 0.08);
+    $("#crono").setAttribute("transform", `translate(0 ${f(ck.y)})`);
+    $("#crono").style.fill = lt >= 4.0 ? "#F5F5F5" : "#C5C7C0";
+  });
+
+  // ── Cena 6 · Gancho + CTA ───────────────────────────────────────────────
+  cena("#c6", 24.5, 28, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    const gk = E.kick(lt, 1.5, 0.45, -10, 0.06), g2 = E.kick(lt, 2.5, 0.45, -10, 0.06);
+    surge($(".gancho", el), lt, 1.0);
+    if (lt > 1.4) $(".gancho", el).style.transform = `translate(0px, ${f(gk.y + g2.y)}px) scale(${f(gk.sx * g2.sx, 5)}, ${f(gk.sy * g2.sy, 5)})`;   // duplo pulso nas batidas
+    $(".gancho .ar", el).style.transform = `translate(${f(E.spring(lt, 1.5, 0.5, 18) + E.spring(lt, 2.5, 0.5, 18))}px, 0px)`;
+    surge($(".apoio2", el), lt, 1.5);
+    slots6.forEach((s, i) => { const tb = 1.5 + i * 0.25, k = E.kick(lt, tb, 0.4, -10, 0.1); S_g(s.g, k.y, k.sx, k.sy, s.x + 95, 188); s.g.style.opacity = f(E.clamp((lt - tb) / 0.12), 4); });
+  });
+
+  function S_g(g, y, sx, sy, ox, oy) { g.setAttribute("transform", `translate(${f(ox)} ${f(oy + y)}) scale(${f(sx, 5)} ${f(sy, 5)}) translate(${f(-ox)} ${f(-oy)})`); }
+
+  Serie.boot();
+</script>
+</body>
+</html>
