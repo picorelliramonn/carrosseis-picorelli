@@ -1,0 +1,17 @@
+/* Overlays transparentes 1080x1920 do editor de Reels — mesma identidade dos carrosséis. */
+@font-face { font-family: "InterDisplay"; font-weight: 900; src: url("../../../fonts/InterDisplay-Black.otf") format("opentype"); }
+@font-face { font-family: "InterDisplay"; font-weight: 700; src: url("../../../fonts/InterDisplay-Bold.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 500; src: url("../../../fonts/Inter-Medium.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 600; src: url("../../../fonts/Inter-SemiBold.otf") format("opentype"); }
+:root { --fg: #F5F5F5; --sup: #C5C7C0; --olive: #4F5E34; --ill: #73874D; --tag: #9A9D96;
+  --top: 250px; --bottom: 380px; --right: 120px; --left: 72px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+body { position: relative; color: var(--fg); -webkit-font-smoothing: antialiased; font-family: "InterText", sans-serif; }
+
+/* Faixa verde-oliva com hastes verticais (assinatura) */
+.hl { position: relative; display: inline-block; padding: 0 0.19em; }
+.hl .word { position: relative; z-index: 2; }
+.hl .band { position: absolute; left: 12px; right: 12px; top: -0.085em; bottom: -0.02em; background: var(--olive); transform-origin: 0% 50%; z-index: 1; }
+.hl .haste { position: absolute; width: 5px; top: -0.2em; bottom: -0.14em; background: var(--olive); z-index: 1; }
+.hl .haste.l { left: 0; } .hl .haste.r { right: 0; }

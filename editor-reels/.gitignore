@@ -1,0 +1,6 @@
+# Vídeos brutos e renders ficam fora do git (pesados)
+entrada/*
+!entrada/.gitkeep
+saida/*
+!saida/.gitkeep
+__pycache__/

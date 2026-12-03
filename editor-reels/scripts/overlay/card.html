@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Card</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Película escura só na área do card; tudo dentro das áreas seguras do Reels. */
+  #card { position: absolute; left: var(--left); top: 720px; width: calc(1080px - var(--left) - var(--right)); padding: 56px 52px 60px; background: rgba(11, 11, 12, 0.78); border-left: 4px solid var(--ill); }
+  .tit { font: 900 64px/1.0 "InterDisplay", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; }
+  .sub { margin-top: 18px; font: 500 30px/1.3 "InterText", sans-serif; color: var(--sup); }
+  .items { margin-top: 40px; }
+  .it { display: flex; align-items: center; gap: 22px; padding: 20px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); font: 600 34px/1.2 "InterText", sans-serif; }
+  .it svg { flex: none; }
+  .num { margin-top: 26px; font: 900 220px/0.9 "InterDisplay", sans-serif; letter-spacing: -0.04em; }
+  .cmp { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .col .lab { font: 600 24px "InterText", sans-serif; letter-spacing: 0.18em; color: var(--tag); text-transform: uppercase; }
+  .col .val { margin-top: 10px; font: 900 76px/1 "InterDisplay", sans-serif; }
+  .col .bar { margin-top: 22px; height: 10px; background: rgba(255,255,255,0.14); }
+  .col .bar i { display: block; height: 100%; background: var(--fg); transform-origin: 0% 50%; }
+  .col.b .bar i { background: var(--ill); }
+</style>
+</head>
+<body>
+  <div id="card" class="box"></div>
+<script src="../../../slides/engine.js"></script>
+<script>
+  // PARAMS:
+  //  { tipo: "lista", titulo, subtitulo?, itens: ["…", "…"] }
+  //  { tipo: "numero", titulo, valor: "48H", subtitulo? }
+  //  { tipo: "comparacao", titulo, a: {rotulo, valor, nivel 0–1}, b: {rotulo, valor, nivel 0–1} }
+  const P = Object.assign({ tipo: "lista", titulo: "", subtitulo: "", itens: [], dur: 4.0 }, window.PARAMS || {});
+  const E = Engine, B = E.BEAT, f = (x, d = 3) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+  const C = document.getElementById("card");
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  let html = `<div class="tit">${esc(P.titulo)}</div>` + (P.subtitulo ? `<div class="sub">${esc(P.subtitulo)}</div>` : "");
+  const CHECK = '<svg width="34" height="34" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="4" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path class="ck" d="M8 17 L14 23 L26 10" fill="none" stroke="#73874D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="28" stroke-dashoffset="28"/></svg>';
+  if (P.tipo === "lista") html += `<div class="items">${P.itens.slice(0, 4).map((x) => `<div class="it">${CHECK}<span>${esc(x)}</span></div>`).join("")}</div>`;
+  if (P.tipo === "numero") html += `<div class="num">${esc(P.valor)}</div>`;
+  if (P.tipo === "comparacao") html += `<div class="cmp">${["a", "b"].map((k) => `<div class="col ${k}"><div class="lab">${esc(P[k].rotulo)}</div><div class="val">${esc(P[k].valor)}</div><div class="bar"><i data-n="${P[k].nivel ?? 0.5}"></i></div></div>`).join("")}</div>`;
+  C.innerHTML = html;
+  const items = [...C.querySelectorAll(".it")], bars = [...C.querySelectorAll(".bar i")];
+
+  window.seek = (t) => {
+    // Entra (0–0,35s), conteúdo anima nas batidas, sai (últimos 0,35s).
+    const inn = E.outBack(E.prog(t, 0, 0.35), 1.4), out = E.ease.inOutCubic(E.prog(t, P.dur - 0.35, 0.35));
+    C.style.transform = `translate(0px, ${f(60 * (1 - inn) - 30 * out)}px)`;
+    C.style.opacity = f(E.clamp(E.prog(t, 0, 0.2)) * (1 - out), 4);
+    items.forEach((it, i) => {
+      const t0 = 0.5 + i * B;
+      it.querySelector(".ck").style.strokeDashoffset = f(28 * (1 - E.ease.outCubic(E.prog(t, t0, 0.2))), 2);
+      const k = E.kick(t, t0, 0.5, 10, 0);
+      it.style.transform = `translate(${f(k.y)}px, 0px)`;
+    });
+    bars.forEach((b, i) => { b.style.transform = `scaleX(${f(Number(b.dataset.n) * E.outBack(E.prog(t, 0.5 + i * B, 0.5), 1.5), 5)})`; });
+    const num = C.querySelector(".num");
+    if (num) { const k = E.kick(t, 0.5, 0.7, -16, 0.06); num.style.transform = `translate(0px, ${f(k.y)}px) scale(${f(k.sx, 5)}, ${f(k.sy, 5)})`; }
+  };
+  window.ready = document.fonts.ready.then(() => { window.seek(0); return true; });
+</script>
+</body>
+</html>

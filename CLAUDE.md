@@ -52,3 +52,7 @@ Vídeos curtos para carrossel do Instagram feitos **sem Remotion**: HTML/JS puro
 - Cada carrossel novo vive em `carrossel-NN/` (HTML em `carrossel-NN/slides/`, vídeos em `carrossel-NN/slide-XX.mp4`); nunca sobrescrever os vídeos da raiz (carrossel 1).
 - Os slides reaproveitam o motor por referência (`../../slides/engine.js`, `scene.js`, `base.css`) sem editá-los; ajustes próprios ficam em `carrossel-NN/slides/` (ex.: `c2.css`, `c2.js` com a rota de fundo acima do rodapé e o fluxo do mapa ajustado a slides de 4s).
 - Atalhos: `npm run c2:01` … `npm run c2:all`.
+
+## Editor de Reels (vídeos falados 9:16)
+- Sistema separado em `editor-reels/` — manual completo em `editor-reels/EDITOR.md` (formato 1080x1920, áreas seguras do Reels, jump cuts, melhor tomada, punch-ins, legendas da marca, gancho/cards via Playwright e validação com 3 prints antes do `--final`).
+- Não mexe no Carrossel 1 (raiz) nem em `carrossel-02/`. Vídeos brutos e renders (`entrada/`, `saida/`) ficam fora do git.

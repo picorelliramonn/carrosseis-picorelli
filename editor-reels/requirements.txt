@@ -1,0 +1,4 @@
+# Editor de Reels — dependências Python (FFmpeg, Node e Playwright já vêm do projeto)
+faster-whisper>=1.2      # transcrição com tempo por palavra (modelo baixado do Hugging Face no 1º uso)
+opencv-python-headless<5 # detecção de rosto (Haar); a série 5 removeu o CascadeClassifier
+numpy
