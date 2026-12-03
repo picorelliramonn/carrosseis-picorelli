@@ -9,7 +9,13 @@
   .title { top: 178px; font-size: 92px; }
   #sup { top: 428px; width: 936px; }
   #wave { left: 72px; top: 520px; }
-  #quote { top: 948px; }
+  /* Lista do que eu analiso: barra fina oliva, sem caixas */
+  #list { position: absolute; left: 72px; top: 862px; width: 936px; }
+  #list .it { position: relative; padding-left: 26px; font: 500 26px/1.3 "InterText", sans-serif; color: var(--sup); }
+  #list .it + .it { margin-top: 16px; }
+  #list .it i { position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; background: var(--ill); transform-origin: 50% 0%; }
+  #list .it b { color: var(--fg); font-weight: 600; letter-spacing: 0.04em; }
+  #hook { top: 1164px; }
 </style>
 </head>
 <body>
@@ -18,7 +24,7 @@
     <span class="line hll">como <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">treinador.</span></span></span>
   </h1>
 
-  <p class="p" id="sup">Saber a hora de acelerar e a hora de recuperar.</p>
+  <p class="p" id="sup">Vai muito além de jogar treinos numa planilha.</p>
 
   <svg id="wave" class="nomap" width="936" height="380" viewBox="0 0 936 380">
     <path id="curve" class="t" d="" style="stroke-width:3"/>
@@ -27,9 +33,13 @@
     <circle id="dot" class="ff" r="9"/>
   </svg>
 
-  <p class="quote" id="quote"><i></i>Treinar não é acumular esforço.<br>É dirigir a adaptação.</p>
+  <div id="list" class="nomap">
+    <div class="it"><i></i><b>ANÁLISE:</b> o que falta em você — força,<br>velocidade, mobilidade ou massa magra?</div>
+    <div class="it"><i></i><b>SOBRECARGA:</b> avaliar toda semana sua<br>resposta e evoluir a dose.</div>
+    <div class="it"><i></i><b>DESCANSO:</b> encaixar a recuperação certa<br>pra evoluir sem lesionar.</div>
+  </div>
 
-  <p class="hook" id="hook">E quando você só acelera?<span class="ar">→</span></p>
+  <p class="hook" id="hook">E quando o intervalo entre treinos está errado?<span class="ar">→</span></p>
 
   <div class="footer">
     <div class="rule"><div class="runner" id="runner"></div></div>
@@ -100,8 +110,15 @@
     S.$("dot").style.opacity = f(E.ease.inOutCubic(E.prog(t, 0.8, 0.2)) * (1 - E.ease.inOutCubic(E.prog(t, 4.1, 0.25))), 4);
 
     // Frase forte entra com a barra oliva; gancho aponta pro próximo slide.
-    S.kick(S.$("quote"), t, 4.0, 10, { axis: "x", dur: 0.7, squash: 0 });
-    S.$("quote").querySelector("i").style.transform = `scaleY(${f(1 - 0.6 * E.bump(t, 4.0, 0.5), 5)})`;
+    // Lista: some rápido (0,3s) e entra em cascata com deslize elástico (1,0 · 1,5 · 2,0s).
+    const out = E.ease.inOutCubic(E.prog(t, 0.3, 0.15));
+    S.$$("#list .it").forEach((it, i) => {
+      const t0 = 1.0 + i * B, inn = E.outBack(E.prog(t, t0, 0.45), 1.8);
+      const x = t < t0 ? -36 * out : -36 * (1 - inn);
+      it.style.transform = `translate(${f(x)}px, 0px)`;
+      it.style.opacity = f(t < t0 ? 1 - out : E.clamp(E.prog(t, t0, 0.15)), 4);
+      it.querySelector("i").style.transform = `scaleY(${f(t < t0 ? 1 - out : E.ease.outCubic(E.prog(t, t0, 0.3)), 5)})`;
+    });
     S.$("hook").querySelector(".ar").style.transform = `translate(${f(E.spring(t, 4.5, 0.5, 14))}px, 0px)`;
 
     S.footer(t, 1.0, 3.6);
