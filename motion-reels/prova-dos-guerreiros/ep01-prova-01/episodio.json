@@ -2,6 +2,32 @@
   "nome": "ep01-prova-01",
   "titulo": "Episódio 01 — Formato da Competição + Prova 1 (O Cerco da Penha)",
   "duracao": 28.0,
-  "cortes": [0, 4, 9, 13, 19, 24.5],
-  "previews": [3.4, 8.4, 12.4, 17.0, 24.0, 27.5]
+  "cortes": [
+    0,
+    4,
+    9,
+    13,
+    19,
+    24.5
+  ],
+  "previews": [
+    3.4,
+    8.4,
+    12.4,
+    17.0,
+    24.0,
+    27.5
+  ],
+  "fundos": {
+    "c1": {
+      "video": "corrida.mp4",
+      "inicio": 0.0,
+      "duracao": 4.0
+    },
+    "c3": {
+      "video": "corrida.mp4",
+      "inicio": 4.6,
+      "duracao": 4.0
+    }
+  }
 }

@@ -34,7 +34,29 @@
 
   // ── Registro de cenas ─────────────────────────────────────────────────────
   // Serie.cena("#c1", 0, 4, (lt, el, t) => { … })  — lt: tempo local da cena.
-  function cena(sel, t0, t1, fn) { cenas.push({ el: $(sel), t0, t1, fn }); }
+  // Fundo em vídeo: <section class="cena" data-fundo="c1"> usa os quadros tratados em .frames-video/c1/
+  // (gerados pelo render.py a partir do episodio.json), com película escura por cima.
+  function cena(sel, t0, t1, fn) {
+    const el = $(sel), c = { el, t0, t1, fn, fundo: null };
+    if (el.dataset.fundo) {
+      const d = document.createElement("div");
+      d.className = "fundo";
+      d.innerHTML = '<img alt=""><i class="veil"></i>';
+      el.insertBefore(d, el.firstChild);
+      c.fundo = { img: d.querySelector("img"), dir: `.frames-video/${el.dataset.fundo}/` };
+    }
+    cenas.push(c);
+  }
+
+  // Assinatura das duas marcas (rodapé padrão da série).
+  const ASSINATURA = "RTX SPORTS | PICORELLI ASSESSORIA ESPORTIVA";
+  function rodape() {
+    if ($(".rodape")) return;
+    const r = document.createElement("div");
+    r.className = "rodape";
+    r.innerHTML = `<div class="rule"><i></i></div><div class="label">${ASSINATURA}</div>`;
+    document.body.appendChild(r);
+  }
 
   // Entrada elástica e corte seco na saída.
   function entrada(el, lt) {
@@ -77,10 +99,19 @@
   // ── Seek global ───────────────────────────────────────────────────────────
   let ret = null;
   function seek(t) {
+    const carregando = [];
     cenas.forEach((c, i) => {
       const ativa = t >= c.t0 && (t < c.t1 || (i === cenas.length - 1 && t <= c.t1 + 1e-6));
       c.el.style.display = ativa ? "" : "none";
-      if (ativa) { const lt = t - c.t0; entrada(c.el, lt); c.fn(lt, c.el, t); }
+      if (!ativa) return;
+      const lt = t - c.t0;
+      if (c.fundo) {        // quadro do vídeo no mesmo tempo da cena (30 fps), sem animar o contêiner do fundo
+        const n = Math.min(Math.floor(lt * 30 + 1e-6) + 1, Math.round((c.t1 - c.t0) * 30));
+        const src = `${c.fundo.dir}${String(n).padStart(4, "0")}.jpg`;
+        if (!c.fundo.img.src.endsWith(src)) { c.fundo.img.src = src; carregando.push(c.fundo.img.decode().catch(() => {})); }
+      }
+      entrada(c.el, lt); c.fn(lt, c.el, t);
+      if (c.fundo) { c.fundo.img.parentNode.style.transform = `translate(0px, ${f(-parseFloat(c.el.style.transform.split(",")[1] || 0))}px)`; }
     });
     // Retícula: cruzes pulsam na batida, varredura desce por compasso.
     const beat = (t % B) / B, pulso = Math.exp(-beat * 6);
@@ -96,12 +127,14 @@
       const b = el.getBoundingClientRect(); if (!b.width) return;
       mk(ret.furos, "rect", { x: f(b.left - 22), y: f(b.top - 22), width: f(b.width + 44), height: f(b.height + 44), rx: 8, fill: "#000" });
     });
+    return Promise.all(carregando);     // a captura espera o quadro do vídeo carregar
   }
 
   function boot() {
+    rodape();
     ret = reticula();
     window.seek = seek;
-    window.ready = document.fonts.ready.then(() => { seek(0); return true; });
+    window.ready = document.fonts.ready.then(() => seek(0)).then(() => true);
     seek(0);
   }
 

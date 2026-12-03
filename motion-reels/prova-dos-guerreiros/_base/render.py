@@ -56,7 +56,23 @@ def gerar_audio(ep, destino_bruto, destino):
     return lufs(destino)
 
 
+def preparar_fundos(pasta, ep):
+    """Extrai os quadros (30 fps, 9:16 preenchido, sem áudio) dos vídeos de fundo, já com o tratamento
+    da série: leve dessaturação + contraste. A película escura é aplicada no HTML.
+    episodio.json → "fundos": {"c1": {"video": "corrida.mp4", "inicio": 0.0, "duracao": 4.0}, …}"""
+    for nome, cfg in (ep.get("fundos") or {}).items():
+        dest = pasta / ".frames-video" / nome
+        n = round(cfg["duracao"] * FPS)
+        if dest.exists() and len(list(dest.glob("*.jpg"))) >= n:
+            continue
+        dest.mkdir(parents=True, exist_ok=True)
+        run(["ffmpeg", "-v", "error", "-y", "-ss", str(cfg["inicio"]), "-i", str(pasta / cfg["video"]), "-t", str(cfg["duracao"]), "-an",
+             "-vf", "fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=saturation=0.55:contrast=1.08:brightness=-0.02",
+             "-frames:v", str(n), "-q:v", "3", str(dest / "%04d.jpg")])
+
+
 def previews(pasta, ep):
+    preparar_fundos(pasta, ep)
     ts = ",".join(f"{t:.3f}" for t in ep["previews"])
     run(["node", str(BASE / "captura.js"), str(pasta / "index.html"), "png", ts, str(pasta / "preview")])
     print("Previews:", ", ".join(f"preview-{i + 1:02d}.png ({t}s)" for i, t in enumerate(ep["previews"])))
@@ -64,6 +80,7 @@ def previews(pasta, ep):
 
 def final(pasta, ep):
     nome, d = ep["nome"], ep["duracao"]
+    preparar_fundos(pasta, ep)
     tmp = pasta / ".tmp"; tmp.mkdir(exist_ok=True)
     video = tmp / "video.mp4"
     print("Capturando quadros…")
