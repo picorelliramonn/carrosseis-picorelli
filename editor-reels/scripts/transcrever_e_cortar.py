@@ -71,6 +71,41 @@ def srt_palavras(srt: Path):
 
 
 # ── Silêncios ───────────────────────────────────────────────────────────────
+def limiar_adaptativo(video):
+    """Limiar de silêncio pelo nível típico da própria gravação (mediana de 50 ms − 7 dB), entre -45 e -24 dB.
+    Gravação externa com vento/ambiente fica acima dos -35 dB fixos; estúdio silencioso fica abaixo."""
+    import subprocess
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, dtype=np.float32)
+    w = 800
+    if len(a) < w * 4:
+        return -35.0
+    rms = np.sqrt(np.mean(a[: len(a) // w * w].reshape(-1, w) ** 2, axis=1)) + 1e-9
+    return float(min(-24.0, max(-45.0, np.percentile(20 * np.log10(rms), 50) - 7.0)))
+
+
+def pausas_vad(video, minimo, dur):
+    """Pausas pelo detector de voz Silero (vem dentro do faster-whisper, sem download).
+    Robusto a vento/ruído de ambiente: separa voz de ruído, não só volume."""
+    import subprocess
+    import numpy as np
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, dtype=np.float32)
+    fala = [(x["start"] / 16000, x["end"] / 16000) for x in
+            get_speech_timestamps(a, VadOptions(threshold=0.5, min_silence_duration_ms=int(minimo * 1000), speech_pad_ms=0, min_speech_duration_ms=120))]
+    if not fala:
+        return []
+    out = [(0.0, fala[0][0])] if fala[0][0] >= minimo else []
+    out += [(fala[i][1], fala[i + 1][0]) for i in range(len(fala) - 1) if fala[i + 1][0] - fala[i][1] >= minimo]
+    if dur - fala[-1][1] >= minimo:
+        out.append((fala[-1][1], None))
+    return out
+
+
 def silencios(video, minimo, ruido_db=-35):
     _, err = C.run(["ffmpeg", "-v", "info", "-i", str(video), "-vn", "-af", f"silencedetect=noise={ruido_db}dB:d={minimo}", "-f", "null", "-"], capturar=True)
     ini = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", err)]
@@ -160,10 +195,18 @@ def planejar(video: Path, srt=None, modelo="small", pausa=C.PAUSA_MIN, margem=C.
                 fonte = f"nenhuma — Whisper falhou: {type(e).__name__}"
             wav.unlink(missing_ok=True)
 
-    cortes = []
-    # 1) Pausas longas (mapa de silêncios do áudio), mantendo o respiro de margem.
+    cortes, limiar, detector = [], None, None
+    # 1) Pausas longas, mantendo o respiro de margem.
+    #    Principal: detector de voz Silero (VAD). Alternativa: silencedetect com limiar adaptativo
+    #    (protegendo palavras que caiam majoritariamente dentro do "silêncio").
     if info["audio"]:
-        for a, b in silencios(video, pausa):
+        try:
+            lista, detector = pausas_vad(video, pausa, dur), "Silero VAD"
+        except Exception:
+            limiar = round(limiar_adaptativo(video), 1)
+            lista, detector = silencios(video, pausa, limiar), f"silencedetect ({limiar} dB adaptativo)"
+            lista = [(a, b) for a, b in lista if not any((w["f"] - w["i"]) > 0.12 and min(b or dur, w["f"]) - max(a, w["i"]) > 0.6 * (w["f"] - w["i"]) for w in palavras)]
+        for a, b in lista:
             b = dur if b is None else b
             ia, ib = (0.0 if a <= 0.01 else a + margem), (dur if b >= dur - 0.01 else b - margem)
             if ib - ia > 0.02:
@@ -180,7 +223,7 @@ def planejar(video: Path, srt=None, modelo="small", pausa=C.PAUSA_MIN, margem=C.
 
     plano = {
         "video": str(video), "duracao": round(dur, 3), "transcricao": fonte,
-        "parametros": {"pausa_min": pausa, "margem": margem, "punch_in": C.PUNCH},
+        "parametros": {"pausa_min": pausa, "margem": margem, "punch_in": C.PUNCH, "detector_pausas": detector},
         "instrucoes": "Edite 'aplicar' (true/false) em cada corte para aprovar/recusar. 'gancho.texto' aceita [palavra] para a faixa oliva. 'cards' é opcional.",
         "gancho": {"texto": gancho_padrao(fr), "inicio": 0.0, "fim": 3.0},
         "cards": [],

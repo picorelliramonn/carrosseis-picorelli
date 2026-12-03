@@ -133,14 +133,27 @@ def blocos_legenda(plano, segs):
         if o is not None:
             dur = w["f"] - w["i"]
             ws.append({"w": w["w"], "i": max(0.0, o - dur / 2), "f": o + dur / 2})
+    # Palavras curtas que não fecham bloco ("…TEMPO PRA" → "PRA TREINAR…"): leitura por ideia, não por contagem.
+    LIGACAO = {"a", "o", "e", "é", "de", "da", "do", "das", "dos", "na", "no", "nas", "nos", "em", "pra", "pro", "por",
+               "que", "um", "uma", "se", "com", "ao", "à", "as", "os", "eu", "te", "lhe", "me", "seu", "sua", "mais", "só"}
     blocos, cur = [], []
     for k, w in enumerate(ws):
-        cur.append(w)
         prox = ws[k + 1] if k + 1 < len(ws) else None
-        chars = len(" ".join(x["w"] for x in cur))
         fim_frase = bool(re.search(r"[.!?…,;:]$", w["w"]))
+        # Palavra solta que fecha a frase ("NÉ?") volta pro bloco anterior em vez de abrir a próxima frase.
+        if not cur and fim_frase and blocos and len(blocos[-1]) < 4 and w["i"] - blocos[-1][-1]["f"] <= 0.5 \
+                and len(" ".join(x["w"] for x in blocos[-1] + [w])) <= 22:
+            blocos[-1].append(w)
+            continue
+        cur.append(w)
+        chars = len(" ".join(x["w"] for x in cur))
         if prox is None or len(cur) >= 4 or (len(cur) >= 2 and (fim_frase or chars > 16)) or prox["i"] - w["f"] > 0.5 or chars + len(prox["w"]) > 22:
-            blocos.append(cur); cur = []
+            resto = []
+            if prox is not None and not fim_frase and len(cur) >= 3 and re.sub(r"\W", "", cur[-1]["w"].lower()) in LIGACAO and prox["i"] - w["f"] <= 0.5:
+                resto = [cur.pop()]                                  # leva a palavra de ligação pro próximo bloco
+            blocos.append(cur); cur = resto
+    if cur:
+        blocos.append(cur)
     return blocos
 
 

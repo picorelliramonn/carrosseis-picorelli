@@ -40,6 +40,7 @@ python3 editor-reels/scripts/renderizar_reels.py editor-reels/saida/VIDEO/plano-
 
 ### Corte de silêncios (jump cuts)
 - Pausas **> 0,35 s** são removidas, mantendo **0,08 s** de respiro antes e depois da fala (não corta respiração nem fica robótico).
+- Detector principal: **Silero VAD** (vem com o faster-whisper) — separa voz de vento/ruído de ambiente, então funciona em gravação externa. Sem ele: `silencedetect` com limiar adaptativo (mediana do áudio − 7 dB).
 - Micro-fades de 12 ms em cada emenda de áudio (sem estalos).
 
 ### Melhor tomada (anti-erro)
@@ -53,6 +54,8 @@ python3 editor-reels/scripts/renderizar_reels.py editor-reels/saida/VIDEO/plano-
 
 ### Legendas dinâmicas (identidade da marca)
 - Blocos de **2 a 4 palavras** (≤ ~22 caracteres), Inter Display Bold, caixa alta, branco `#F5F5F5`, contorno escuro sutil + sombra leve.
+- Blocos por ideia: palavras de ligação ("pra", "da", "na"…) não fecham bloco; palavra solta que fecha frase ("né?") volta pro bloco anterior.
+- Erro de transcrição: corrija o texto da palavra em `plano.palavras[].w` no JSON e rode o render de novo (os tempos continuam valendo).
 - **Palavra falada** destacada com "marca-texto" verde-oliva `#4F5E34` atrás do branco; um bloco por vez na tela.
 - Posição: terço médio-inferior, logo acima da zona de 380 px (base em 1490 px), margens 72 px (esq.) e 120 px (dir.).
 
