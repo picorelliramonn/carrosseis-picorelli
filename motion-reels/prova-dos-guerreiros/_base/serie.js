@@ -118,7 +118,9 @@
     ret.marcas.forEach((m, i) => m.setAttribute("stroke-opacity", f(0.55 + 0.45 * pulso * ((i + Math.floor(t / B)) % 3 === 0 ? 1 : 0.35), 3)));
     const y = 250 + ((Math.floor(t / (4 * B)) % 13) * 96) + 96 * E.ease.inOutCubic((t % (4 * B)) / (4 * B));
     ret.scan.setAttribute("y1", f(y)); ret.scan.setAttribute("y2", f(y));
-    // Rodapé: traço claro percorre a linha a cada 4 compassos.
+    // Rodapé: some nas cenas marcadas com data-sem-rodape; traço claro percorre a linha a cada 4 compassos.
+    const semRodape = cenas.some((c) => c.el.style.display !== "none" && c.el.hasAttribute("data-sem-rodape"));
+    if ($(".rodape")) $(".rodape").style.display = semRodape ? "none" : "";
     const r = $(".rodape .rule i");
     if (r) { const u = (t % 8) / 8; r.style.transform = `translate(${f(348 * E.ease.inOutCubic(u))}px, 0px)`; r.style.opacity = f(E.bump(t % 8, 0, 8), 4); }
     // Furos da máscara: nada da retícula passa atrás de textos/gráficos da cena ativa.
