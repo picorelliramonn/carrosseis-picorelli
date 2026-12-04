@@ -1,0 +1,9 @@
+/* Pacote de efeitos sutis — complemento visual de efeitos.js. */
+
+/* telemetryDecode: dígitos de largura fixa durante a decodificação (a tag não "dança"). */
+.tag span, .sub2 { font-variant-numeric: tabular-nums; }
+
+/* Reforço de leitura opcional (data-veil-topo na cena): escurece só a METADE SUPERIOR, onde costuma haver céu claro.
+   Não é degradê de tela cheia — é um reforço de película restrito ao topo, escuro → escuro. */
+.fundo .veil-topo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px;
+  background: linear-gradient(to bottom, rgba(11, 11, 12, 0.55) 0%, rgba(11, 11, 12, 0.35) 55%, rgba(11, 11, 12, 0) 100%); }

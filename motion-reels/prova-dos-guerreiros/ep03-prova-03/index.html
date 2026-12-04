@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Prova dos Guerreiros · Ep. 03</title>
 <link rel="stylesheet" href="../_base/serie.css">
+<link rel="stylesheet" href="../_base/efeitos.css">
 <style>
   .tag { top: 300px; }
   .titulo { top: 366px; }
@@ -118,7 +119,7 @@
   </section>
 
   <!-- 5 · 17,0–21,5s · PADRÃO, SINCRONIA E ENCERRAMENTO DO TEMPO (vídeo da equipe em câmera lenta) -->
-  <section class="cena" id="c5" data-fundo="c5" data-sem-rodape>
+  <section class="cena" id="c5" data-fundo="c5" data-sem-rodape data-veil="0.80" data-veil-topo>
     <div class="tag txt"><i></i><span>Regras da etapa 2</span></div>
     <h1 class="titulo txt">
       <span class="line">Todos juntos</span>
@@ -130,9 +131,11 @@
       <div class="item txt"><span class="n">03.</span><span class="t">O tempo só encerra quando<br><b>todos cruzam a chegada.</b></span></div>
     </div>
     <svg id="cheg" width="888" height="300" viewBox="0 0 888 300">
+      <g id="visorG">
       <rect id="visorBox" x="0" y="0" width="560" height="84" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
       <circle id="visorDot" cx="34" cy="42" r="9" fill="#73874D"/>
       <text id="visor" x="60" y="56" class="big" style="font-size:40px">CRONÔMETRO ATIVO</text>
+      </g>
       <line class="t2 m" x1="0" y1="220" x2="860" y2="220"/>
       <line class="t2" x1="760" y1="170" x2="760" y2="262" style="stroke-width:4"/>
       <text class="lab w" x="860" y="292" text-anchor="end">CHEGADA</text>
@@ -144,17 +147,26 @@
   <section class="cena" id="c6" data-foto="c6" data-zoom0="1.02" data-zoom="1.09" data-origem="60% 18%">
     <div class="tag txt"><i></i><span>Prova 3 revelada.</span></div>
     <h1 class="titulo txt">
-      <span class="line">Prepare sua</span>
-      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">equipe.</span></span></span>
+      <span class="line">Já montou</span>
+      <span class="line hll">sua <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">equipe?</span></span></span>
     </h1>
     <div class="gancho txt">Próximo vídeo: Prova 4 <span class="ar">→</span></div>
     <div class="apoio2 txt">19/12 · 6h · Penha</div>
   </section>
 
+<script src=".frames-video/veil.js"></script>
 <script src="../_base/engine.js"></script>
 <script src="../_base/serie.js"></script>
+<script src="../_base/efeitos.js"></script>
 <script>
   const { E, B, f, $, $$, mk, cena, titulo, cascata, surge } = Serie;
+
+  // Efeitos sutis comuns a todas as cenas: tags pequenas decodificam (0,25s) e o título revela linha a linha
+  // na batida de cada linha (clipReveal, que também revela a faixa verde-oliva).
+  function efeitos(el, lt) {
+    $$(".tag span, .sub2", el).forEach((n) => Efeitos.telemetryDecode(n, lt, 0, 0.25));
+    $$(".titulo .line", el).forEach((n, i) => Efeitos.clipReveal(n, lt, i * B - 0.02, 0.32));
+  }
 
   // Perfil de escadaria reutilizável: x0..x1, base y0, altura h, n degraus.
   function escada(path, x0, x1, y0, h, n) {
@@ -174,6 +186,8 @@
     mk($("#ticks"), "line", { class: "t2" + (k % 9 === 0 ? "" : " m"), x1: f(444 + r0 * Math.cos(a)), y1: f(190 + r0 * Math.sin(a)), x2: f(444 + r1 * Math.cos(a)), y2: f(190 + r1 * Math.sin(a)) });
   }
   cena("#c1", 0, 3.5, (lt, el) => {
+    efeitos(el, lt);
+    el._punch = Efeitos.zoomPunch(lt);             // pulso 1,04 → 1,00 no fundo, na entrada
     surge($(".tag", el), lt, 0);
     surge($(".sub2", el), lt, 0.25);
     titulo(el, lt, 0.0);
@@ -192,9 +206,11 @@
   const p2 = escada($("#esc2"), 220, 860, 330, 260, 10);
   const f2 = Array.from({ length: 4 }, () => mk($("#fila2"), "circle", { r: 14, fill: "#F5F5F5" }));
   cena("#c2", 3.5, 8.0, (lt, el) => {
+    efeitos(el, lt);
     surge($(".tag", el), lt, 0);
     titulo(el, lt, 0.0);
     cascata($$(".lista .item", el), lt, 1.0);
+    Efeitos.drawPath($("#esc2"), lt, 0.05, 0.8);
     const T0 = 0.5, D = 0.95;                                         // cada atleta: subida + descida
     let ativo = Math.min(3, Math.max(0, Math.floor((lt - T0) / D)));
     f2.forEach((c, i) => {
@@ -220,9 +236,12 @@
   const p3 = escada($("#esc3"), 180, 860, 360, 280, 10);
   const f3 = Array.from({ length: 4 }, () => mk($("#fila3"), "circle", { r: 14, fill: "#F5F5F5" }));
   cena("#c3", 8.0, 12.5, (lt, el) => {
+    efeitos(el, lt);
+    el._punch = Efeitos.zoomPunch(lt);             // pulso 1,04 → 1,00 no fundo, na entrada
     surge($(".tag", el), lt, 0);
     titulo(el, lt, 0.0);
     surge($(".apoio", el), lt, 1.0);
+    Efeitos.drawPath($("#esc3"), lt, 0.0, 0.7);
     const toque = 1.0, subida = E.ease.inOutSine(E.prog(lt, 1.5, 2.3));
     f3.forEach((c, i) => {
       let x, y;
@@ -244,6 +263,7 @@
   for (let k = 0; k <= 10; k++) mk($("#marcasR"), "line", { class: "t2" + (k % 5 ? " m" : ""), x1: k * 86, x2: k * 86, y1: 186, y2: k % 5 ? 214 : 222 });
   const col = Array.from({ length: 4 }, (_, i) => mk($("#colR"), "circle", { r: 14, fill: i === 0 ? "#73874D" : "#F5F5F5" }));
   cena("#c4", 12.5, 17.0, (lt, el) => {
+    efeitos(el, lt);
     surge($(".tag", el), lt, 0);
     titulo(el, lt, 0.0);
     surge($(".apoio", el), lt, 1.0);
@@ -260,6 +280,7 @@
   // ── Cena 5: todos cruzam juntos e o visor trava em TEMPO ENCERRADO ──────
   const f5 = Array.from({ length: 4 }, (_, i) => mk($("#fila5"), "circle", { r: 14, fill: i === 0 ? "#73874D" : "#F5F5F5" }));
   cena("#c5", 17.0, 21.5, (lt, el) => {
+    efeitos(el, lt);
     surge($(".tag", el), lt, 0);
     titulo(el, lt, 0.0);
     cascata($$(".lista .item", el), lt, 1.0);
@@ -274,10 +295,14 @@
     $("#visorBox").setAttribute("stroke", fim ? "#4F5E34" : "rgba(255,255,255,0.35)");
     const k = E.kick(lt, cruza, 0.5, -10, 0.08);
     $("#visor").setAttribute("transform", `translate(0 ${f(k.y)})`);
+    const [dx, dy] = Efeitos.microShake(lt, cruza, 0.12, 2.5);      // pulso seco na trava (sem glitch)
+    $("#visorG").setAttribute("transform", `translate(${f(dx)} ${f(dy)})`);
   });
 
   // ── Cena 6: fechamento ──────────────────────────────────────────────────
   cena("#c6", 21.5, 25.0, (lt, el) => {
+    efeitos(el, lt);
+    el._punch = Efeitos.zoomPunch(lt);             // pulso 1,04 → 1,00 no fundo, na entrada
     surge($(".tag", el), lt, 0);
     titulo(el, lt, 0.0);
     surge($(".gancho", el), lt, 1.0);

@@ -41,7 +41,11 @@
     if (el.dataset.fundo || el.dataset.foto) {
       const d = document.createElement("div");
       d.className = "fundo";
-      d.innerHTML = '<img alt=""><i class="veil"></i>';
+      d.innerHTML = '<img alt=""><i class="veil"></i>' + (el.hasAttribute("data-veil-topo") ? '<i class="veil-topo"></i>' : "");
+      // Película: data-veil na cena (fixo) > ajuste automático do render.py (window.VEIL, 0,72–0,82 pelo brilho) > 0,72 do CSS.
+      const auto = (window.VEIL || {})[el.id];
+      const alfa = el.dataset.veil ? Number(el.dataset.veil) : auto;
+      if (alfa) d.querySelector(".veil").style.background = `rgba(11, 11, 12, ${alfa})`;
       el.insertBefore(d, el.firstChild);
       if (el.dataset.foto) {   // foto tratada (.frames-video/<cena>.jpg) com zoom contínuo 1,00 → data-zoom
         c.foto = { img: d.querySelector("img"), src: `.frames-video/${el.dataset.foto}.jpg`, zoom: Number(el.dataset.zoom || 1.07), zoom0: Number(el.dataset.zoom0 || 1.0) };
@@ -122,7 +126,9 @@
       }
       entrada(c.el, lt); c.fn(lt, c.el, t);
       if (c.fundo || c.foto) {
-        const imgFundo = (c.fundo || c.foto).img; imgFundo.parentNode.style.transform = `translate(0px, ${f(-parseFloat(c.el.style.transform.split(",")[1] || 0))}px)`; }
+        const imgFundo = (c.fundo || c.foto).img; imgFundo.parentNode.style.transform = `translate(0px, ${f(-parseFloat(c.el.style.transform.split(",")[1] || 0))}px)`
+          + (c.el._punch && c.el._punch !== 1 ? ` scale(${f(c.el._punch, 5)})` : "");   // zoomPunch no fundo (Efeitos.zoomPunch)
+      }
     });
     // Retícula: cruzes pulsam na batida, varredura desce por compasso.
     const beat = (t % B) / B, pulso = Math.exp(-beat * 6);

@@ -6,6 +6,7 @@ Cada episódio é uma pasta com index.html (window.seek) e episodio.json. Campos
   "alertas" (tempos de alerta sonoro, opcional), "impactos_extra" (impactos secos fora dos cortes, opcional),
   "variantes": ["so-impactos"] (opcional),
   "tratamento": {"saturacao": 0.17, "contraste": 1.18, "brilho": -0.03} (opcional; padrão = o do Ep. 01),
+  "pos": {"pelicula_auto": true, "grao": 5, "vinheta": true} (opcional; pós-processamento discreto),
   "fundos": {
      "c1": {"clips": [{"video": "midia/a.mov", "de": 0.0, "ate": 1.8, "dur": 1.8},     # dur = tempo na cena
                       {"video": "midia/b.mov", "de": 0.0, "ate": 1.65, "dur": 1.7}]},   # (ate-de)/dur < 1 = câmera lenta
@@ -143,9 +144,42 @@ def preparar_fundos(pasta, ep):
         print("AVISO — mídias não encontradas (cena com fundo escuro): " + " · ".join(faltando))
 
 
+def pelicula_auto(pasta, ep):
+    """Película automática por cena: brilho médio do fundo tratado → opacidade entre 0,72 e 0,82.
+    Gera .frames-video/veil.js (window.VEIL = {c1: 0.74, …}); o index.html carrega esse script antes das cenas.
+    Ativa com "pos": {"pelicula_auto": true}. Cenas com data-veil no HTML mantêm o valor fixo."""
+    from PIL import Image
+    raiz = pasta / ".frames-video"
+    veil = {}
+    for cena, cfg in (ep.get("fundos") or {}).items():
+        arqs = [raiz / f"{cena}.jpg"] if "foto" in cfg else sorted((raiz / cena).glob("*.jpg"))[::12]
+        arqs = [a for a in arqs if a.exists()]
+        if not arqs:
+            continue
+        lum = float(np.mean([np.asarray(Image.open(a).convert("L"), dtype=np.float32).mean() / 255 for a in arqs]))
+        veil[cena] = round(min(0.82, max(0.72, 0.72 + (lum - 0.30) * 0.5)), 3)
+    if raiz.exists():
+        (raiz / "veil.js").write_text("window.VEIL = " + json.dumps(veil) + ";\n", encoding="utf-8")
+    return veil
+
+
+def filtro_pos(ep):
+    """Pós-processamento opcional e discreto no encode final: granulação fina de cinema e vinheta sutil.
+    "pos": {"grao": 5, "vinheta": true} — grão com semente fixa (determinístico)."""
+    pos = ep.get("pos") or {}
+    vf = []
+    if pos.get("grao"):
+        vf.append(f"noise=c0s={int(pos['grao'])}:c0f=t+u:all_seed=17")
+    if pos.get("vinheta"):
+        vf.append("vignette=angle=0.42:mode=forward")
+    return ",".join(vf)
+
+
 # ── Etapas ──────────────────────────────────────────────────────────────────
 def previews(pasta, ep):
     preparar_fundos(pasta, ep)
+    if (ep.get("pos") or {}).get("pelicula_auto"):
+        print("Película automática:", pelicula_auto(pasta, ep))
     ts = ",".join(f"{t:.3f}" for t in ep["previews"])
     run(["node", str(BASE / "captura.js"), str(pasta / "index.html"), "png", ts, str(pasta / "preview")])
     print("Previews:", ", ".join(f"preview-{i + 1:02d}.png ({t}s)" for i, t in enumerate(ep["previews"])))
@@ -154,11 +188,14 @@ def previews(pasta, ep):
 def final(pasta, ep):
     nome, d = ep["nome"], ep["duracao"]
     preparar_fundos(pasta, ep)
+    if (ep.get("pos") or {}).get("pelicula_auto"):
+        print("Película automática:", pelicula_auto(pasta, ep))
     tmp = pasta / ".tmp"; tmp.mkdir(exist_ok=True)
     video = tmp / "video.mp4"
     print("Capturando quadros…")
     cap = subprocess.Popen(["node", str(BASE / "captura.js"), str(pasta / "index.html"), "stream", str(d)], stdout=subprocess.PIPE)
     enc = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "png", "-i", "-",
+                          *(["-vf", filtro_pos(ep)] if filtro_pos(ep) else []),
                           "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-tune", "film", "-pix_fmt", "yuv420p",
                           "-profile:v", "high", "-level", "4.1", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                           "-r", str(FPS), str(video)], stdin=cap.stdout)
