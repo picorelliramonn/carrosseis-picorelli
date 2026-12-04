@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """Render reutilizável da série PROVA DOS GUERREIROS (Reels 1080x1920, 30 fps, 120 BPM, -14 LUFS).
 
-Cada episódio é uma pasta com index.html (window.seek) e episodio.json:
-  {"nome": "ep01-prova-01", "duracao": 28.0, "cortes": [0, 4, 9, 13, 19, 24.5], "previews": [3.2, 8.2, …]}
+Cada episódio é uma pasta com index.html (window.seek) e episodio.json. Campos:
+  "nome", "duracao", "cortes" (início de cada cena), "previews" (tempos dos PNGs),
+  "alertas" (tempos de alerta sonoro, opcional), "variantes": ["so-impactos"] (opcional),
+  "tratamento": {"saturacao": 0.17, "contraste": 1.18, "brilho": -0.03} (opcional; padrão = o do Ep. 01),
+  "fundos": {
+     "c1": {"clips": [{"video": "midia/a.mov", "de": 0.0, "ate": 1.8, "dur": 1.8},     # dur = tempo na cena
+                      {"video": "midia/b.mov", "de": 0.0, "ate": 1.65, "dur": 1.7}]},   # (ate-de)/dur < 1 = câmera lenta
+     "c2": {"foto": "midia/foto.jpg", "pos": [0.5, 0.45]},                             # foto: zoom no HTML (data-zoom)
+     "c9": {"video": "x.mp4", "inicio": 0.0, "duracao": 4.0}                           # formato antigo (Ep. 01)
+  }
 
 Uso:
-  python3 motion-reels/prova-dos-guerreiros/_base/render.py motion-reels/prova-dos-guerreiros/ep01-prova-01 --previews
-  python3 motion-reels/prova-dos-guerreiros/_base/render.py motion-reels/prova-dos-guerreiros/ep01-prova-01 --final
+  python3 motion-reels/prova-dos-guerreiros/_base/render.py <pasta-do-episodio> --previews
+  python3 motion-reels/prova-dos-guerreiros/_base/render.py <pasta-do-episodio> --final
 """
 import argparse
 import json
@@ -15,10 +23,17 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+
 BASE = Path(__file__).resolve().parent
-BPM, FPS, LUFS = 120, 30, -14.0
-BEAT = 60 / BPM
-LIMITADOR = "alimiter=limit=0.86:level=false:attack=1:release=50"
+sys.path.insert(0, str(BASE))
+import trilha  # noqa: E402
+
+FPS, LUFS, SR = 30, -14.0, 48000
+LIMITADOR = "lowpass=f=16000,alimiter=limit=0.70:level=false:attack=0.3:release=40:asc=1"   # folga p/ o AAC: ≤ -1 dBTP no MP4
+# Áudio estritamente compatível com iOS / QuickTime / Instagram.
+AUDIO_IOS = ["-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
+TRAT_PADRAO = {"saturacao": 0.55, "contraste": 1.08, "brilho": -0.02}      # Ep. 01
 
 
 def run(cmd, capturar=False):
@@ -30,47 +45,101 @@ def run(cmd, capturar=False):
 
 def lufs(arquivo, filtro=None):
     af = (filtro + "," if filtro else "") + "ebur128=peak=true"
-    err = run(["ffmpeg", "-v", "info", "-i", str(arquivo), "-af", af, "-f", "null", "-"], capturar=True)
+    err = run(["ffmpeg", "-v", "info", "-i", str(arquivo), "-vn", "-af", af, "-f", "null", "-"], capturar=True)
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", err)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", err)[-1])
 
 
-def gerar_audio(ep, destino_bruto, destino):
-    """Trilha própria 120 BPM, sutil e grave: bumbo em cada batida (acento no tempo 1), sub 55 Hz
-    e um impacto mais grave em cada corte de cena. Normalizada a -14 LUFS com limitador (≤ -1 dBTP)."""
+# ── Áudio ───────────────────────────────────────────────────────────────────
+def gerar_audio(ep, modo, destino, tmp):
+    """Trilha (ou só impactos) normalizada a -14 LUFS com limitador (≤ -1 dBTP)."""
     d = ep["duracao"]
-    kick = (f"sin(2*PI*(45*mod(t,{BEAT}) + 45*0.035*(1-exp(-mod(t,{BEAT})/0.035))))"
-            f"*exp(-mod(t,{BEAT})/0.11)*(1-exp(-mod(t,{BEAT})/0.002))*if(lt(mod(t,{BEAT * 4}),{BEAT}),1.0,0.6)")
-    sub = f"0.09*sin(2*PI*55*t)*(0.75+0.25*cos(2*PI*t/{BEAT * 2}))"
-    hits = "+".join(f"0.5*if(gte(t,{c}),1,0)*exp(-(t-{c})/0.35)*sin(2*PI*38*(t-{c}))" for c in ep.get("cortes", [])[1:]) or "0"
-    expr = f"0.5*{kick}+{sub}+{hits}"
-    fade = f"afade=t=in:d=0.05,afade=t=out:st={d - 0.6:.2f}:d=0.6"
-    run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"aevalsrc=exprs='{expr}|{expr}':s=48000:d={d}",
-         "-af", f"lowpass=f=180,highpass=f=28,{fade}", "-c:a", "pcm_s24le", str(destino_bruto)])
-    ganho = LUFS - lufs(destino_bruto)[0]
-    for _ in range(4):
-        erro = LUFS - lufs(destino_bruto, f"volume={ganho:.2f}dB,{LIMITADOR}")[0]
+    x = trilha.gerar(d, ep.get("cortes", []), ep.get("alertas", []), modo=modo, base_dir=BASE)
+    x = (x / max(float(np.abs(x).max()), 1e-9) * 0.5).astype(np.float32)        # sem clip ao gravar o bruto
+    bruto = tmp / f"bruto-{modo}.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", str(bruto)],
+                   input=x.tobytes(), check=True)
+    ganho = LUFS - lufs(bruto)[0]
+    for _ in range(5):
+        erro = LUFS - lufs(bruto, f"volume={ganho:.2f}dB,{LIMITADOR}")[0]
         if abs(erro) <= 0.15:
             break
         ganho += erro
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(destino_bruto), "-af", f"volume={ganho:.2f}dB,{LIMITADOR}", "-c:a", "pcm_s24le", str(destino)])
-    return lufs(destino)
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(bruto), "-af", f"volume={ganho:.2f}dB,{LIMITADOR}", "-c:a", "pcm_s24le", str(destino)])
+
+
+def validar_audio(mp4):
+    """ffprobe + volumedetect + LUFS + energia por faixa. Falha se a faixa AAC faltar ou estiver inaudível em celular."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                          "stream=codec_name,profile,channels,sample_rate,bit_rate", "-of", "json", str(mp4)], capture_output=True, text=True).stdout
+    st = json.loads(out).get("streams", [])
+    if not st:
+        raise SystemExit(f"ERRO: {mp4.name} sem faixa de áudio!")
+    a = st[0]
+    vd = run(["ffmpeg", "-v", "info", "-i", str(mp4), "-vn", "-af", "volumedetect", "-f", "null", "-"], capturar=True)
+    mean = float(re.search(r"mean_volume: (-?[\d.]+) dB", vd).group(1)); mx = float(re.search(r"max_volume: (-?[\d.]+) dB", vd).group(1))
+    i, tp = lufs(mp4)
+    faixa = {}
+    for nome, f in (("<120 Hz", "lowpass=f=120"), ("300 Hz–4 kHz", "highpass=f=300,lowpass=f=4000"), (">4 kHz", "highpass=f=4000")):
+        e = run(["ffmpeg", "-v", "info", "-i", str(mp4), "-vn", "-af", f"{f},volumedetect", "-f", "null", "-"], capturar=True)
+        faixa[nome] = float(re.search(r"mean_volume: (-?[\d.]+) dB", e).group(1))
+    print(f"  {mp4.name}: {a['codec_name']} {a.get('profile')} · {a['channels']} canais · {a['sample_rate']} Hz · "
+          f"{int(a.get('bit_rate', 0)) // 1000} kbps")
+    print(f"    volumedetect: média {mean} dB · máx {mx} dB")
+    print(f"    loudness: {i} LUFS · true peak {tp} dBFS")
+    print("    energia por faixa (média): " + " · ".join(f"{k} {v} dB" for k, v in faixa.items()))
+    ok = a["codec_name"] == "aac" and a["channels"] == 2 and int(a["sample_rate"]) == 48000 and mean > -40 and faixa["300 Hz–4 kHz"] > -35
+    print("    → " + ("AUDÍVEL EM CELULAR ✓" if ok else "ATENÇÃO: áudio fraco na faixa de celular ✗"))
+    return ok
+
+
+# ── Fundos (vídeo/foto) ─────────────────────────────────────────────────────
+def _vf(trat, pos=(0.5, 0.5)):
+    px, py = pos
+    return (f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*{px}:(ih-1920)*{py},setsar=1,"
+            f"eq=saturation={trat['saturacao']}:contrast={trat['contraste']}:brightness={trat['brilho']}")
 
 
 def preparar_fundos(pasta, ep):
-    """Extrai os quadros (30 fps, 9:16 preenchido, sem áudio) dos vídeos de fundo, já com o tratamento
-    da série: leve dessaturação + contraste. A película escura é aplicada no HTML.
-    episodio.json → "fundos": {"c1": {"video": "corrida.mp4", "inicio": 0.0, "duracao": 4.0}, …}"""
-    for nome, cfg in (ep.get("fundos") or {}).items():
-        dest = pasta / ".frames-video" / nome
-        n = round(cfg["duracao"] * FPS)
-        if dest.exists() and len(list(dest.glob("*.jpg"))) >= n:
+    """Gera os quadros tratados (9:16 'cover', sem áudio) de cada cena em .frames-video/<cena>/0001.jpg…
+    Fotos viram um único JPG tratado (.frames-video/<cena>.jpg); o zoom é feito no HTML via window.seek."""
+    trat = dict(TRAT_PADRAO, **(ep.get("tratamento") or {}))
+    raiz = pasta / ".frames-video"
+    faltando = []
+    for cena, cfg in (ep.get("fundos") or {}).items():
+        arquivos = [cfg["foto"]] if "foto" in cfg else [c["video"] for c in (cfg.get("clips") or [{"video": cfg.get("video")}])]
+        sem = [a for a in arquivos if not (pasta / a).exists()]
+        if sem:                                            # mídia ainda não enviada → cena fica com o fundo escuro
+            faltando += [f"{cena}: {a}" for a in sem]
+            continue
+        if "foto" in cfg:
+            dest = raiz / f"{cena}.jpg"
+            if not dest.exists():
+                raiz.mkdir(parents=True, exist_ok=True)
+                run(["ffmpeg", "-v", "error", "-y", "-i", str(pasta / cfg["foto"]), "-vf", _vf(trat, cfg.get("pos", (0.5, 0.5))), "-q:v", "2", str(dest)])
+            continue
+        clips = cfg.get("clips") or [{"video": cfg["video"], "de": cfg["inicio"], "ate": cfg["inicio"] + cfg["duracao"], "dur": cfg["duracao"]}]
+        total = round(sum(c["dur"] for c in clips) * FPS)
+        dest = raiz / cena
+        if dest.exists() and len(list(dest.glob("*.jpg"))) >= total:
             continue
         dest.mkdir(parents=True, exist_ok=True)
-        run(["ffmpeg", "-v", "error", "-y", "-ss", str(cfg["inicio"]), "-i", str(pasta / cfg["video"]), "-t", str(cfg["duracao"]), "-an",
-             "-vf", "fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=saturation=0.55:contrast=1.08:brightness=-0.02",
-             "-frames:v", str(n), "-q:v", "3", str(dest / "%04d.jpg")])
+        n0 = 1
+        for c in clips:
+            n = round(c["dur"] * FPS)
+            fator = c["dur"] / (c["ate"] - c["de"])                       # > 1 = câmera lenta suave
+            run(["ffmpeg", "-v", "error", "-y", "-i", str(pasta / c["video"]), "-an",
+                 "-vf", f"trim=start={c['de']}:end={c['ate']},setpts=(PTS-STARTPTS)*{fator:.5f},fps={FPS}," + _vf(trat, c.get("pos", (0.5, 0.5))),
+                 "-frames:v", str(n), "-start_number", str(n0), "-q:v", "3", str(dest / "%04d.jpg")])
+            # Garante a contagem exata (repete o último quadro se o clipe vier curto).
+            feitos = sorted(dest.glob("*.jpg"))
+            while len(feitos) < n0 - 1 + n:
+                ult = feitos[-1]; novo = dest / f"{len(feitos) + 1:04d}.jpg"; novo.write_bytes(ult.read_bytes()); feitos.append(novo)
+            n0 += n
+    if faltando:
+        print("AVISO — mídias não encontradas (cena com fundo escuro): " + " · ".join(faltando))
 
 
+# ── Etapas ──────────────────────────────────────────────────────────────────
 def previews(pasta, ep):
     preparar_fundos(pasta, ep)
     ts = ",".join(f"{t:.3f}" for t in ep["previews"])
@@ -86,21 +155,24 @@ def final(pasta, ep):
     print("Capturando quadros…")
     cap = subprocess.Popen(["node", str(BASE / "captura.js"), str(pasta / "index.html"), "stream", str(d)], stdout=subprocess.PIPE)
     enc = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "png", "-i", "-",
-                          "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-tune", "animation", "-pix_fmt", "yuv420p",
+                          "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-tune", "film", "-pix_fmt", "yuv420p",
                           "-profile:v", "high", "-level", "4.1", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                           "-r", str(FPS), str(video)], stdin=cap.stdout)
     cap.wait()
     if cap.returncode or enc.returncode:
         raise SystemExit("Falha na captura/encode.")
-    i, pk = gerar_audio(ep, tmp / "bruto.wav", tmp / "audio.wav")
-    saida = pasta / f"{nome}.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(tmp / "audio.wav"), "-map", "0:v", "-map", "1:a",
-         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", str(d), "-movflags", "+faststart", str(saida)])
-    fi, fpk = lufs(saida)
+    saidas = [("completa", pasta / f"{nome}.mp4")] + [("impactos", pasta / f"{nome}-so-impactos.mp4") for v in ep.get("variantes", []) if v == "so-impactos"]
+    print("Validação de áudio:")
+    for modo, saida in saidas:
+        wav = tmp / f"audio-{modo}.wav"
+        gerar_audio(ep, modo, wav, tmp)
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+             *AUDIO_IOS, "-t", str(d), "-movflags", "+faststart", str(saida)])
+        validar_audio(saida)
     for p in tmp.iterdir():
         p.unlink()
     tmp.rmdir()
-    print(f"Pronto: {saida} · {d}s · áudio {fi} LUFS · true peak {fpk} dBFS")
+    print("Pronto: " + " · ".join(s.name for _, s in saidas))
 
 
 if __name__ == "__main__":

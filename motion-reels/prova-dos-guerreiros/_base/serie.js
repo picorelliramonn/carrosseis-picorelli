@@ -38,12 +38,16 @@
   // (gerados pelo render.py a partir do episodio.json), com película escura por cima.
   function cena(sel, t0, t1, fn) {
     const el = $(sel), c = { el, t0, t1, fn, fundo: null };
-    if (el.dataset.fundo) {
+    if (el.dataset.fundo || el.dataset.foto) {
       const d = document.createElement("div");
       d.className = "fundo";
       d.innerHTML = '<img alt=""><i class="veil"></i>';
       el.insertBefore(d, el.firstChild);
-      c.fundo = { img: d.querySelector("img"), dir: `.frames-video/${el.dataset.fundo}/` };
+      if (el.dataset.foto) {   // foto tratada (.frames-video/<cena>.jpg) com zoom contínuo 1,00 → data-zoom
+        c.foto = { img: d.querySelector("img"), src: `.frames-video/${el.dataset.foto}.jpg`, zoom: Number(el.dataset.zoom || 1.07) };
+      } else {
+        c.fundo = { img: d.querySelector("img"), dir: `.frames-video/${el.dataset.fundo}/` };
+      }
     }
     cenas.push(c);
   }
@@ -110,8 +114,14 @@
         const src = `${c.fundo.dir}${String(n).padStart(4, "0")}.jpg`;
         if (!c.fundo.img.src.endsWith(src)) { c.fundo.img.src = src; carregando.push(c.fundo.img.decode().catch(() => {})); }
       }
+      if (c.foto) {
+        if (!c.foto.img.src.endsWith(c.foto.src)) { c.foto.img.src = c.foto.src; carregando.push(c.foto.img.decode().catch(() => {})); }
+        const u = E.clamp(lt / (c.t1 - c.t0));
+        c.foto.img.style.transform = `scale(${f(1 + (c.foto.zoom - 1) * u, 5)})`;   // movimento de câmera contínuo
+      }
       entrada(c.el, lt); c.fn(lt, c.el, t);
-      if (c.fundo) { c.fundo.img.parentNode.style.transform = `translate(0px, ${f(-parseFloat(c.el.style.transform.split(",")[1] || 0))}px)`; }
+      if (c.fundo || c.foto) {
+        const imgFundo = (c.fundo || c.foto).img; imgFundo.parentNode.style.transform = `translate(0px, ${f(-parseFloat(c.el.style.transform.split(",")[1] || 0))}px)`; }
     });
     // Retícula: cruzes pulsam na batida, varredura desce por compasso.
     const beat = (t % B) / B, pulso = Math.exp(-beat * 6);

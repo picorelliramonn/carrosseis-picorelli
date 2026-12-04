@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prova dos Guerreiros · Ep. 02</title>
+<link rel="stylesheet" href="../_base/serie.css">
+<style>
+  .tag { top: 300px; }
+  .titulo { top: 366px; }
+  .tag span { line-height: 1.45; }
+  .sub2 { display: flex; align-items: center; gap: 14px; font: 700 30px/1 "InterDisplay", sans-serif; letter-spacing: 0.14em; color: var(--fg); }
+  .sub2 i { display: block; width: 12px; height: 12px; background: var(--ill); }
+  .dest { display: flex; gap: 20px; font: 700 44px/1.12 "InterDisplay", sans-serif; letter-spacing: 0.005em; }
+  .dest i { display: block; flex: none; width: 5px; background: var(--ill); }
+  .lista { display: grid; gap: 22px; }
+  .item .q { display: block; flex: none; width: 14px; height: 14px; background: var(--ill); margin-top: 13px; }
+  /* Cena 1 */
+  #c1 .tag { top: 284px; }
+  #c1 .sub2 { top: 384px; }
+  #c1 .titulo { top: 440px; }
+  #c1 .dest { top: 752px; }
+  #c1 #ret { top: 920px; }
+  /* Cena 2 */
+  #c2 .lista { top: 776px; }
+  #c2 #escada { top: 1030px; }
+  /* Cena 3 */
+  #c3 .apoio { top: 764px; }
+  #c3 .selo { top: 880px; }
+  #c3 .selo b { color: var(--fg); background: var(--olive); padding: 2px 10px; font-weight: 700; }
+  #c3 #galao { top: 1010px; }
+  /* Cena 4 */
+  #c4 .apoio { top: 664px; }
+  #c4 #regua { top: 830px; }
+  /* Cena 5 */
+  #c5 .lista { top: 664px; }
+  #c5 #cad { top: 1086px; }
+  /* Cena 6 */
+  #c6 .gancho { top: 680px; font: 700 54px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; display: flex; gap: 18px; align-items: center; }
+  #c6 .gancho .ar { display: inline-block; }
+  #c6 .apoio2 { top: 772px; font: 500 30px/1.3 "InterText", sans-serif; color: var(--sup); }
+</style>
+</head>
+<body>
+
+  <!-- 1 · 0,0–3,5s · ABERTURA + ANÚNCIO DA PROVA 2 (vídeo: bandeira → atleta vibrando, corte seco em 1,8s) -->
+  <section class="cena" id="c1" data-fundo="c1">
+    <div class="tag txt"><i></i><span>Track &amp; Field Experience ·<br>Prova dos Guerreiros</span></div>
+    <div class="sub2 txt"><i></i>PROVA 2</div>
+    <h1 class="titulo txt">
+      <span class="line">Caminho dos</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">Gigantes</span></span></span>
+    </h1>
+    <div class="dest txt"><i></i><span>GALÃO DE 20 L +<br>100 M DE BURPEE BROAD JUMP</span></div>
+    <svg id="ret" width="888" height="380" viewBox="0 0 888 380">
+      <g id="retG">
+        <circle class="t2 m" cx="444" cy="190" r="168"/>
+        <circle class="t2" cx="444" cy="190" r="116"/>
+        <circle class="t2 o" cx="444" cy="190" r="56" style="stroke-width:3"/>
+        <g id="ticks"></g>
+        <path class="t2" d="M444 12 V100 M444 280 V368 M256 190 H344 M544 190 H632"/>
+      </g>
+      <circle id="retCore" cx="444" cy="190" r="9" fill="#F5F5F5"/>
+      <circle id="retRing" cx="444" cy="190" r="56" fill="none" stroke="#73874D" stroke-width="3"/>
+    </svg>
+  </section>
+
+  <!-- 2 · 3,5–8,0s · ETAPA 1: SUBIDA DA ESCADARIA (foto da equipe com zoom 1,00 → 1,07) -->
+  <section class="cena" id="c2" data-foto="c2" data-zoom="1.07" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Etapa 1 · Subida da escadaria</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Escadaria</span>
+      <span class="line">da Penha</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">2 vezes.</span></span></span>
+    </h1>
+    <div class="lista">
+      <div class="item txt"><i class="q"></i><span class="t">Os <b>4 atletas sobem juntos</b><br>em direção à praça.</span></div>
+      <div class="item txt"><i class="q"></i><span class="t"><b>1 atleta carrega o galão de 20 L</b> ·<br>Trocas livres.</span></div>
+    </div>
+    <svg id="escada" width="888" height="380" viewBox="0 0 888 380">
+      <path id="degraus" class="t2" d="" style="stroke-width:3"/>
+      <g id="atletasE"></g>
+      <text id="subida" class="lab w" x="0" y="34">SUBIDA 1/2</text>
+      <text class="lab" x="888" y="34" text-anchor="end">PRAÇA ↑</text>
+    </svg>
+  </section>
+
+  <!-- 3 · 8,0–12,5s · REGRA DO GALÃO (fundo tático escuro) -->
+  <section class="cena" id="c3" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Regra do galão</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Não pode</span>
+      <span class="line">tocar no</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">chão.</span></span></span>
+    </h1>
+    <p class="apoio txt">Apoio permitido apenas no espaço<br>indicado pela organização.</p>
+    <div class="selo txt">Contato indevido = <b>+10 segundos</b> no tempo</div>
+    <svg id="galao" width="888" height="380" viewBox="0 0 888 380">
+      <line class="t2 m" x1="0" y1="300" x2="888" y2="300"/>
+      <rect x="120" y="292" width="240" height="16" fill="#73874D"/>
+      <text class="lab w" x="120" y="350">ZONA PERMITIDA</text>
+      <g id="gal">
+        <path class="t2" d="M-46 -6 V-92 Q-46 -104 -34 -104 H22 L46 -80 V-6 Q46 6 34 6 H-34 Q-46 6 -46 -6 Z" style="stroke-width:3"/>
+        <path class="t2" d="M-26 -104 V-122 H10 V-104" />
+        <path class="t2 o" d="M-30 -56 H30" style="stroke-width:3"/>
+        <text x="0" y="-20" text-anchor="middle" class="lab w">20 L</text>
+      </g>
+      <g id="alerta">
+        <rect x="560" y="20" width="250" height="110" fill="#4F5E34"/>
+        <text x="685" y="98" text-anchor="middle" class="big" style="font-size:72px">+10s</text>
+      </g>
+      <path id="xFora" class="t2" d="M600 286 L624 310 M624 286 L600 310" style="stroke-width:3.5"/>
+    </svg>
+  </section>
+
+  <!-- 4 · 12,5–17,0s · ETAPA 2: BURPEE COM SALTO HORIZONTAL (vídeo 5,5–8,5s em câmera lenta) -->
+  <section class="cena" id="c4" data-fundo="c4" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Etapa 2 · Burpee com salto horizontal</span></div>
+    <h1 class="titulo txt">
+      <span class="line hll" style="margin-top:0"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">100 m</span></span></span>
+      <span class="line">em coluna.</span>
+    </h1>
+    <p class="apoio txt">Um atleta atrás do outro<br>no Burpee Broad Jump.</p>
+    <svg id="regua" width="888" height="300" viewBox="0 0 888 300">
+      <line class="t2" x1="0" y1="200" x2="860" y2="200"/>
+      <g id="marcasR"></g>
+      <text class="lab w" x="0" y="262">0 M</text>
+      <text class="lab w" x="860" y="262" text-anchor="end">100 M</text>
+      <g id="colR"></g>
+    </svg>
+  </section>
+
+  <!-- 5 · 17,0–21,5s · EXECUÇÃO E SINCRONIA (vídeo 9,2–11,4s em câmera lenta) -->
+  <section class="cena" id="c5" data-fundo="c5" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Regras da etapa 2</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Todos no</span>
+      <span class="line hll">mesmo <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">ritmo.</span></span></span>
+    </h1>
+    <div class="lista">
+      <div class="item txt"><span class="n">01.</span><span class="t">Todos percorrem os 100 m<br><b>sincronizados.</b></span></div>
+      <div class="item txt"><span class="n">02.</span><span class="t">Formação em coluna mantida<br><b>do início ao fim.</b></span></div>
+      <div class="item txt"><span class="n">03.</span><span class="t">Mesmo padrão de movimento<br><b>pra toda a equipe.</b></span></div>
+    </div>
+    <svg id="cad" width="888" height="300" viewBox="0 0 888 300">
+      <g id="barrasC"></g>
+      <rect x="0" y="232" width="860" height="10" fill="rgba(255,255,255,0.14)"/>
+      <rect id="medidor" x="0" y="232" width="0" height="10" fill="#F5F5F5"/>
+      <text class="lab" x="0" y="290">CADÊNCIA DA EQUIPE</text>
+      <text id="medTxt" class="lab w" x="860" y="290" text-anchor="end">0 M</text>
+    </svg>
+  </section>
+
+  <!-- 6 · 21,5–25,0s · FECHAMENTO + GANCHO PARA A PROVA 3 (foto com zoom 1,00 → 1,08) -->
+  <section class="cena" id="c6" data-foto="c6" data-zoom="1.08">
+    <div class="tag txt"><i></i><span>Prova 2 revelada.</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Prepare sua</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">equipe.</span></span></span>
+    </h1>
+    <div class="gancho txt">Próximo vídeo: Prova 3 <span class="ar">→</span></div>
+    <div class="apoio2 txt">19/12 · 6h · Penha</div>
+  </section>
+
+<script src="../_base/engine.js"></script>
+<script src="../_base/serie.js"></script>
+<script>
+  const { E, B, f, $, $$, mk, cena, titulo, cascata, surge } = Serie;
+  const T = (g, x, y, sx = 1, sy = 1, ox = 0, oy = 0) => g.setAttribute("transform", `translate(${f(x + ox)} ${f(y + oy)}) scale(${f(sx, 5)} ${f(sy, 5)}) translate(${f(-ox)} ${f(-oy)})`);
+
+  // ── Cena 1: retícula ────────────────────────────────────────────────────
+  for (let k = 0; k < 36; k++) {
+    const a = (k / 36) * Math.PI * 2, r0 = k % 9 === 0 ? 132 : 142, r1 = 158;
+    mk($("#ticks"), "line", { class: "t2" + (k % 9 === 0 ? "" : " m"), x1: f(444 + r0 * Math.cos(a)), y1: f(190 + r0 * Math.sin(a)), x2: f(444 + r1 * Math.cos(a)), y2: f(190 + r1 * Math.sin(a)) });
+  }
+  cena("#c1", 0, 3.5, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    surge($(".sub2", el), lt, 0.25);
+    titulo(el, lt, 0.0);
+    surge($(".dest", el), lt, 1.0);
+    // Trava no centro exatamente na troca do clipe (1,8s) com pulso seco.
+    const lock = E.outBack(E.prog(lt, 0.6, 1.2), 1.3);
+    $("#retG").setAttribute("transform", `translate(${f(160 * (1 - lock))} 0) rotate(${f(-110 * (1 - lock))} 444 190)`);
+    $("#retG").style.opacity = f(E.clamp((lt - 0.5) / 0.2), 4);
+    const pul = E.kick(lt, 1.8, 0.45, 1, 0).y + E.kick(lt, 2.5, 0.35, 1, 0).y + E.kick(lt, 3.0, 0.35, 1, 0).y;
+    $("#retCore").setAttribute("r", f(9 * E.clamp((lt - 1.75) / 0.06) * (1 + 0.6 * pul)));
+    const ru = E.prog(lt, 1.8, 0.5);
+    $("#retRing").setAttribute("r", f(56 + 90 * E.ease.outCubic(ru)));
+    $("#retRing").style.opacity = f(lt >= 1.8 ? 0.95 * (1 - ru) : 0, 4);
+  });
+
+  // ── Cena 2: escadaria ───────────────────────────────────────────────────
+  const DEG = 9, DX = 860 / DEG, DY = 260 / DEG, Y0 = 350;
+  let dEsc = `M0 ${Y0}`;
+  for (let k = 0; k < DEG; k++) dEsc += ` H${f((k + 1) * DX)} V${f(Y0 - (k + 1) * DY)}`;
+  $("#degraus").setAttribute("d", dEsc);
+  const atl = Array.from({ length: 4 }, (_, i) => mk($("#atletasE"), "circle", { r: 13, fill: "#F5F5F5" }));
+  const posEsc = (u) => {                       // ponto sobre o perfil da escada (u: 0..1)
+    const x = u * 860, k = Math.min(Math.floor(x / DX), DEG - 1), dentro = x - k * DX;
+    return [x, Y0 - k * DY - (dentro > DX - 14 ? DY * ((dentro - (DX - 14)) / 14) : 0) - 16];
+  };
+  cena("#c2", 3.5, 8.0, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    cascata($$(".lista .item", el), lt, 1.5);
+    // Duas subidas: 0,5–2,4s e 2,5–4,3s; os 4 sobem juntos (pequenos degraus por batida).
+    const s1 = E.ease.inOutSine(E.prog(lt, 0.5, 1.9)), s2 = E.ease.inOutSine(E.prog(lt, 2.5, 1.8));
+    const u = lt < 2.45 ? s1 : s2;
+    const portador = Math.floor(Math.max(0, lt - 0.5) / 1.0) % 4;           // o galão troca de atleta a cada 2 batidas
+    atl.forEach((c, i) => {
+      const [x, y] = posEsc(Math.max(0, u - i * 0.035));
+      const hop = -6 * Math.abs(Math.sin(Math.PI * lt / B)) * (u > 0 && u < 1 ? 1 : 0);
+      c.setAttribute("cx", f(x)); c.setAttribute("cy", f(y + hop));
+      c.setAttribute("fill", i === portador ? "#73874D" : "#F5F5F5");
+      c.setAttribute("r", i === portador ? 16 : 12);
+    });
+    $("#subida").textContent = lt < 2.45 ? "SUBIDA 1/2" : "SUBIDA 2/2";
+    const k = E.kick(lt, 2.5, 0.4, -8, 0.1);
+    $("#subida").setAttribute("transform", `translate(0 ${f(k.y)})`);
+  });
+
+  // ── Cena 3: regra do galão ──────────────────────────────────────────────
+  cena("#c3", 8.0, 12.5, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    surge($(".apoio", el), lt, 1.5);
+    surge($(".selo", el), lt, 2.0);
+    // Galão: desce e apoia DENTRO da zona (1,5s) → levanta → encosta FORA da zona (2,5s) → alerta +10s pisca.
+    let x = 240, y = 220;
+    const desce1 = E.ease.inOutCubic(E.prog(lt, 1.0, 0.5)), sobe = E.ease.inOutCubic(E.prog(lt, 1.8, 0.3));
+    const vai = E.ease.inOutCubic(E.prog(lt, 2.0, 0.3)), desce2 = E.prog(lt, 2.3, 0.2);
+    y = 220 + 72 * desce1 - 72 * sobe + 72 * desce2 * desce2;
+    x = 240 + 372 * vai;
+    const imp = E.kick(lt, 2.5, 0.4, 5, 0.14);
+    T($("#gal"), x, y + imp.y, imp.sx, imp.sy, 0, 6);
+    const fora = lt >= 2.5;
+    const pisca = fora ? ((Math.floor((lt - 2.5) / (B / 2)) % 2 === 0) ? 1 : 0.25) : 0;
+    $("#alerta").style.opacity = f(fora ? (lt < 4.0 ? pisca : 1) : 0, 3);
+    $("#xFora").style.opacity = f(fora ? 1 : 0, 3);
+  });
+
+  // ── Cena 4: régua 0–100 m, coluna única saltando ───────────────────────
+  for (let k = 0; k <= 10; k++) mk($("#marcasR"), "line", { class: "t2" + (k % 5 ? " m" : ""), x1: k * 86, x2: k * 86, y1: 186, y2: k % 5 ? 214 : 222 });
+  const col = Array.from({ length: 4 }, (_, i) => mk($("#colR"), "circle", { r: 14, fill: i === 0 ? "#73874D" : "#F5F5F5" }));
+  cena("#c4", 12.5, 17.0, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    surge($(".apoio", el), lt, 1.0);
+    // Um salto horizontal por batida: avanço em degraus com arco; a coluna mantém o espaçamento.
+    const n = Math.max(0, (lt - 0.5) / B), saltos = Math.floor(n), fr = n - saltos;
+    const passo = 600 / 7;
+    col.forEach((c, i) => {
+      const base = 40 + (Math.min(saltos, 7) + (saltos < 7 ? E.ease.inOutSine(fr) : 0)) * passo - i * 46;
+      const arco = saltos < 7 && lt > 0.5 ? -46 * Math.sin(Math.PI * fr) : 0;
+      c.setAttribute("cx", f(Math.max(14, base))); c.setAttribute("cy", f(186 + arco));
+    });
+  });
+
+  // ── Cena 5: cadência sincronizada ───────────────────────────────────────
+  const barras = Array.from({ length: 4 }, (_, i) => mk($("#barrasC"), "rect", { x: i * 120, width: 70, fill: i === 0 ? "#73874D" : "#F5F5F5" }));
+  cena("#c5", 17.0, 21.5, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    cascata($$(".lista .item", el), lt, 1.0);
+    const fase = (lt % B) / B, pulso = Math.exp(-fase * 5);       // todos juntos, exatamente na batida
+    barras.forEach((b) => { const h = 60 + 120 * pulso; b.setAttribute("y", f(210 - h)); b.setAttribute("height", f(h)); });
+    const m = E.ease.inOutCubic(E.prog(lt, 0.5, 3.5));
+    $("#medidor").setAttribute("width", f(860 * m));
+    $("#medTxt").textContent = `${Math.round(100 * m)} M`;
+    const k = E.kick(lt, 4.0, 0.4, -8, 0.1);
+    $("#medTxt").setAttribute("transform", `translate(0 ${f(k.y)})`);
+  });
+
+  // ── Cena 6: fechamento ──────────────────────────────────────────────────
+  cena("#c6", 21.5, 25.0, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    surge($(".gancho", el), lt, 1.0);
+    const g1 = E.kick(lt, 1.5, 0.45, -10, 0.06), g2 = E.kick(lt, 2.5, 0.45, -10, 0.06);
+    if (lt > 1.4) $(".gancho", el).style.transform = `translate(0px, ${f(g1.y + g2.y)}px) scale(${f(g1.sx * g2.sx, 5)}, ${f(g1.sy * g2.sy, 5)})`;
+    $(".gancho .ar", el).style.transform = `translate(${f(E.spring(lt, 1.5, 0.5, 18) + E.spring(lt, 2.5, 0.5, 18))}px, 0px)`;
+    surge($(".apoio2", el), lt, 1.5);
+  });
+
+  Serie.boot();
+</script>
+</body>
+</html>
