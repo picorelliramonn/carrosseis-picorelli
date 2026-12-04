@@ -1,0 +1,18 @@
+{
+  "nome": "ep04-prova-04",
+  "titulo": "Episódio 04 — Prova 4: Rei do Endurance (Prova Final)",
+  "duracao": 30.5,
+  "cortes": [0, 4.5, 8.0, 12.5, 17.0, 21.5, 26.5],
+  "batida_inicio": 4.5,
+  "impactos_extra": [1.5, 3.0, 20.5, 25.5],
+  "variantes": ["so-impactos"],
+  "previews": [4.2, 7.6, 12.2, 16.6, 21.2, 26.2, 30.2],
+  "tratamento": {"saturacao": 0.17, "contraste": 1.18, "brilho": -0.03},
+  "fundos": {
+    "c2": {"foto": "midia/photoroom.jpg", "pos": [0.42, 0.5]},
+    "c3": {"clips": [{"video": "../ep01-prova-01/corrida.mp4", "de": 4.6, "ate": 9.1, "dur": 4.5}]},
+    "c4": {"clips": [{"video": "midia/burpee-8279.mov", "de": 0.0, "ate": 4.5, "dur": 4.5}]},
+    "c7": {"foto": "midia/photoroom.jpg", "pos": [0.42, 0.5]}
+  },
+  "pos": {"pelicula_auto": true, "grao": 5, "vinheta": true}
+}

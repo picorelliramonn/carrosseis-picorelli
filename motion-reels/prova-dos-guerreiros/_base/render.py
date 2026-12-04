@@ -56,7 +56,7 @@ def lufs(arquivo, filtro=None):
 def gerar_audio(ep, modo, destino, tmp):
     """Trilha (ou só impactos) normalizada a -14 LUFS com limitador (≤ -1 dBTP)."""
     d = ep["duracao"]
-    x = trilha.gerar(d, ep.get("cortes", []), ep.get("alertas", []), modo=modo, base_dir=BASE, extras=ep.get("impactos_extra", []))
+    x = trilha.gerar(d, ep.get("cortes", []), ep.get("alertas", []), modo=modo, base_dir=BASE, extras=ep.get("impactos_extra", []), batida_de=ep.get("batida_inicio", 0.0))
     x = (x / max(float(np.abs(x).max()), 1e-9) * 0.5).astype(np.float32)        # sem clip ao gravar o bruto
     bruto = tmp / f"bruto-{modo}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", str(bruto)],

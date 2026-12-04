@@ -66,8 +66,9 @@ def _sons(rng):
     return {"bumbo": bumbo, "clap": clap, "hat": hat, "impacto": impacto, "bip": bip}
 
 
-def gerar(duracao, cortes, alertas=(), modo="completa", base_dir=None, extras=()):
-    """Retorna np.ndarray (N, 2) float32 em 48 kHz. Nível relativo — a normalização a -14 LUFS é feita depois."""
+def gerar(duracao, cortes, alertas=(), modo="completa", base_dir=None, extras=(), batida_de=0.0):
+    """Retorna np.ndarray (N, 2) float32 em 48 kHz. Nível relativo — a normalização a -14 LUFS é feita depois.
+    batida_de: instante (s) em que a batida cheia entra (antes disso, só impactos secos). Padrão 0 = desde o início."""
     rng = np.random.default_rng(7)
     s = _sons(rng)
     n = int(round(duracao * SR))
@@ -81,20 +82,21 @@ def gerar(duracao, cortes, alertas=(), modo="completa", base_dir=None, extras=()
         m = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2)[:n]
         L[: len(m)] += 0.6 * m[:, 0]; R[: len(m)] += 0.6 * m[:, 1]
     elif modo == "completa":
-        nb = int(duracao / BEAT) + 1
+        i0 = int(round(batida_de * SR))
+        nb = int((duracao - batida_de) / BEAT) + 1
         for k in range(nb):
-            i = int(k * BEAT * SR)
+            i = i0 + int(k * BEAT * SR)
             acento = 1.0 if k % 4 == 0 else 0.8
             _por(L, i, s["bumbo"], 0.9 * acento); _por(R, i, s["bumbo"], 0.9 * acento)
             if k % 2 == 1:                                             # clap nos tempos 2 e 4
                 _por(L, i, s["clap"], 0.95); _por(R, i, s["clap"], 0.9)
             for h in (0, 1):                                           # hi-hat em colcheias (contratempo mais forte)
-                j = int((k + h / 2) * BEAT * SR)
+                j = i0 + int((k + h / 2) * BEAT * SR)
                 g = 0.42 if h else 0.24
                 _por(L, j, s["hat"], g * 0.8); _por(R, j, s["hat"], g)
         # Baixo com harmônicos (110/165/220 Hz) — presença em médio-grave, não só subgrave.
         t = np.arange(n) / SR
-        pulsa = 0.6 + 0.4 * np.exp(-((t % BEAT) / 0.18))
+        pulsa = (0.6 + 0.4 * np.exp(-(((t - batida_de) % BEAT) / 0.18))) * (t >= batida_de)
         baixo = (np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 110 * t) + 0.25 * np.sin(2 * np.pi * 165 * t)
                  + 0.3 * np.sin(2 * np.pi * 220 * t) + 0.15 * np.sin(2 * np.pi * 330 * t)) * pulsa * 0.06
         L += baixo; R += baixo

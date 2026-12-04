@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prova dos Guerreiros · Ep. 04</title>
+<link rel="stylesheet" href="../_base/serie.css">
+<link rel="stylesheet" href="../_base/efeitos.css">
+<style>
+  .tag { top: 300px; }
+  .titulo { top: 366px; }
+  .tag span { line-height: 1.45; }
+  .sub2 { display: flex; align-items: center; gap: 14px; font: 700 30px/1 "InterDisplay", sans-serif; letter-spacing: 0.14em; color: var(--fg); }
+  .sub2 i { display: block; width: 12px; height: 12px; background: var(--ill); }
+  .dest { display: flex; gap: 20px; font: 700 40px/1.14 "InterDisplay", sans-serif; letter-spacing: 0.005em; }
+  .dest i { display: block; flex: none; width: 5px; background: var(--ill); }
+  .lista { display: grid; gap: 22px; }
+  .item .q { display: block; flex: none; width: 14px; height: 14px; background: var(--ill); margin-top: 13px; }
+  .item { font-size: 33px; }
+
+  /* Cena 1 — gancho: 3 golpes no mesmo lugar (corte seco a cada 1,5s) */
+  #c1 .golpe { top: 700px; }
+  #c1 .golpe > * { position: relative; left: 0; top: 0; }
+  #c1 .golpe .tag { margin-bottom: 34px; }
+  #c1 .titulo { font-size: 116px; }
+  #c1 .fecho { top: 1010px; display: flex; align-items: center; gap: 18px; font: 700 32px/1 "InterDisplay", sans-serif; letter-spacing: 0.1em; color: var(--fg); }
+  #c1 .fecho i { display: block; height: 2px; width: 56px; background: var(--ill); transform-origin: 0% 50%; }
+
+  /* Cena 2 — abertura oficial */
+  #c2 .tag { top: 284px; }
+  #c2 .sub2 { top: 384px; }
+  #c2 .titulo { top: 440px; }
+  #c2 .dest { top: 744px; }
+  #c2 #ret { top: 930px; }
+
+  /* Cena 3 — corrida */
+  #c3 .titulo { font-size: 100px; }
+  #c3 .lista { top: 628px; }
+  #c3 #mapa { top: 900px; }
+
+  /* Cena 4 — burpee simultâneo */
+  #c4 .titulo { font-size: 100px; }
+  #c4 .lista { top: 628px; }
+  #c4 #sim { top: 920px; }
+
+  /* Cena 5 — bônus */
+  #c5 .titulo { font-size: 100px; }
+  #c5 .lista { top: 628px; }
+  #c5 #bonus { top: 920px; }
+
+  /* Cena 6 — exemplo */
+  #c6 { transform-origin: 50% 45%; }
+  #c6 .titulo { font-size: 92px; }
+  #c6 #quadro { top: 640px; }
+  #c6 .ajuste { top: 1210px; font: 900 60px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; }
+
+  /* Cena 7 — fechamento */
+  #c7 .tag { top: 284px; }
+  #c7 .sub2 { top: 384px; font-size: 34px; }
+  #c7 .titulo { top: 446px; font-size: 82px; }
+  #c7 .apoio { top: 800px; font-size: 32px; }
+</style>
+</head>
+<body>
+
+  <!-- 1 · 0,0–4,5s · GANCHO "ESTRATÉGIA" (fundo tático escuro, só tipografia) -->
+  <section class="cena" id="c1" data-sem-rodape>
+    <div class="golpe" id="g1">
+      <div class="tag txt"><i></i><span>Em português:</span></div>
+      <h1 class="titulo txt"><span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">Estratégia.</span></span></span></h1>
+    </div>
+    <div class="golpe" id="g2">
+      <div class="tag txt"><i></i><span>Em inglês:</span></div>
+      <h1 class="titulo txt"><span class="line hll">Strategy.</span></h1>
+    </div>
+    <div class="golpe" id="g3">
+      <div class="tag txt"><i></i><span>Em francês:</span></div>
+      <h1 class="titulo txt"><span class="line hll">Stratégie.</span></h1>
+    </div>
+    <div class="fecho txt"><i></i><span>NA PROVA FINAL, É ISSO QUE DECIDE.</span></div>
+  </section>
+
+  <!-- 2 · 4,5–8,0s · ABERTURA OFICIAL (foto do atleta, zoom 1,00 → 1,07) -->
+  <section class="cena" id="c2" data-foto="c2" data-zoom="1.07" data-veil="0.74" data-veil-topo>
+    <div class="tag txt"><i></i><span>Track &amp; Field Experience ·<br>Prova dos Guerreiros</span></div>
+    <div class="sub2 txt"><i></i>PROVA 4 · PROVA FINAL</div>
+    <h1 class="titulo txt">
+      <span class="line">Rei do</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">Endurance</span></span></span>
+    </h1>
+    <div class="dest txt"><i></i><span>2.400 M DE CORRIDA + BÔNUS DE<br>BURPEE FACE THE OBSTACLE</span></div>
+    <svg id="ret" width="888" height="380" viewBox="0 0 888 380">
+      <g id="retG">
+        <circle class="t2 m" cx="444" cy="190" r="168"/>
+        <circle class="t2" cx="444" cy="190" r="116"/>
+        <circle class="t2 o" cx="444" cy="190" r="56" style="stroke-width:3"/>
+        <g id="ticks"></g>
+        <path class="t2" d="M444 12 V100 M444 280 V368 M256 190 H344 M544 190 H632"/>
+      </g>
+      <circle id="retCore" cx="444" cy="190" r="9" fill="#F5F5F5"/>
+      <circle id="retRing" cx="444" cy="190" r="56" fill="none" stroke="#73874D" stroke-width="3"/>
+    </svg>
+  </section>
+
+  <!-- 3 · 8,0–12,5s · ETAPA 1: CORRIDA (vídeo de corrida da Prova 1, película 0,78) -->
+  <section class="cena" id="c3" data-fundo="c3" data-veil="0.78" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Etapa 1 · Corrida</span></div>
+    <h1 class="titulo txt">
+      <span class="line">1 atleta corre</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">2.400 m.</span></span></span>
+    </h1>
+    <div class="lista">
+      <div class="item txt"><i class="q"></i><span class="t"><b>3 voltas completas de 800 m</b><br>no Cerco da Penha.</span></div>
+      <div class="item txt"><i class="q"></i><span class="t">A cronometragem abre na largada<br>e <b>fecha na chegada dele.</b></span></div>
+    </div>
+    <svg id="mapa" width="888" height="560" viewBox="0 0 888 560">
+      <path id="rota" class="t2" d="" style="stroke-width:3"/>
+      <circle id="start" fill="#73874D" r="10"/>
+      <circle id="dot" fill="#F5F5F5" r="11"/>
+      <text id="startLab" class="lab w" x="0" y="0"></text>
+      <g id="voltas"></g>
+      <text id="cont3" class="lab w" x="0" y="596">VOLTA 1/3 · 800 M</text>
+    </svg>
+  </section>
+
+  <!-- 4 · 12,5–17,0s · ETAPA 2: BURPEE FACE THE OBSTACLE (vídeo do burpee, velocidade real) -->
+  <section class="cena" id="c4" data-fundo="c4" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Etapa 2 · Durante a corrida</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Os outros 3 no</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">burpee.</span></span></span>
+    </h1>
+    <div class="lista">
+      <div class="item txt"><i class="q"></i><span class="t"><b>Burpee face the obstacle</b> em<br>estação própria (1 obstáculo).</span></div>
+      <div class="item txt"><i class="q"></i><span class="t"><b>Trocas livres entre os 3</b> enquanto<br>o corredor está na pista.</span></div>
+    </div>
+    <svg id="sim" width="888" height="440" viewBox="0 0 888 440">
+      <text class="lab w" x="0" y="26">CORREDOR · 2.400 M</text>
+      <line class="t2 m" x1="0" y1="86" x2="860" y2="86"/>
+      <g id="pista"></g>
+      <circle id="corr4" cx="0" cy="86" r="14" fill="#F5F5F5"/>
+      <line x1="0" y1="168" x2="860" y2="168" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="6 10"/>
+      <rect x="560" y="150" width="300" height="36" fill="#0B0B0C"/>
+      <text class="lab" x="860" y="176" text-anchor="end" style="fill:#73874D">AO MESMO TEMPO</text>
+      <line class="t2 m" x1="0" y1="336" x2="860" y2="336"/>
+      <g id="obst"><rect x="520" y="262" width="56" height="74" fill="none" stroke="#F5F5F5" stroke-width="2.5"/><rect x="532" y="250" width="32" height="12" fill="#73874D"/></g>
+      <g id="trio"></g>
+      <text class="lab w" x="0" y="400">ESTAÇÃO · TROCAS LIVRES</text>
+    </svg>
+  </section>
+
+  <!-- 5 · 17,0–21,5s · REGRA DO BÔNUS (fundo tático escuro: o vídeo do burpee tem 5,8s, sem 2º trecho distinto) -->
+  <section class="cena" id="c5" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Sistema de bônus</span></div>
+    <h1 class="titulo txt">
+      <span class="line">1 burpee =</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">−1 segundo.</span></span></span>
+    </h1>
+    <div class="lista">
+      <div class="item txt"><i class="q"></i><span class="t">Cada repetição válida desconta<br><b>1 segundo do tempo do corredor.</b></span></div>
+      <div class="item txt"><i class="q"></i><span class="t">A contagem se encerra quando<br><b>o corredor cruza a chegada.</b></span></div>
+    </div>
+    <svg id="bonus" width="888" height="440" viewBox="0 0 888 440">
+      <text class="lab" x="0" y="26">CORREDOR</text>
+      <text class="lab w" x="860" y="26" text-anchor="end">CHEGADA</text>
+      <line class="t2 m" x1="0" y1="70" x2="860" y2="70"/>
+      <line class="t2" x1="800" y1="44" x2="800" y2="96" style="stroke-width:4"/>
+      <circle id="corr5" cx="0" cy="70" r="14" fill="#73874D"/>
+      <text class="lab" x="0" y="160">REPETIÇÕES VÁLIDAS</text>
+      <text id="reps" class="big" x="0" y="252" style="font-size:96px">00</text>
+      <text id="menos" class="big" x="190" y="232" style="font-size:44px;fill:#73874D">−1 S</text>
+      <text id="bonusTot" class="lab w" x="860" y="240" text-anchor="end">BÔNUS · −0 S</text>
+      <g id="visorG">
+        <rect id="visorBox" x="0" y="300" width="600" height="84" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <circle id="visorDot" cx="34" cy="342" r="9" fill="#73874D"/>
+        <text id="visor" x="60" y="356" class="big" style="font-size:40px">CONTANDO REPETIÇÕES</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 6 · 21,5–26,5s · EXEMPLO NA PRÁTICA (fundo tático escuro, leitura dos números) -->
+  <section class="cena" id="c6" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Na prática · Exemplo</span></div>
+    <h1 class="titulo txt">
+      <span class="line">A equipe derruba</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">o tempo.</span></span></span>
+    </h1>
+    <svg id="quadro" width="888" height="520" viewBox="0 0 888 520">
+      <g id="lin1"><text class="lab" x="0" y="40">CORRIDA (2.400 M)</text><text class="big" x="860" y="48" text-anchor="end" style="font-size:52px">12:30</text>
+        <line class="t2 m" x1="0" y1="78" x2="860" y2="78"/></g>
+      <g id="lin2"><text class="lab" x="0" y="132">BÔNUS (90 BURPEES VÁLIDOS)</text><text class="big" x="860" y="140" text-anchor="end" style="font-size:52px;fill:#73874D">−01:30</text>
+        <rect x="0" y="168" width="860" height="12" fill="rgba(255,255,255,0.12)"/>
+        <rect id="barra" x="0" y="168" width="0" height="12" fill="#73874D"/>
+        <text id="barraLab" class="lab w" x="0" y="222">BURPEES 0/90</text></g>
+      <g id="visor6">
+        <rect x="0" y="266" width="860" height="210" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <text class="lab" x="32" y="312">TEMPO DO CORREDOR</text>
+        <text id="relogio" class="big" x="32" y="446" style="font-size:136px">12:30</text>
+      </g>
+    </svg>
+    <div class="ajuste txt"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">Tempo ajustado: 11:00</span></span></div>
+  </section>
+
+  <!-- 7 · 26,5–30,5s · FECHAMENTO DA SÉRIE (foto do atleta mais fechada, zoom 1,04 → 1,10) -->
+  <section class="cena" id="c7" data-foto="c7" data-zoom0="1.04" data-zoom="1.10" data-origem="44% 30%" data-veil="0.74" data-veil-topo>
+    <div class="tag txt"><i></i><span>As 4 provas estão reveladas.</span></div>
+    <div class="sub2 txt"><i></i>MARQUE AQUI:</div>
+    <h1 class="titulo txt">
+      <span class="line">Quem será o atleta</span>
+      <span class="line">que vai para a</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">corrida?</span></span></span>
+    </h1>
+    <p class="apoio txt">Vence a pontuação somada das 4 provas<br>19/12 · 6h · Penha</p>
+  </section>
+
+<script src=".frames-video/veil.js"></script>
+<script src="../_base/engine.js"></script>
+<script src="../_base/serie.js"></script>
+<script src="../_base/efeitos.js"></script>
+<script>
+  const { E, B, f, $, $$, mk, cena, titulo, faixa, cascata, surge } = Serie;
+
+  // Efeitos comuns: tags decodificam (0,25s) e o título revela linha a linha na batida (clipReveal + faixa).
+  function efeitos(el, lt, t0 = 0) {
+    $$(".tag span, .sub2", el).forEach((n) => Efeitos.telemetryDecode(n, lt, 0, 0.25));
+    $$(".titulo .line", el).forEach((n, i) => Efeitos.clipReveal(n, lt, t0 + i * B - 0.02, 0.32));
+  }
+  const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+  // ── Cena 1: 3 golpes de 1,5s, corte seco; linha final em 3,8s ───────────
+  const golpes = ["#g1", "#g2", "#g3"].map((s) => $(s));
+  cena("#c1", 0, 4.5, (lt, el) => {
+    el.style.transform = ""; el.style.opacity = "1";           // sem entrada elástica: o primeiro quadro já é o golpe
+    golpes.forEach((g, i) => {
+      const t0 = i * 1.5, glt = lt - t0, ativo = lt >= t0 && (i === 2 || lt < t0 + 1.5);
+      g.style.display = ativo ? "" : "none";
+      if (!ativo) return;
+      Efeitos.telemetryDecode($(".tag span", g), glt, 0, 0.25);
+      Efeitos.clipReveal($(".titulo .line", g), glt, 0, 0.3);
+      titulo(g, glt, 0);
+    });
+    const fe = $(".fecho", el);
+    surge(fe, lt, 3.8, 16);
+    $(".fecho i", el).style.transform = `scale(${f(E.ease.outCubic(E.prog(lt, 3.8, 0.3)), 4)}, 1)`;
+  });
+
+  // ── Cena 2: retícula trava no centro com pulso seco ─────────────────────
+  for (let k = 0; k < 36; k++) {
+    const a = (k / 36) * Math.PI * 2, r0 = k % 9 === 0 ? 132 : 142, r1 = 158;
+    mk($("#ticks"), "line", { class: "t2" + (k % 9 === 0 ? "" : " m"), x1: f(444 + r0 * Math.cos(a)), y1: f(190 + r0 * Math.sin(a)), x2: f(444 + r1 * Math.cos(a)), y2: f(190 + r1 * Math.sin(a)) });
+  }
+  cena("#c2", 4.5, 8.0, (lt, el) => {
+    efeitos(el, lt);
+    el._punch = Efeitos.zoomPunch(lt);
+    surge($(".tag", el), lt, 0);
+    surge($(".sub2", el), lt, 0.25);
+    titulo(el, lt, 0.0);
+    surge($(".dest", el), lt, 1.0);
+    const lock = E.outBack(E.prog(lt, 0.5, 1.0), 1.3);
+    $("#retG").setAttribute("transform", `translate(${f(160 * (1 - lock))} 0) rotate(${f(-110 * (1 - lock))} 444 190)`);
+    $("#retG").style.opacity = f(E.clamp((lt - 0.4) / 0.2), 4);
+    const pul = [1.5, 2.0, 2.5].reduce((a, tb) => a + E.kick(lt, tb, 0.35, 1, 0).y, 0);
+    $("#retCore").setAttribute("r", f(9 * E.clamp((lt - 1.45) / 0.06) * (1 + 0.6 * pul)));
+    const ru = (lt % B) / B;
+    $("#retRing").setAttribute("r", f(56 + 80 * E.ease.outCubic(ru)));
+    $("#retRing").style.opacity = f(lt >= 1.5 && lt < 3.0 ? 0.9 * (1 - ru) : 0, 4);
+  });
+
+  // ── Cena 3: circuito real da Penha (800 m, da Prova 1) · 3 voltas ───────
+  // Mesmo contorno extraído do print do Footpath usado na Prova 1 (copiado, sem alterar o ep01).
+  const ROTA_PONTOS = [[571.2, 65.4], [607.3, 85.0], [616.8, 95.0], [625.7, 105.4], [635.5, 115.0], [644.3, 125.4], [649.1, 138.7], [655.3, 150.8], [661.6, 162.5], [668.1, 174.3], [674.4, 186.2], [680.9, 198.2], [687.3, 210.4], [693.9, 222.9], [700.7, 235.7], [707.7, 248.9], [719.4, 262.3], [749.8, 276.4], [752.3, 292.9], [743.2, 308.7], [734.2, 323.7], [725.9, 338.1], [717.7, 352.1], [710.0, 365.5], [702.5, 378.6], [694.9, 391.5], [687.7, 404.2], [680.3, 416.8], [672.3, 428.9], [663.0, 440.1], [653.9, 451.2], [644.9, 462.3], [635.8, 473.4], [625.4, 483.3], [610.5, 488.0], [595.5, 491.3], [581.1, 494.4], [567.1, 497.1], [552.9, 498.4], [539.3, 499.3], [526.3, 500.3], [513.6, 501.3], [501.3, 502.2], [489.4, 503.2], [477.5, 504.0], [465.9, 505.0], [454.3, 505.5], [442.7, 507.0], [431.0, 507.9], [419.2, 508.6], [407.2, 509.6], [395.0, 510.4], [382.3, 511.7], [369.4, 512.3], [355.8, 513.6], [341.9, 514.0], [328.2, 512.4], [314.4, 510.2], [301.4, 505.7], [288.8, 499.9], [277.3, 492.5], [266.9, 483.6], [256.5, 474.6], [245.9, 465.8], [235.4, 456.7], [224.8, 447.3], [213.6, 438.0], [202.5, 428.3], [190.8, 418.2], [178.6, 407.8], [166.9, 396.4], [160.1, 382.6], [154.0, 368.4], [148.3, 353.8], [142.1, 339.3], [136.0, 324.2], [135.7, 308.3], [138.3, 292.4], [140.4, 276.8], [144.1, 261.6], [148.8, 246.7], [155.1, 232.4], [161.6, 218.5], [167.9, 204.9], [174.4, 191.7], [180.6, 178.4], [186.6, 165.3], [193.0, 152.2], [199.4, 139.1], [206.5, 126.3], [213.5, 113.2], [220.9, 100.1], [228.3, 86.6], [236.0, 73.0], [243.9, 58.7], [253.8, 46.1], [278.8, 26.7], [293.9, 21.3], [309.2, 17.2], [325.6, 16.0], [342.2, 17.2], [358.8, 21.3], [372.4, 16.2], [386.8, 14.9], [401.4, 14.9], [415.6, 14.9], [429.8, 14.6], [444.0, 14.5], [458.1, 14.4], [472.5, 14.0], [487.0, 14.0], [501.8, 14.0], [513.5, 25.8], [522.4, 42.9], [534.8, 48.1], [546.1, 55.7], [559.0, 59.7], [571.2, 65.4]];
+  (function () {
+    const P = ROTA_PONTOS; let d = `M${P[0][0]} ${P[0][1]}`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, P.length - 1)];
+      d += ` C ${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)}, ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)}, ${p2[0]} ${p2[1]}`;
+    }
+    $("#rota").setAttribute("d", d + " Z");
+    const [sx, sy] = P[0];
+    $("#start").setAttribute("cx", sx); $("#start").setAttribute("cy", sy);
+    const lab = $("#startLab");
+    [["LARGADA /", 0], ["CHEGADA", 28]].forEach(([txt, dy]) => { const ts = mk(lab, "tspan", { x: sx + 30, y: sy - 18 + dy }); ts.textContent = txt; });
+    // 3 segmentos de volta (800 m cada) abaixo do circuito
+    for (let i = 0; i < 3; i++) {
+      mk($("#voltas"), "rect", { x: i * 292, y: 540, width: 276, height: 12, fill: "rgba(255,255,255,0.12)" });
+      mk($("#voltas"), "rect", { class: "vseg", x: i * 292, y: 540, width: 0, height: 12, fill: i === 2 ? "#73874D" : "#F5F5F5" });
+    }
+  })();
+  const ROTA = $("#rota"), RL = ROTA.getTotalLength(), VSEG = $$("#voltas .vseg");
+  cena("#c3", 8.0, 12.5, (lt, el) => {
+    efeitos(el, lt);
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    cascata($$(".lista .item", el), lt, 1.0);
+    Efeitos.drawPath(ROTA, lt, 0.0, 0.9);
+    const T0 = 1.0, T1 = 4.0, u = E.clamp((lt - T0) / (T1 - T0));          // 3 voltas: 1 por segundo (2 batidas)
+    const volta = Math.min(3, Math.floor(u * 3) + 1);
+    const p = ROTA.getPointAtLength(RL * ((u * 3) % 1));
+    $("#dot").setAttribute("cx", f(p.x)); $("#dot").setAttribute("cy", f(p.y));
+    $("#dot").style.opacity = f(E.clamp((lt - 0.8) / 0.15), 4);
+    VSEG.forEach((r, i) => r.setAttribute("width", f(276 * E.clamp(u * 3 - i))));
+    const c = $("#cont3");
+    c.textContent = `VOLTA ${volta}/3 · ${["800", "1.600", "2.400"][volta - 1]} M`;
+    const k = E.kick(lt, T0 + (volta - 1) * (T1 - T0) / 3, 0.4, -8, 0.1);
+    c.setAttribute("transform", `translate(0 ${f(k.y)})`);
+    c.style.fill = u >= 1 ? "#73874D" : "#F5F5F5";
+  });
+
+  // ── Cena 4: simultaneidade — corredor na pista × 3 no obstáculo ─────────
+  for (let k = 0; k <= 12; k++) mk($("#pista"), "line", { class: "t2 m", x1: k * 71.6, x2: k * 71.6, y1: 76, y2: 96 });
+  const trio = Array.from({ length: 3 }, () => mk($("#trio"), "circle", { r: 14, fill: "#F5F5F5" }));
+  cena("#c4", 12.5, 17.0, (lt, el) => {
+    efeitos(el, lt);
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    cascata($$(".lista .item", el), lt, 1.0);
+    const u = E.clamp((lt - 0.8) / 3.2);
+    $("#corr4").setAttribute("cx", f(14 + 832 * u));
+    // Troca de atleta na estação a cada 2 batidas; quem está ativo faz o burpee (desce/sobe na batida).
+    const ativo = Math.min(2, Math.floor(Math.max(0, lt - 1.0) / 1.0)) ;
+    trio.forEach((c, i) => {
+      const fila = (i - ativo + 3) % 3;                     // 0 = na frente do obstáculo
+      const x = fila === 0 ? 470 : 60 + (fila - 1) * 52;
+      const fase = (lt % B) / B, desce = fila === 0 && lt > 1.0 && lt < 4.0 ? 26 * Math.sin(Math.PI * fase) : 0;
+      c.setAttribute("cx", f(x)); c.setAttribute("cy", f(322 - 14 + desce * 0.5));
+      c.setAttribute("fill", fila === 0 ? "#73874D" : "#F5F5F5");
+      c.setAttribute("r", f(fila === 0 ? 14 * (1 - 0.12 * Math.sin(Math.PI * fase) * (desce ? 1 : 0)) : 14));
+    });
+  });
+
+  // ── Cena 5: reps nos pulsos (colcheias) até o corredor cruzar a chegada ─
+  const REPS = Array.from({ length: 10 }, (_, i) => 1.0 + i * 0.25), TRAVA5 = 3.5;
+  cena("#c5", 17.0, 21.5, (lt, el) => {
+    efeitos(el, lt);
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    cascata($$(".lista .item", el), lt, 1.0);
+    $("#corr5").setAttribute("cx", f(14 + 786 * E.ease.inOutSine(E.prog(lt, 0.4, TRAVA5 - 0.4))));
+    const n = REPS.filter((t) => lt >= t).length, ult = REPS[n - 1];
+    const r = $("#reps"); r.textContent = String(n).padStart(2, "0");
+    const kr = n ? E.kick(lt, ult, 0.2, -6, 0.06) : { y: 0 };
+    r.setAttribute("transform", `translate(0 ${f(kr.y)})`);
+    const fl = n && lt < TRAVA5 ? E.clamp((lt - ult) / 0.25) : 1;
+    $("#menos").setAttribute("transform", `translate(0 ${f(-28 * E.ease.outCubic(fl))})`);
+    $("#menos").style.opacity = f(n && lt < TRAVA5 ? 1 - fl : 0, 4);
+    $("#bonusTot").textContent = `BÔNUS · −${n} S`;
+    const fim = lt >= TRAVA5;
+    $("#visor").textContent = fim ? "CONTAGEM ENCERRADA" : "CONTANDO REPETIÇÕES";
+    $("#visor").setAttribute("x", fim ? 26 : 60);
+    $("#visor").style.fill = fim ? "#F5F5F5" : "#C5C7C0";
+    $("#visorDot").style.opacity = fim ? 0 : ((lt % B) / B < 0.5 ? 1 : 0.3);
+    $("#visorBox").setAttribute("fill", fim ? "#4F5E34" : "none");
+    $("#visorBox").setAttribute("stroke", fim ? "#4F5E34" : "rgba(255,255,255,0.35)");
+    const [dx, dy] = Efeitos.microShake(lt, TRAVA5, 0.12, 2.5);
+    $("#visorG").setAttribute("transform", `translate(${f(dx)} ${f(dy)})`);
+  });
+
+  // ── Cena 6: 12:30 regride com a barra 0 → 90 e crava em 11:00 ───────────
+  const TRAVA6 = 4.0;
+  cena("#c6", 21.5, 26.5, (lt, el) => {
+    efeitos(el, lt);
+    el.style.transform += ` scale(${f(Efeitos.zoomPunch(lt), 5)})`;  // pulso 1,04 → 1,00 na entrada (cena sem foto)
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    surge($("#lin1"), lt, 1.0); surge($("#lin2"), lt, 1.25); surge($("#visor6"), lt, 1.5);
+    const u = E.ease.inOutSine(E.prog(lt, 1.75, TRAVA6 - 1.75));
+    const reps = Math.round(90 * u);
+    $("#barra").setAttribute("width", f(860 * reps / 90));
+    $("#barraLab").textContent = `BURPEES ${reps}/90`;
+    const rel = $("#relogio");
+    rel.textContent = mmss(750 - reps);
+    const fim = lt >= TRAVA6;
+    rel.style.fill = fim ? "#F5F5F5" : "#C5C7C0";
+    const kr = E.kick(lt, TRAVA6, 0.45, -8, 0.06);
+    const [dx, dy] = Efeitos.microShake(lt, TRAVA6, 0.12, 2.5);
+    rel.setAttribute("transform", `translate(${f(dx)} ${f(kr.y + dy)})`);
+    const aj = $(".ajuste", el);
+    aj.style.opacity = f(E.clamp((lt - TRAVA6 + 0.02) / 0.08), 4);
+    aj.style.transform = `translate(${f(dx)}px, ${f(dy)}px)`;
+    faixa($(".hl", aj), lt, TRAVA6);
+    Efeitos.clipReveal(aj, lt, TRAVA6 - 0.02, 0.24);
+  });
+
+  // ── Cena 7: fechamento + pergunta para os comentários ───────────────────
+  cena("#c7", 26.5, 30.5, (lt, el) => {
+    efeitos(el, lt, 0.5);
+    el._punch = Efeitos.zoomPunch(lt);
+    surge($(".tag", el), lt, 0);
+    surge($(".sub2", el), lt, 0.25);
+    titulo(el, lt, 0.5);
+    surge($(".apoio", el), lt, 2.0);
+  });
+
+  Serie.boot();
+</script>
+</body>
+</html>
