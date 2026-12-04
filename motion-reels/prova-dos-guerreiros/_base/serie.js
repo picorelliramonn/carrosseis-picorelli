@@ -44,7 +44,8 @@
       d.innerHTML = '<img alt=""><i class="veil"></i>';
       el.insertBefore(d, el.firstChild);
       if (el.dataset.foto) {   // foto tratada (.frames-video/<cena>.jpg) com zoom contínuo 1,00 → data-zoom
-        c.foto = { img: d.querySelector("img"), src: `.frames-video/${el.dataset.foto}.jpg`, zoom: Number(el.dataset.zoom || 1.07) };
+        c.foto = { img: d.querySelector("img"), src: `.frames-video/${el.dataset.foto}.jpg`, zoom: Number(el.dataset.zoom || 1.07), zoom0: Number(el.dataset.zoom0 || 1.0) };
+        if (el.dataset.origem) c.foto.img.style.transformOrigin = el.dataset.origem;   // ex.: "60% 20%" (zoom apontando para o topo)
       } else {
         c.fundo = { img: d.querySelector("img"), dir: `.frames-video/${el.dataset.fundo}/` };
       }
@@ -117,7 +118,7 @@
       if (c.foto) {
         if (!c.foto.img.src.endsWith(c.foto.src)) { c.foto.img.src = c.foto.src; carregando.push(c.foto.img.decode().catch(() => {})); }
         const u = E.clamp(lt / (c.t1 - c.t0));
-        c.foto.img.style.transform = `scale(${f(1 + (c.foto.zoom - 1) * u, 5)})`;   // movimento de câmera contínuo
+        c.foto.img.style.transform = `scale(${f(c.foto.zoom0 + (c.foto.zoom - c.foto.zoom0) * u, 5)})`;   // câmera contínua: data-zoom0 → data-zoom
       }
       entrada(c.el, lt); c.fn(lt, c.el, t);
       if (c.fundo || c.foto) {

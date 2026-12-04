@@ -66,7 +66,7 @@ def _sons(rng):
     return {"bumbo": bumbo, "clap": clap, "hat": hat, "impacto": impacto, "bip": bip}
 
 
-def gerar(duracao, cortes, alertas=(), modo="completa", base_dir=None):
+def gerar(duracao, cortes, alertas=(), modo="completa", base_dir=None, extras=()):
     """Retorna np.ndarray (N, 2) float32 em 48 kHz. Nível relativo — a normalização a -14 LUFS é feita depois."""
     rng = np.random.default_rng(7)
     s = _sons(rng)
@@ -102,6 +102,9 @@ def gerar(duracao, cortes, alertas=(), modo="completa", base_dir=None):
     for c in list(cortes)[1:]:                                         # impactos secos nos cortes de cena
         i = int(c * SR)
         _por(L, i, s["impacto"], 1.0); _por(R, i, s["impacto"], 0.95)
+    for e in extras:                                                   # impactos secos extras (ex.: trava de TEMPO ENCERRADO)
+        i = int(e * SR)
+        _por(L, i, s["impacto"], 0.9); _por(R, i, s["impacto"], 0.9)
     for a in alertas:                                                  # alerta (ex.: +10s)
         i = int(a * SR)
         _por(L, i, s["bip"], 0.35); _por(R, i, s["bip"], 0.35)

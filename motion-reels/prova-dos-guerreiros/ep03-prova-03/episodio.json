@@ -1,0 +1,17 @@
+{
+  "nome": "ep03-prova-03",
+  "titulo": "Episódio 03 — Prova 3: Ascensão dos Guerreiros",
+  "duracao": 25.0,
+  "cortes": [0, 3.5, 8.0, 12.5, 17.0, 21.5],
+  "impactos_extra": [20.5],
+  "variantes": ["so-impactos"],
+  "previews": [3.1, 7.4, 12.1, 16.2, 21.2, 24.6],
+  "tratamento": {"saturacao": 0.17, "contraste": 1.18, "brilho": -0.03},
+  "fundos": {
+    "c1": {"foto": "midia/escadaria.png", "pos": [0.77, 0.5]},
+    "c3": {"clips": [{"video": "midia/cansado.mp4", "de": 0.0, "ate": 1.25, "dur": 4.5, "suave": true}]},
+    "c4": {"foto": "midia/avanco.jpg", "pos": [0.8, 0.5]},
+    "c5": {"clips": [{"video": "midia/time-picorelli.mov", "de": 0.0, "ate": 3.38, "dur": 4.5, "suave": true}]},
+    "c6": {"foto": "midia/escadaria.png", "pos": [0.95, 0.5]}
+  }
+}

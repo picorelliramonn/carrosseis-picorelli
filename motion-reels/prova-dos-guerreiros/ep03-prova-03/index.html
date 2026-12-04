@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prova dos Guerreiros · Ep. 03</title>
+<link rel="stylesheet" href="../_base/serie.css">
+<style>
+  .tag { top: 300px; }
+  .titulo { top: 366px; }
+  .tag span { line-height: 1.45; }
+  .sub2 { display: flex; align-items: center; gap: 14px; font: 700 30px/1 "InterDisplay", sans-serif; letter-spacing: 0.14em; color: var(--fg); }
+  .sub2 i { display: block; width: 12px; height: 12px; background: var(--ill); }
+  .dest { display: flex; gap: 20px; font: 700 44px/1.12 "InterDisplay", sans-serif; letter-spacing: 0.005em; }
+  .dest i { display: block; flex: none; width: 5px; background: var(--ill); }
+  .lista { display: grid; gap: 22px; }
+  .item .q { display: block; flex: none; width: 14px; height: 14px; background: var(--ill); margin-top: 13px; }
+  /* Cena 1 */
+  #c1 .tag { top: 284px; }
+  #c1 .sub2 { top: 384px; }
+  #c1 .titulo { top: 440px; }
+  #c1 .dest { top: 752px; }
+  #c1 #ret { top: 920px; }
+  /* Cena 2 */
+  #c2 .titulo { font-size: 100px; }
+  #c2 .lista { top: 640px; }
+  #c2 #rev { top: 900px; }
+  /* Cena 3 */
+  #c3 .titulo { font-size: 96px; }
+  #c3 .apoio { top: 628px; font-size: 34px; }
+  #c3 #fin { top: 840px; }
+  /* Cena 4 */
+  #c4 .apoio { top: 664px; }
+  #c4 #regua { top: 830px; }
+  /* Cena 5 */
+  #c5 .titulo { font-size: 96px; }
+  #c5 .lista { top: 636px; }
+  #c5 #cheg { top: 1030px; }
+  /* Cena 6 */
+  #c6 .gancho { top: 680px; font: 700 54px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; display: flex; gap: 18px; align-items: center; }
+  #c6 .gancho .ar { display: inline-block; }
+  #c6 .apoio2 { top: 772px; font: 500 30px/1.3 "InterText", sans-serif; color: var(--sup); }
+</style>
+</head>
+<body>
+
+  <!-- 1 · 0,0–3,5s · ABERTURA + ANÚNCIO DA PROVA 3 (foto da escadaria, zoom 1,00 → 1,08) -->
+  <section class="cena" id="c1" data-foto="c1" data-zoom="1.08">
+    <div class="tag txt"><i></i><span>Track &amp; Field Experience ·<br>Prova dos Guerreiros</span></div>
+    <div class="sub2 txt"><i></i>PROVA 3</div>
+    <h1 class="titulo txt">
+      <span class="line">Ascensão dos</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">Guerreiros</span></span></span>
+    </h1>
+    <div class="dest txt"><i></i><span>REVEZAMENTO NA ESCADARIA +<br>100 M DE AVANÇO</span></div>
+    <svg id="ret" width="888" height="380" viewBox="0 0 888 380">
+      <g id="retG">
+        <circle class="t2 m" cx="444" cy="190" r="168"/>
+        <circle class="t2" cx="444" cy="190" r="116"/>
+        <circle class="t2 o" cx="444" cy="190" r="56" style="stroke-width:3"/>
+        <g id="ticks"></g>
+        <path class="t2" d="M444 12 V100 M444 280 V368 M256 190 H344 M544 190 H632"/>
+      </g>
+      <circle id="retCore" cx="444" cy="190" r="9" fill="#F5F5F5"/>
+      <circle id="retRing" cx="444" cy="190" r="56" fill="none" stroke="#73874D" stroke-width="3"/>
+    </svg>
+  </section>
+
+  <!-- 2 · 3,5–8,0s · ETAPA 1: REVEZAMENTO NA ESCADARIA (fundo tático escuro) -->
+  <section class="cena" id="c2" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Etapa 1 · Revezamento na escadaria</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Um por vez:</span>
+      <span class="line hll">sobe e <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">desce.</span></span></span>
+    </h1>
+    <div class="lista">
+      <div class="item txt"><i class="q"></i><span class="t"><b>Escadaria da Penha completa,</b><br>um atleta por vez.</span></div>
+      <div class="item txt"><i class="q"></i><span class="t">Cada um dos 4 realiza<br><b>1 subida e 1 descida.</b></span></div>
+    </div>
+    <svg id="rev" width="888" height="380" viewBox="0 0 888 380">
+      <path class="t2" id="esc2" d="" style="stroke-width:3"/>
+      <g id="fila2"></g>
+      <text id="cont2" class="lab w" x="0" y="34">ATLETA 1/4</text>
+      <text class="lab" x="860" y="34" text-anchor="end">TOPO</text>
+      <text class="lab" x="0" y="372">BASE</text>
+    </svg>
+  </section>
+
+  <!-- 3 · 8,0–12,5s · VIRADA DA ETAPA 1 (vídeo 0,0–1,25s em câmera lenta suave) -->
+  <section class="cena" id="c3" data-fundo="c3" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Fechamento da etapa 1</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Equipe inteira</span>
+      <span class="line hll">até a <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">praça.</span></span></span>
+    </h1>
+    <p class="apoio txt">Assim que o 4º atleta conclui a descida,<br>os 4 sobem novamente correndo<br><b>juntos até a praça.</b></p>
+    <svg id="fin" width="888" height="400" viewBox="0 0 888 400">
+      <path class="t2" id="esc3" d="" style="stroke-width:3"/>
+      <g id="praca"><rect x="700" y="8" width="160" height="56" fill="#4F5E34"/><text x="780" y="45" text-anchor="middle" class="lab w" style="font-size:24px">PRAÇA</text></g>
+      <g id="fila3"></g>
+    </svg>
+  </section>
+
+  <!-- 4 · 12,5–17,0s · ETAPA 2: AVANÇO EM DESLOCAMENTO (foto do avanço, zoom 1,00 → 1,07) -->
+  <section class="cena" id="c4" data-foto="c4" data-zoom="1.07" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Etapa 2 · Avanço em deslocamento</span></div>
+    <h1 class="titulo txt">
+      <span class="line hll" style="margin-top:0"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">100 m</span></span></span>
+      <span class="line">em coluna.</span>
+    </h1>
+    <p class="apoio txt">Na área indicada da praça,<br>um atleta atrás do outro.</p>
+    <svg id="regua" width="888" height="300" viewBox="0 0 888 300">
+      <line class="t2" x1="0" y1="200" x2="860" y2="200"/>
+      <g id="marcasR"></g>
+      <text class="lab w" x="0" y="262">0 M</text>
+      <text class="lab w" x="860" y="262" text-anchor="end">100 M</text>
+      <g id="colR"></g>
+    </svg>
+  </section>
+
+  <!-- 5 · 17,0–21,5s · PADRÃO, SINCRONIA E ENCERRAMENTO DO TEMPO (vídeo da equipe em câmera lenta) -->
+  <section class="cena" id="c5" data-fundo="c5" data-sem-rodape>
+    <div class="tag txt"><i></i><span>Regras da etapa 2</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Todos juntos</span>
+      <span class="line hll">até a <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">chegada.</span></span></span>
+    </h1>
+    <div class="lista">
+      <div class="item txt"><span class="n">01.</span><span class="t">100 m seguindo o mesmo<br><b>padrão de movimento.</b></span></div>
+      <div class="item txt"><span class="n">02.</span><span class="t">Grupo sempre junto,<br><b>mantendo a coluna.</b></span></div>
+      <div class="item txt"><span class="n">03.</span><span class="t">O tempo só encerra quando<br><b>todos cruzam a chegada.</b></span></div>
+    </div>
+    <svg id="cheg" width="888" height="300" viewBox="0 0 888 300">
+      <rect id="visorBox" x="0" y="0" width="560" height="84" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+      <circle id="visorDot" cx="34" cy="42" r="9" fill="#73874D"/>
+      <text id="visor" x="60" y="56" class="big" style="font-size:40px">CRONÔMETRO ATIVO</text>
+      <line class="t2 m" x1="0" y1="220" x2="860" y2="220"/>
+      <line class="t2" x1="760" y1="170" x2="760" y2="262" style="stroke-width:4"/>
+      <text class="lab w" x="860" y="292" text-anchor="end">CHEGADA</text>
+      <g id="fila5"></g>
+    </svg>
+  </section>
+
+  <!-- 6 · 21,5–25,0s · FECHAMENTO + GANCHO PARA A PROVA 4 (escadaria, foco no topo, zoom 1,02 → 1,09) -->
+  <section class="cena" id="c6" data-foto="c6" data-zoom0="1.02" data-zoom="1.09" data-origem="60% 18%">
+    <div class="tag txt"><i></i><span>Prova 3 revelada.</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Prepare sua</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">equipe.</span></span></span>
+    </h1>
+    <div class="gancho txt">Próximo vídeo: Prova 4 <span class="ar">→</span></div>
+    <div class="apoio2 txt">19/12 · 6h · Penha</div>
+  </section>
+
+<script src="../_base/engine.js"></script>
+<script src="../_base/serie.js"></script>
+<script>
+  const { E, B, f, $, $$, mk, cena, titulo, cascata, surge } = Serie;
+
+  // Perfil de escadaria reutilizável: x0..x1, base y0, altura h, n degraus.
+  function escada(path, x0, x1, y0, h, n) {
+    const dx = (x1 - x0) / n, dy = h / n;
+    let d = `M0 ${y0} H${x0}`;
+    for (let k = 0; k < n; k++) d += ` V${f(y0 - (k + 1) * dy)} H${f(x0 + (k + 1) * dx)}`;
+    path.setAttribute("d", d);
+    return (u) => {                                   // ponto sobre a escada (u: 0 base → 1 topo)
+      const x = x0 + u * (x1 - x0), k = Math.min(Math.floor((x - x0) / dx), n - 1);
+      return [x, y0 - (k + 1) * dy - 16];
+    };
+  }
+
+  // ── Cena 1: retícula ────────────────────────────────────────────────────
+  for (let k = 0; k < 36; k++) {
+    const a = (k / 36) * Math.PI * 2, r0 = k % 9 === 0 ? 132 : 142, r1 = 158;
+    mk($("#ticks"), "line", { class: "t2" + (k % 9 === 0 ? "" : " m"), x1: f(444 + r0 * Math.cos(a)), y1: f(190 + r0 * Math.sin(a)), x2: f(444 + r1 * Math.cos(a)), y2: f(190 + r1 * Math.sin(a)) });
+  }
+  cena("#c1", 0, 3.5, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    surge($(".sub2", el), lt, 0.25);
+    titulo(el, lt, 0.0);
+    surge($(".dest", el), lt, 1.0);
+    const lock = E.outBack(E.prog(lt, 0.5, 1.0), 1.3);
+    $("#retG").setAttribute("transform", `translate(${f(160 * (1 - lock))} 0) rotate(${f(-110 * (1 - lock))} 444 190)`);
+    $("#retG").style.opacity = f(E.clamp((lt - 0.4) / 0.2), 4);
+    const pul = [1.5, 2.0, 2.5, 3.0].reduce((a, tb) => a + E.kick(lt, tb, 0.35, 1, 0).y, 0);
+    $("#retCore").setAttribute("r", f(9 * E.clamp((lt - 1.45) / 0.06) * (1 + 0.6 * pul)));
+    const ru = (lt % B) / B;
+    $("#retRing").setAttribute("r", f(56 + 80 * E.ease.outCubic(ru)));
+    $("#retRing").style.opacity = f(lt >= 1.5 ? 0.9 * (1 - ru) : 0, 4);
+  });
+
+  // ── Cena 2: revezamento 1 → 2 → 3 → 4 (cada um sobe e desce) ────────────
+  const p2 = escada($("#esc2"), 220, 860, 330, 260, 10);
+  const f2 = Array.from({ length: 4 }, () => mk($("#fila2"), "circle", { r: 14, fill: "#F5F5F5" }));
+  cena("#c2", 3.5, 8.0, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    cascata($$(".lista .item", el), lt, 1.0);
+    const T0 = 0.5, D = 0.95;                                         // cada atleta: subida + descida
+    let ativo = Math.min(3, Math.max(0, Math.floor((lt - T0) / D)));
+    f2.forEach((c, i) => {
+      let x, y;
+      if (i === ativo && lt >= T0) {
+        const v = E.clamp((lt - T0 - i * D) / D), u = v < 0.5 ? E.ease.inOutSine(v * 2) : E.ease.inOutSine((1 - v) * 2);
+        [x, y] = p2(u);
+      } else {                                                       // fila na base
+        const fila = i < ativo || (i === ativo && lt >= T0 + 4 * D) ? -1 : i;
+        x = fila < 0 ? 30 + i * 36 : 30 + i * 36; y = 314;
+      }
+      c.setAttribute("cx", f(x)); c.setAttribute("cy", f(y));
+      const feito = lt >= T0 + (i + 1) * D;
+      c.setAttribute("fill", i === ativo && lt >= T0 && !feito ? "#73874D" : "#F5F5F5");
+      c.style.opacity = feito && i !== ativo ? 0.45 : 1;
+    });
+    $("#cont2").textContent = `ATLETA ${ativo + 1}/4`;
+    const k = E.kick(lt, T0 + ativo * D, 0.4, -8, 0.1);
+    $("#cont2").setAttribute("transform", `translate(0 ${f(k.y)})`);
+  });
+
+  // ── Cena 3: 4º atleta toca a base → os 4 acendem e sobem juntos até a PRAÇA ──
+  const p3 = escada($("#esc3"), 180, 860, 360, 280, 10);
+  const f3 = Array.from({ length: 4 }, () => mk($("#fila3"), "circle", { r: 14, fill: "#F5F5F5" }));
+  cena("#c3", 8.0, 12.5, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    surge($(".apoio", el), lt, 1.0);
+    const toque = 1.0, subida = E.ease.inOutSine(E.prog(lt, 1.5, 2.3));
+    f3.forEach((c, i) => {
+      let x, y;
+      if (lt < toque) {
+        if (i === 3) { [x, y] = p3(1 - E.ease.inOutSine(E.prog(lt, 0.2, 0.8))); }   // 4º terminando a descida
+        else { x = 30 + i * 36; y = 344; }
+      } else if (lt < 1.5) { x = 30 + i * 36; y = 344; }
+      else { [x, y] = p3(Math.max(0, subida - i * 0.04)); x -= i * 4; }
+      c.setAttribute("cx", f(x)); c.setAttribute("cy", f(y));
+      c.setAttribute("fill", lt >= toque ? "#73874D" : "#F5F5F5");
+      const k = E.kick(lt, toque, 0.4, 1, 0);
+      c.setAttribute("r", f(14 * (1 + 0.35 * k.y)));
+    });
+    const pk = E.kick(lt, 3.8, 0.45, -8, 0.1);
+    $("#praca").setAttribute("transform", `translate(0 ${f(pk.y)})`);
+  });
+
+  // ── Cena 4: régua 0–100 m, coluna em passadas de avanço sincronizadas ───
+  for (let k = 0; k <= 10; k++) mk($("#marcasR"), "line", { class: "t2" + (k % 5 ? " m" : ""), x1: k * 86, x2: k * 86, y1: 186, y2: k % 5 ? 214 : 222 });
+  const col = Array.from({ length: 4 }, (_, i) => mk($("#colR"), "circle", { r: 14, fill: i === 0 ? "#73874D" : "#F5F5F5" }));
+  cena("#c4", 12.5, 17.0, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    surge($(".apoio", el), lt, 1.0);
+    const n = Math.max(0, (lt - 0.5) / B), passos = Math.min(Math.floor(n), 7), fr = n - Math.floor(n);
+    const passo = 600 / 7;
+    col.forEach((c, i) => {
+      const anda = passos < 7 ? E.ease.inOutSine(fr) : 0;
+      const x = 40 + (passos + anda) * passo - i * 46;
+      const desce = passos < 7 && lt > 0.5 ? 16 * Math.sin(Math.PI * fr) : 0;       // avanço: o corpo desce a cada passada
+      c.setAttribute("cx", f(Math.max(14, x))); c.setAttribute("cy", f(186 + desce));
+    });
+  });
+
+  // ── Cena 5: todos cruzam juntos e o visor trava em TEMPO ENCERRADO ──────
+  const f5 = Array.from({ length: 4 }, (_, i) => mk($("#fila5"), "circle", { r: 14, fill: i === 0 ? "#73874D" : "#F5F5F5" }));
+  cena("#c5", 17.0, 21.5, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    cascata($$(".lista .item", el), lt, 1.0);
+    const cruza = 3.5, u = E.ease.inOutSine(E.prog(lt, 0.4, cruza - 0.4 + 0.3));
+    f5.forEach((c, i) => { c.setAttribute("cx", f(60 + u * 760 - i * 34)); c.setAttribute("cy", "206"); });
+    const fim = lt >= cruza;
+    $("#visor").textContent = fim ? "TEMPO ENCERRADO" : "CRONÔMETRO ATIVO";
+    $("#visor").setAttribute("x", fim ? 26 : 60);
+    $("#visor").style.fill = fim ? "#F5F5F5" : "#C5C7C0";
+    $("#visorDot").style.opacity = fim ? 0 : ((lt % B) / B < 0.5 ? 1 : 0.3);
+    $("#visorBox").setAttribute("fill", fim ? "#4F5E34" : "none");
+    $("#visorBox").setAttribute("stroke", fim ? "#4F5E34" : "rgba(255,255,255,0.35)");
+    const k = E.kick(lt, cruza, 0.5, -10, 0.08);
+    $("#visor").setAttribute("transform", `translate(0 ${f(k.y)})`);
+  });
+
+  // ── Cena 6: fechamento ──────────────────────────────────────────────────
+  cena("#c6", 21.5, 25.0, (lt, el) => {
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0.0);
+    surge($(".gancho", el), lt, 1.0);
+    const g1 = E.kick(lt, 1.5, 0.45, -10, 0.06), g2 = E.kick(lt, 2.5, 0.45, -10, 0.06);
+    if (lt > 1.4) $(".gancho", el).style.transform = `translate(0px, ${f(g1.y + g2.y)}px) scale(${f(g1.sx * g2.sx, 5)}, ${f(g1.sy * g2.sy, 5)})`;
+    $(".gancho .ar", el).style.transform = `translate(${f(E.spring(lt, 1.5, 0.5, 18) + E.spring(lt, 2.5, 0.5, 18))}px, 0px)`;
+    surge($(".apoio2", el), lt, 1.5);
+  });
+
+  Serie.boot();
+</script>
+</body>
+</html>

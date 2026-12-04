@@ -3,12 +3,14 @@
 
 Cada episódio é uma pasta com index.html (window.seek) e episodio.json. Campos:
   "nome", "duracao", "cortes" (início de cada cena), "previews" (tempos dos PNGs),
-  "alertas" (tempos de alerta sonoro, opcional), "variantes": ["so-impactos"] (opcional),
+  "alertas" (tempos de alerta sonoro, opcional), "impactos_extra" (impactos secos fora dos cortes, opcional),
+  "variantes": ["so-impactos"] (opcional),
   "tratamento": {"saturacao": 0.17, "contraste": 1.18, "brilho": -0.03} (opcional; padrão = o do Ep. 01),
   "fundos": {
      "c1": {"clips": [{"video": "midia/a.mov", "de": 0.0, "ate": 1.8, "dur": 1.8},     # dur = tempo na cena
                       {"video": "midia/b.mov", "de": 0.0, "ate": 1.65, "dur": 1.7}]},   # (ate-de)/dur < 1 = câmera lenta
-     "c2": {"foto": "midia/foto.jpg", "pos": [0.5, 0.45]},                             # foto: zoom no HTML (data-zoom)
+     "c2": {"foto": "midia/foto.jpg", "pos": [0.5, 0.45]},                             # foto: zoom no HTML (data-zoom0/data-zoom)
+     # clipe com "suave": true → câmera lenta com mistura de quadros (sem trancos ao esticar muito)
      "c9": {"video": "x.mp4", "inicio": 0.0, "duracao": 4.0}                           # formato antigo (Ep. 01)
   }
 
@@ -53,7 +55,7 @@ def lufs(arquivo, filtro=None):
 def gerar_audio(ep, modo, destino, tmp):
     """Trilha (ou só impactos) normalizada a -14 LUFS com limitador (≤ -1 dBTP)."""
     d = ep["duracao"]
-    x = trilha.gerar(d, ep.get("cortes", []), ep.get("alertas", []), modo=modo, base_dir=BASE)
+    x = trilha.gerar(d, ep.get("cortes", []), ep.get("alertas", []), modo=modo, base_dir=BASE, extras=ep.get("impactos_extra", []))
     x = (x / max(float(np.abs(x).max()), 1e-9) * 0.5).astype(np.float32)        # sem clip ao gravar o bruto
     bruto = tmp / f"bruto-{modo}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", str(bruto)],
@@ -128,7 +130,9 @@ def preparar_fundos(pasta, ep):
             n = round(c["dur"] * FPS)
             fator = c["dur"] / (c["ate"] - c["de"])                       # > 1 = câmera lenta suave
             run(["ffmpeg", "-v", "error", "-y", "-i", str(pasta / c["video"]), "-an",
-                 "-vf", f"trim=start={c['de']}:end={c['ate']},setpts=(PTS-STARTPTS)*{fator:.5f},fps={FPS}," + _vf(trat, c.get("pos", (0.5, 0.5))),
+                 "-vf", f"trim=start={c['de']}:end={c['ate']},setpts=(PTS-STARTPTS)*{fator:.5f},"
+                 + (f"framerate=fps={FPS}:interp_start=0:interp_end=255:scene=100," if c.get("suave") else f"fps={FPS},")   # câmera lenta com mistura de quadros
+                 + _vf(trat, c.get("pos", (0.5, 0.5))),
                  "-frames:v", str(n), "-start_number", str(n0), "-q:v", "3", str(dest / "%04d.jpg")])
             # Garante a contagem exata (repete o último quadro se o clipe vier curto).
             feitos = sorted(dest.glob("*.jpg"))
