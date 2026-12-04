@@ -53,8 +53,9 @@ def lufs(arquivo, filtro=None):
 
 
 # ── Áudio ───────────────────────────────────────────────────────────────────
-def gerar_audio(ep, modo, destino, tmp):
+def gerar_audio(ep, modo, destino, tmp, limite=0.70):
     """Trilha (ou só impactos) normalizada a -14 LUFS com limitador (≤ -1 dBTP)."""
+    lim = LIMITADOR.replace("limit=0.70", f"limit={limite:.3f}")
     d = ep["duracao"]
     x = trilha.gerar(d, ep.get("cortes", []), ep.get("alertas", []), modo=modo, base_dir=BASE, extras=ep.get("impactos_extra", []), batida_de=ep.get("batida_inicio", 0.0))
     x = (x / max(float(np.abs(x).max()), 1e-9) * 0.5).astype(np.float32)        # sem clip ao gravar o bruto
@@ -63,11 +64,32 @@ def gerar_audio(ep, modo, destino, tmp):
                    input=x.tobytes(), check=True)
     ganho = LUFS - lufs(bruto)[0]
     for _ in range(5):
-        erro = LUFS - lufs(bruto, f"volume={ganho:.2f}dB,{LIMITADOR}")[0]
+        erro = LUFS - lufs(bruto, f"volume={ganho:.2f}dB,{lim}")[0]
         if abs(erro) <= 0.15:
             break
         ganho += erro
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(bruto), "-af", f"volume={ganho:.2f}dB,{LIMITADOR}", "-c:a", "pcm_s24le", str(destino)])
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(bruto), "-af", f"volume={ganho:.2f}dB,{lim}", "-c:a", "pcm_s24le", str(destino)])
+
+
+def mixar_saidas(ep, pasta, video, tmp):
+    """Gera o áudio de cada variante, junta ao vídeo (cópia, sem re-encode) e valida.
+    Se o true peak do AAC passar de -1 dBTP, baixa o teto do limitador e refaz (até 4 vezes)."""
+    nome, d = ep["nome"], ep["duracao"]
+    saidas = [("completa", pasta / f"{nome}.mp4")] + [("impactos", pasta / f"{nome}-so-impactos.mp4") for v in ep.get("variantes", []) if v == "so-impactos"]
+    print("Validação de áudio:")
+    for modo, saida in saidas:
+        wav, limite = tmp / f"audio-{modo}.wav", 0.70
+        for _ in range(5):
+            gerar_audio(ep, modo, wav, tmp, limite)
+            run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+                 *AUDIO_IOS, "-t", str(d), "-movflags", "+faststart", str(saida)])
+            tp = lufs(saida)[1]
+            if tp <= -1.0:
+                break
+            print(f"  {saida.name}: true peak {tp} dBTP > -1 → limitador {limite:.3f} → {limite * 0.9:.3f}")
+            limite *= 0.9
+        validar_audio(saida)
+    return saidas
 
 
 def validar_audio(mp4):
@@ -202,14 +224,7 @@ def final(pasta, ep):
     cap.wait()
     if cap.returncode or enc.returncode:
         raise SystemExit("Falha na captura/encode.")
-    saidas = [("completa", pasta / f"{nome}.mp4")] + [("impactos", pasta / f"{nome}-so-impactos.mp4") for v in ep.get("variantes", []) if v == "so-impactos"]
-    print("Validação de áudio:")
-    for modo, saida in saidas:
-        wav = tmp / f"audio-{modo}.wav"
-        gerar_audio(ep, modo, wav, tmp)
-        run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
-             *AUDIO_IOS, "-t", str(d), "-movflags", "+faststart", str(saida)])
-        validar_audio(saida)
+    saidas = mixar_saidas(ep, pasta, video, tmp)
     for p in tmp.iterdir():
         p.unlink()
     tmp.rmdir()
@@ -221,8 +236,18 @@ if __name__ == "__main__":
     ap.add_argument("episodio", type=Path)
     ap.add_argument("--previews", action="store_true")
     ap.add_argument("--final", action="store_true")
+    ap.add_argument("--audio", action="store_true", help="refaz só o áudio sobre o vídeo do MP4 final já renderizado")
     a = ap.parse_args()
     ep = json.loads((a.episodio / "episodio.json").read_text(encoding="utf-8"))
+    if a.audio:
+        tmp = a.episodio / ".tmp"; tmp.mkdir(exist_ok=True)
+        video = tmp / "video.mp4"
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(a.episodio / f"{ep['nome']}.mp4"), "-map", "0:v:0", "-c:v", "copy", str(video)])
+        mixar_saidas(ep, a.episodio, video, tmp)
+        for p in tmp.iterdir():
+            p.unlink()
+        tmp.rmdir()
+        raise SystemExit
     if a.previews or not a.final:
         previews(a.episodio, ep)
     if a.final:
