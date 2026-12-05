@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="c3.css">
+<style>
+  .scene { perspective-origin: 100px 200px; }
+  .rig { transform: rotateY(-10deg) rotateX(5deg); transform-origin: 72px 760px; }
+  .content { top: 140px; }
+  .h { font-size: 66px; margin-top: 30px; }
+  .t { font: 500 29px/1.28 "T"; color: var(--ow); }
+  .t b { font-weight: 600; font-family: "D"; font-weight: 700; }
+  .apoio { top: 1068px; }
+</style></head><body>
+  <div class="scene"><div class="rig" id="rig"></div></div>
+  <div class="content">
+    <div class="eyebrow">Triagem · Ponto de partida</div>
+    <h1 class="h">Antes de prescrever, eu preciso entender o seu ponto de partida.</h1>
+  </div>
+  <p class="apoio">Seu histórico, sua rotina e sua tolerância atual dão o norte de todo o planejamento.</p>
+  <div class="sig"><div class="rule"></div><div class="lab">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+  <script src="c3.js"></script>
+  <script>
+    const r = document.getElementById("rig");
+    const itens = [
+      ["01", "<b>Seu objetivo</b> e o que ele exige de você."],
+      ["02", "<b>Sua experiência</b> e histórico de treino."],
+      ["03", "<b>O tempo real</b> até o seu alvo."],
+      ["04", "<b>Quantos dias</b> você consegue treinar e recuperar de verdade."],
+    ];
+    // planos de fundo desfocados (profundidade de campo)
+    const g1 = box(r, { x: 640, y: 420, w: 380, h: 560, d: 40, cls: "k", z: -300 }); g1.classList.add("dof");
+    itens.forEach(([n, t], i) => box(r, { x: 72 + i * 40, y: 450 + i * 140, w: 700 - i * 16, h: 114, d: 22, cls: i % 2 ? "k" : "",
+      html: `<div class="in"><span class="num">${n}</span><span class="t">${t}</span></div>` }));
+    kin([[640,1000,0,0]], -14);
+  </script>
+</body></html>

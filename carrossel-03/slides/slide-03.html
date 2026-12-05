@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="c3.css">
+<style>
+  .scene { perspective-origin: 300px 300px; }
+  .rig { transform: rotateY(-14deg) rotateX(14deg); transform-origin: 520px 960px; }
+  .content { top: 140px; }
+  .h { font-size: 66px; margin-top: 30px; }
+  .p { margin-top: 30px; }
+  .marco .in { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 0 28px; }
+  .marco .num { font-size: 34px; min-width: 0; }
+  .marco .lbl { font-size: 20px; letter-spacing: 0.14em; }
+  svg.fluxo { position: absolute; left: 0; top: 0; z-index: 7; overflow: visible; }
+</style></head><body>
+  <div class="shadow" style="left:80px;top:990px;width:880px;height:150px"></div>
+  <div class="scene"><div class="rig" id="rig"></div></div>
+  <div class="content">
+    <div class="eyebrow">Planejamento individual</div>
+    <h1 class="h">O mesmo treino não serve para todo mundo.</h1>
+    <p class="p">Depois da avaliação, eu desenho o caminho até o seu objetivo: defino quais capacidades vêm primeiro, organizo <b>ciclos, volume e intensidade</b>, incluo o fortalecimento necessário e ajusto os estímulos conforme você responde.</p>
+  </div>
+  <div class="sig"><div class="rule"></div><div class="lab">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+  <script src="c3.js"></script>
+  <script>
+    const r = document.getElementById("rig");
+    const M = [["01", "AVALIAÇÃO", 80, 0, 120], ["02", "ESTÍMULOS", 370, 0, 200], ["03", "EVOLUÇÃO", 660, 0, 290]];
+    // plano-base (chão) e três marcos subindo em degrau
+    box(r, { x: 50, y: 1020, w: 880, h: 20, d: 280, cls: "k" });
+    M.forEach(([n, l, x, y, h], i) => {
+      const b = box(r, { x, y: 1020 - h, w: 260, h, d: 150, cls: i === 1 ? "k" : "",
+        html: `<div class="in"><span class="num">${n}</span><span class="lbl">${l}</span></div>` });
+      b.classList.add("marco");
+    });
+    kin([[100,700,220,0.3],[160,730,130,0.18]], -14);
+  </script>
+  <!-- linhas direcionais (filetes de luz) ligando os marcos -->
+  <svg class="fluxo" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#E8E9DF" stroke-width="2"/></marker></defs>
+    <path id="f1" fill="none" stroke="#E8E9DF" stroke-width="2" marker-end="url(#a)"/>
+    <path id="f2" fill="none" stroke="#E8E9DF" stroke-width="2" marker-end="url(#a)"/>
+    <path id="f0" fill="none" stroke="#E8E9DF" stroke-width="1" stroke-dasharray="3 9" opacity="0.6"/>
+  </svg>
+  <script>
+    // posiciona as setas a partir das caixas renderizadas (topo de cada marco)
+    const bs = [...document.querySelectorAll(".marco .fr")].map((e) => e.getBoundingClientRect());
+    const topo = (b, fx) => [b.left + b.width * fx, b.top - 26];
+    const seg = (a, b) => { const mx = (a[0] + b[0]) / 2, my = Math.min(a[1], b[1]) - 70; return `M${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}`; };
+    document.getElementById("f1").setAttribute("d", seg(topo(bs[0], 0.55), topo(bs[1], 0.35)));
+    document.getElementById("f2").setAttribute("d", seg(topo(bs[1], 0.6), topo(bs[2], 0.35)));
+    const e = topo(bs[2], 0.6); document.getElementById("f0").setAttribute("d", `M${e[0]} ${e[1]} L ${e[0] + 120} ${e[1] - 34}`);
+  </script>
+</body></html>

@@ -1,0 +1,74 @@
+/* Carrossel 03 — "Como eu planejo sua evolução". Estático 1080x1350 (4:5).
+   Paleta: oliva militar #202D11 (fundo), preto #0B0D0A, off-white #E8E9DF (100% dos textos).
+   Profundidade: planos em perspectiva + luz de recorte (rim light) + sombra em #0B0D0A + granulação fina. */
+@font-face { font-family: "D"; font-weight: 900; src: url("../../fonts/InterDisplay-Black.otf"); }
+@font-face { font-family: "D"; font-weight: 700; src: url("../../fonts/InterDisplay-Bold.otf"); }
+@font-face { font-family: "T"; font-weight: 500; src: url("../../fonts/Inter-Medium.otf"); }
+@font-face { font-family: "T"; font-weight: 600; src: url("../../fonts/Inter-SemiBold.otf"); }
+
+:root {
+  --ol: #202D11; --bk: #0B0D0A; --ow: #E8E9DF;
+  --ol-l: #2B3A18;           /* face iluminada do oliva (variação sutil) */
+  --ol-d: #161F0C;           /* face em sombra */
+  --rim: rgba(232, 233, 223, 0.85);
+  --rim-s: rgba(232, 233, 223, 0.28);
+  --m: 72px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--ol); }
+body { position: relative; color: var(--ow); font-family: "T", sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Luz-chave direcional localizada (não é degradê de tela cheia) + sombra de canto */
+.key { position: absolute; width: 1300px; height: 1300px; left: -420px; top: -520px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(232,233,223,0.075), rgba(232,233,223,0) 72%); }
+.fall { position: absolute; width: 1200px; height: 1200px; right: -520px; bottom: -560px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(11,13,10,0.75), rgba(11,13,10,0) 70%); }
+
+/* Granulação fina (feTurbulence com semente fixa) */
+.grain { position: absolute; inset: 0; width: 1080px; height: 1350px; opacity: 0.10; mix-blend-mode: overlay; pointer-events: none; z-index: 50; }
+
+/* Linhas cinéticas: filetes paralelos, direção → próximo slide */
+.kin { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; overflow: hidden; z-index: 1; }
+.kin i { position: absolute; height: 1.5px; background: var(--ow); transform-origin: 0 50%; }
+
+/* Palco 3D */
+.stage { position: absolute; perspective: 1600px; z-index: 2; }
+.slab { position: absolute; background: linear-gradient(135deg, var(--ol-l) 0%, var(--ol) 55%, var(--ol-d) 100%);
+  border-top: 1.5px solid var(--rim); border-left: 1.5px solid var(--rim-s);
+  box-shadow: 8px 8px 0 var(--ol-d), 16px 16px 0 var(--bk), 0 60px 90px rgba(11,13,10,0.65); }
+.slab.dark { background: linear-gradient(135deg, #141A0E 0%, var(--bk) 70%); box-shadow: 8px 8px 0 #050604, 0 60px 90px rgba(11,13,10,0.7); }
+.dof { filter: blur(2.2px); opacity: 0.85; }
+
+/* Tipografia — hierarquia por peso e tamanho, sempre #E8E9DF */
+.content { position: absolute; left: var(--m); right: var(--m); z-index: 10; }
+.eyebrow { display: flex; align-items: center; gap: 16px; font: 600 22px/1 "T"; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ow); }
+.eyebrow::before { content: ""; width: 44px; height: 2px; background: var(--ow); }
+.h { font: 900 72px/1.02 "D"; letter-spacing: -0.02em; color: var(--ow); }
+.p { font: 500 31px/1.42 "T"; color: var(--ow); }
+.p b { font-weight: 600; }
+
+/* Rodapé discreto — canto inferior esquerdo, sobre linha fina */
+.sig { position: absolute; left: var(--m); bottom: 72px; z-index: 10; }
+.sig .rule { width: 360px; height: 1px; background: var(--ow); opacity: 0.55; margin-bottom: 14px; }
+.sig .lab { font: 600 17px/1 "T"; letter-spacing: 0.26em; color: var(--ow); }
+
+/* Volumes 3D (caixas com face, topo e lateral) — montados por box() em c3.js */
+.scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; perspective: 1500px; z-index: 2; }
+.rig { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-style: preserve-3d; }
+.box { position: absolute; transform-style: preserve-3d; }
+.box > i { position: absolute; display: block; }
+.box .fr { inset: 0; background: linear-gradient(160deg, #2E3E1A 0%, var(--ol) 45%, #182209 100%);
+  border-top: 2px solid rgba(232,233,223,0.9); border-left: 1px solid rgba(232,233,223,0.35); }
+.box .tp { left: 0; top: 0; width: 100%; transform-origin: 50% 0; transform: rotateX(-90deg);
+  background: linear-gradient(180deg, #3A4B24 0%, #2A3818 100%); border-top: 1px solid rgba(232,233,223,0.55); }
+.box .sd { left: 0; top: 0; height: 100%; transform-origin: 0 50%; transform: rotateY(90deg);
+  background: linear-gradient(90deg, #121A08 0%, var(--bk) 100%); border-top: 1px solid rgba(232,233,223,0.25); }
+.box.k .fr { background: linear-gradient(160deg, #1A2010 0%, var(--bk) 60%); border-top-color: rgba(232,233,223,0.7); }
+.box.k .tp { background: linear-gradient(180deg, #252F17 0%, #141A0C 100%); }
+.shadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,13,10,0.8), rgba(11,13,10,0)); z-index: 1; }
+
+/* Painéis de texto em perspectiva (conteúdo dentro da face frontal) */
+.box .in { position: absolute; inset: 0; display: flex; align-items: center; gap: 30px; padding: 0 40px; transform: translateZ(1px); }
+.num { font: 900 46px/1 "D"; letter-spacing: -0.01em; color: var(--ow); min-width: 70px; }
+.lbl { font: 600 22px/1 "T"; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ow); }
+.apoio { position: absolute; left: var(--m); width: 820px; z-index: 10; font: 500 26px/1.4 "T"; color: var(--ow); padding-left: 24px; border-left: 2px solid var(--ow); }
