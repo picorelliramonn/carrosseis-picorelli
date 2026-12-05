@@ -1,6 +1,6 @@
 ---
 name: reels-copy
-description: Gera a legenda (legenda.txt) dos Reels da Picorelli Assessoria Esportiva com tom de voz direto de treinador — 2 opções (completa e curta), CTA para marcar a equipe e lembrete de Collab com @rtxsportsbr. Use ao finalizar um episódio da série PROVA DOS GUERREIROS ou quando o usuário pedir legenda/copy para Instagram.
+description: Gera exclusivamente a legenda do post no Instagram (legenda.txt) dos Reels da Picorelli Assessoria Esportiva, com tom de voz direto de treinador — 2 opções (completa e curta), CTA de comentários/marcar a equipe e lembrete de Collab com @rtxsportsbr. Use ao finalizar um episódio da série PROVA DOS GUERREIROS ou quando o usuário pedir legenda/copy para Instagram. Não escreve a abertura em tela do vídeo (gancho dos 3 primeiros segundos, frame 1) — isso é da skill ganchos-corrida-hibrido.
 ---
 
 # Copy de Reels — voz de treinador
