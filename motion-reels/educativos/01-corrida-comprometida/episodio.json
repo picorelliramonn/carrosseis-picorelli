@@ -1,0 +1,91 @@
+{
+  "nome": "01-corrida-comprometida",
+  "titulo": "Educativo 01 — C1 Corrida comprometida (técnica dos primeiros 300 m)",
+  "duracao": 26.0,
+  "cortes": [
+    0,
+    3.0,
+    6.0,
+    9.5,
+    16.0,
+    21.5
+  ],
+  "alertas": [
+    22.0
+  ],
+  "variantes": [
+    "so-impactos"
+  ],
+  "previews": [
+    0.0,
+    2.6,
+    5.6,
+    9.1,
+    15.6,
+    21.1,
+    23.0,
+    25.6
+  ],
+  "tratamento": {
+    "saturacao": 0.17,
+    "contraste": 1.18,
+    "brilho": -0.03
+  },
+  "fundos": {
+    "c1": {
+      "clips": [
+        {
+          "video": "../../prova-dos-guerreiros/ep04-prova-04/midia/burpee-8279.mov",
+          "de": 0.0,
+          "ate": 3.0,
+          "dur": 3.0
+        }
+      ]
+    },
+    "c2": {
+      "clips": [
+        {
+          "video": "../../prova-dos-guerreiros/ep03-prova-03/midia/cansado.mp4",
+          "de": 0.0,
+          "ate": 1.4,
+          "dur": 3.0,
+          "suave": true,
+          "pos": [
+            0.5,
+            0.35
+          ]
+        }
+      ]
+    },
+    "c5": {
+      "clips": [
+        {
+          "video": "../../prova-dos-guerreiros/ep02-prova-02/midia/corrida-galao.mov",
+          "de": 9.0,
+          "ate": 11.8,
+          "dur": 5.5,
+          "suave": true,
+          "pos": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    "c6": {
+      "clips": [
+        {
+          "video": "../../prova-dos-guerreiros/ep04-prova-04/midia/burpee-8279.mov",
+          "de": 1.3,
+          "ate": 5.8,
+          "dur": 4.5
+        }
+      ]
+    }
+  },
+  "pos": {
+    "pelicula_auto": true,
+    "grao": 5,
+    "vinheta": true
+  }
+}

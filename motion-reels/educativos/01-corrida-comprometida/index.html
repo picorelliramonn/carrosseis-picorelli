@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Educativo 01 · Corrida comprometida</title>
+<link rel="stylesheet" href="../../prova-dos-guerreiros/_base/serie.css">
+<link rel="stylesheet" href="../../prova-dos-guerreiros/_base/efeitos.css">
+<style>
+  .tag { top: 300px; }
+  .titulo { top: 360px; font-size: 104px; }
+  .sub2 { display: flex; align-items: center; gap: 14px; font: 700 30px/1 "InterDisplay", sans-serif; letter-spacing: 0.14em; color: var(--fg); text-transform: uppercase; }
+  .sub2 i { display: block; width: 12px; height: 12px; background: var(--ill); }
+  .lista { display: grid; gap: 20px; }
+  .item { font-size: 36px; align-items: center; }
+  .item .n { min-width: 48px; }
+  .fonte { font: 500 22px/1.35 "InterText", sans-serif; letter-spacing: 0.04em; color: var(--tag); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* c1 — gancho */
+  #c1 .titulo { top: 360px; font-size: 112px; }
+
+  /* c2 — causa 1: fisiologia */
+  #c2 .titulo { top: 360px; }
+  #c2 #card { top: 760px; }
+
+  /* c3 — causa 2: mecânica */
+  #c3 .titulo { top: 360px; }
+  #c3 #mec { top: 640px; }
+  #c3 .fonte { top: 1400px; }
+
+  /* c4 — técnica dos primeiros 300 m */
+  #c4 .titulo { top: 360px; }
+  #c4 .lista { top: 640px; }
+  #c4 #pista { top: 1190px; }
+
+  /* c5 — sessão de treino */
+  #c5 .titulo { top: 360px; }
+  #c5 .lista { top: 640px; }
+  #c5 #voltas { top: 940px; }
+
+  /* c6 — regra + CTA (rima com o gancho) */
+  #c6 .sub2 { top: 300px; }
+  #c6 .titulo { top: 370px; }
+  #c6 #mais10 { top: 830px; }
+  #c6 .cta { top: 1240px; display: flex; align-items: center; gap: 22px; font: 700 40px/1.15 "InterDisplay", sans-serif; letter-spacing: 0.02em; text-transform: uppercase; color: var(--fg); }
+  #c6 .cta svg { position: relative; flex: none; }
+</style>
+</head>
+<body>
+
+  <!-- 1 · 0,0–3,0s · GANCHO (Cat. 3 · modelo 3.2 adaptado) — burpee com galão, quadro 0 já legível -->
+  <section class="cena" id="c1" data-fundo="c1" data-veil="0.76" data-veil-topo data-sem-rodape>
+    <div class="tag txt"><i></i><span>HYROX · Depois da estação</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Os primeiros</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">300 m</span></span></span>
+      <span class="line">são os piores.</span>
+    </h1>
+  </section>
+
+  <!-- 2 · 3,0–6,0s · CAUSA 1 — você larga no limite (atleta exausto, câmera lenta) -->
+  <section class="cena" id="c2" data-fundo="c2" data-veil="0.80" data-veil-topo data-sem-rodape>
+    <div class="tag txt"><i></i><span>Por quê</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Você larga</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">no limite.</span></span></span>
+    </h1>
+    <svg id="card" width="888" height="420" viewBox="0 0 888 420">
+      <text class="lab" x="0" y="26">LACTATO APÓS AS ESTAÇÕES (MEDIANA)</text>
+      <line class="t2 m" x1="0" y1="56" x2="860" y2="56"/>
+      <text id="lac" class="big num" x="0" y="232" style="font-size:180px">0,0</text>
+      <text id="lacU" class="lab w" x="0" y="232">MMOL/L</text>
+      <rect x="0" y="282" width="860" height="10" fill="rgba(255,255,255,0.12)"/>
+      <rect id="lacBar" x="0" y="282" width="0" height="10" fill="#73874D"/>
+      <text class="lab" x="0" y="336">FC MÁX. MEDIANA NAS ESTAÇÕES · 185 BPM</text>
+      <text class="lab" x="0" y="380" style="font-size:19px;letter-spacing:0.08em">SIMULAÇÃO DE HYROX · BRANDT ET AL., 2025</text>
+    </svg>
+  </section>
+
+  <!-- 3 · 6,0–9,5s · CAUSA 2 — a mecânica muda (fundo tático escuro, SVG) -->
+  <section class="cena" id="c3" data-sem-rodape>
+    <div class="tag txt"><i></i><span>E a mecânica</span></div>
+    <h1 class="titulo txt">
+      <span class="line">A passada</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">encurta.</span></span></span>
+    </h1>
+    <svg id="mec" width="888" height="700" viewBox="0 0 888 700">
+      <!-- tronco: referência vertical × tronco que inclina -->
+      <text class="lab" x="0" y="26">TRONCO</text>
+      <line class="t2 m" x1="150" y1="70" x2="150" y2="330" stroke-dasharray="6 10"/>
+      <line id="tronco" class="t2" x1="150" y1="330" x2="150" y2="70" style="stroke-width:5"/>
+      <circle cx="150" cy="330" r="9" fill="#73874D"/>
+      <path id="arco" class="t2 o" d="" style="stroke-width:3"/>
+      <text id="incl" class="lab w" x="230" y="200">INCLINA À FRENTE</text>
+      <!-- passada: distância entre apoios encurta -->
+      <text class="lab" x="0" y="420">PASSADA</text>
+      <line class="t2 m" x1="0" y1="500" x2="860" y2="500"/>
+      <rect id="pe1" x="40" y="478" width="44" height="22" fill="#F5F5F5"/>
+      <rect x="560" y="478" width="44" height="22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="5 6"/>
+      <text class="lab" x="582" y="460" text-anchor="middle" style="font-size:18px">FRESCO</text>
+      <rect id="pe2" x="560" y="478" width="44" height="22" fill="#73874D"/>
+      <line id="reg" class="t2" x1="62" y1="540" x2="582" y2="540" style="stroke-width:2"/>
+      <!-- custo -->
+      <text class="lab" x="0" y="620">CUSTO DA CORRIDA</text>
+      <text id="custo" class="big num" x="860" y="640" text-anchor="end" style="font-size:96px">+0,0%</text>
+    </svg>
+    <p class="fonte txt">Até +11,6% após esforço prévio (Millet &amp; Vleck, 2000 · triatlo).</p>
+  </section>
+
+  <!-- 4 · 9,5–16,0s · SOLUÇÃO — técnica dos primeiros 300 m (fundo tático escuro) -->
+  <section class="cena" id="c4">
+    <div class="tag txt"><i></i><span>Como corrigir</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Os primeiros</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">300 m:</span></span></span>
+    </h1>
+    <div class="lista">
+      <div class="item txt"><span class="n">01</span><span class="t"><b>Ereto</b> antes do 1º passo.</span></div>
+      <div class="item txt"><span class="n">02</span><span class="t"><b>Passos curtos</b> nos 100 m iniciais.</span></div>
+      <div class="item txt"><span class="n">03</span><span class="t"><b>Expira forte</b> 2–3 vezes na saída.</span></div>
+      <div class="item txt"><span class="n">04</span><span class="t"><b>No pace aos 300 m</b>, não aos 50.</span></div>
+    </div>
+    <svg id="pista" width="888" height="180" viewBox="0 0 888 180">
+      <line class="t2 m" x1="0" y1="60" x2="860" y2="60"/>
+      <line id="pfill" x1="0" y1="60" x2="0" y2="60" stroke="#73874D" stroke-width="6"/>
+      <g id="pmarks"></g>
+      <circle id="pdot" cx="0" cy="60" r="13" fill="#F5F5F5"/>
+    </svg>
+  </section>
+
+  <!-- 5 · 16,0–21,5s · TREINO — 6 voltas estação + 400 m (corrida com galão) -->
+  <section class="cena" id="c5" data-fundo="c5" data-veil="0.80" data-veil-topo data-sem-rodape>
+    <div class="tag txt"><i></i><span>Treino · 1× por semana</span></div>
+    <h1 class="titulo txt">
+      <span class="line">Treine a</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">transição.</span></span></span>
+    </h1>
+    <div class="lista">
+      <div class="item txt"><span class="n">01</span><span class="t"><b>6 voltas:</b> estação curta e forte<br>+ 400 m no pace de prova.</span></div>
+      <div class="item txt"><span class="n">02</span><span class="t">Pausa: <b>2–3 min caminhando.</b></span></div>
+    </div>
+    <svg id="voltas" width="888" height="300" viewBox="0 0 888 300">
+      <g id="vrows"></g>
+      <rect x="0" y="274" width="18" height="18" fill="#73874D"/>
+      <text class="lab" x="32" y="290">ESTAÇÃO</text>
+      <line x1="220" y1="283" x2="262" y2="283" stroke="#F5F5F5" stroke-width="4"/>
+      <text class="lab" x="276" y="290">400 M · PACE DE PROVA</text>
+    </svg>
+  </section>
+
+  <!-- 6 · 21,5–26,0s · REGRA + CTA DE SALVAR (rima com o gancho: mesmo burpee) -->
+  <section class="cena" id="c6" data-fundo="c6" data-veil="0.78" data-veil-topo>
+    <div class="sub2 txt"><i></i>Regra da sessão</div>
+    <h1 class="titulo txt">
+      <span class="line">Corte a</span>
+      <span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">estação,</span></span></span>
+      <span class="line">não a corrida.</span>
+    </h1>
+    <svg id="mais10" width="888" height="150" viewBox="0 0 888 150">
+      <g id="m10">
+        <rect x="0" y="20" width="560" height="96" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <text class="big num" x="28" y="92" style="font-size:52px">+10 S</text>
+        <text class="lab w" x="200" y="66">FORA DO PACE NA VOLTA?</text>
+        <text class="lab" x="200" y="98">MENOS ESTAÇÃO NA PRÓXIMA.</text>
+      </g>
+    </svg>
+    <div class="cta txt">
+      <svg width="40" height="52" viewBox="0 0 40 52"><path class="t2" d="M4 3 H36 V48 L20 36 L4 48 Z" style="stroke-width:3"/></svg>
+      <span>Salve para o<br>próximo treino.</span>
+    </div>
+  </section>
+
+<script src=".frames-video/veil.js"></script>
+<script src="../../prova-dos-guerreiros/_base/engine.js"></script>
+<script src="../../prova-dos-guerreiros/_base/serie.js"></script>
+<script src="../../prova-dos-guerreiros/_base/efeitos.js"></script>
+<script>
+  const { E, B, f, $, $$, mk, cena, titulo, faixa, cascata, surge } = Serie;
+  const virg = (x, d = 1) => x.toFixed(d).replace(".", ",");
+
+  // Tags decodificam (0,25s) e as linhas do título revelam na batida (clipReveal + faixa).
+  function efeitos(el, lt, t0 = 0) {
+    $$(".tag span, .sub2", el).forEach((n) => Efeitos.telemetryDecode(n, lt, 0, 0.25));
+    $$(".titulo .line", el).forEach((n, i) => Efeitos.clipReveal(n, lt, t0 + i * B - 0.02, 0.32));
+  }
+
+  // ── c1: gancho legível no quadro 0; a faixa cresce até 0,25s e pisa na batida de 0,5s ──
+  cena("#c1", 0, 3.0, (lt, el) => {
+    el.style.transform = ""; el.style.opacity = "1";          // sem entrada elástica: o quadro 0 já é o gancho
+    $$(".titulo .line", el).forEach((n, i) => {
+      const k = E.kick(lt, 0.5 + i * B, 0.7, -14, 0.03);       // cada linha "pisa" numa batida (0,5 · 1,0 · 1,5)
+      n.style.transform = `translate(0px, ${f(k.y)}px) scale(${f(k.sx, 5)}, ${f(k.sy, 5)})`;
+    });
+    faixa($(".hl", el), lt, 0);                                // faixa já presente no quadro 0
+  });
+
+  // ── c2: lactato conta até 8,5 e trava na batida ──
+  cena("#c2", 3.0, 6.0, (lt, el) => {
+    efeitos(el, lt);
+    el._punch = Efeitos.zoomPunch(lt);
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0);
+    surge($("#card"), lt, 0.9);
+    const u = E.ease.outCubic(E.prog(lt, 1.0, 1.0));             // trava em 2,0s (batida)
+    $("#lac").textContent = virg(8.5 * u);
+    const w = $("#lac").getComputedTextLength();
+    $("#lacU").setAttribute("x", f(w + 24));
+    $("#lacBar").setAttribute("width", f(860 * (8.5 / 12) * u));
+    const k = E.kick(lt, 2.0, 0.4, -6, 0.05);
+    $("#lac").setAttribute("transform", `translate(0 ${f(k.y)})`);
+  });
+
+  // ── c3: tronco inclina 14°, passada encurta, custo sobe até 11,6% ──
+  const ARC_R = 120;
+  cena("#c3", 6.0, 9.5, (lt, el) => {
+    efeitos(el, lt);
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0);
+    surge($("#mec"), lt, 0.5);
+    surge($(".fonte", el), lt, 1.5);
+    const u = E.ease.inOutCubic(E.prog(lt, 1.0, 1.0));            // movimento entre as batidas 1,0 e 2,0
+    const a = (14 * u) * Math.PI / 180;
+    $("#tronco").setAttribute("x2", f(150 + 260 * Math.sin(a)));
+    $("#tronco").setAttribute("y2", f(330 - 260 * Math.cos(a)));
+    $("#arco").setAttribute("d", u > 0.01 ? `M150 ${330 - ARC_R} A ${ARC_R} ${ARC_R} 0 0 1 ${f(150 + ARC_R * Math.sin(a))} ${f(330 - ARC_R * Math.cos(a))}` : "");
+    const x2 = 560 - 260 * u;                                     // apoio seguinte chega mais perto
+    $("#pe2").setAttribute("x", f(x2));
+    $("#reg").setAttribute("x2", f(x2 + 22));
+    const c = E.ease.outCubic(E.prog(lt, 1.5, 1.0));             // custo trava em 2,5s
+    $("#custo").textContent = `+${virg(11.6 * c)}%`;
+    const k = E.kick(lt, 2.5, 0.4, -6, 0.05);
+    $("#custo").setAttribute("transform", `translate(0 ${f(k.y)})`);
+  });
+
+  // ── c4: 4 itens em cascata (1 por 2 batidas) e o ponto percorre 0 → 300 m ──
+  [[0, "0"], [100, "100 M"], [300, "300 M"]].forEach(([m, l]) => {
+    const x = 860 * m / 300;
+    mk($("#pmarks"), "line", { class: "t2", x1: x, x2: x, y1: 40, y2: 80 });
+    const tx = mk($("#pmarks"), "text", { class: "lab w", x, y: 130, "text-anchor": m === 0 ? "start" : m === 300 ? "end" : "middle" });
+    tx.textContent = l;
+  });
+  cena("#c4", 9.5, 16.0, (lt, el) => {
+    efeitos(el, lt);
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0);
+    cascata($$(".lista .item", el), lt, 1.0, 2 * B);
+    surge($("#pista"), lt, 1.0);
+    const u = E.ease.inOutSine(E.prog(lt, 1.5, 3.5));             // chega aos 300 m em 5,0s
+    $("#pdot").setAttribute("cx", f(860 * u));
+    $("#pfill").setAttribute("x2", f(860 * u));
+    $("#pdot").setAttribute("fill", u >= 1 ? "#73874D" : "#F5F5F5");
+    const k = E.kick(lt, 5.0, 0.4, -8, 0.06);
+    $("#pdot").setAttribute("transform", `translate(0 ${f(k.y)})`);
+  });
+
+  // ── c5: 6 voltas acendem nas batidas ──
+  const VR = Array.from({ length: 6 }, (_, i) => {
+    const y = 20 + i * 38, g = mk($("#vrows"), "g");
+    const st = mk(g, "rect", { x: 0, y, width: 22, height: 22, fill: "#73874D" });
+    mk(g, "line", { x1: 40, x2: 520, y1: y + 11, y2: y + 11, stroke: "rgba(255,255,255,0.18)", "stroke-width": 4 });
+    const ln = mk(g, "line", { x1: 40, x2: 40, y1: y + 11, y2: y + 11, stroke: "#F5F5F5", "stroke-width": 4 });
+    const tx = mk(g, "text", { class: "lab", x: 560, y: y + 19 }); tx.textContent = `VOLTA ${i + 1}`;
+    return { g, st, ln, tx };
+  });
+  cena("#c5", 16.0, 21.5, (lt, el) => {
+    efeitos(el, lt);
+    el._punch = Efeitos.zoomPunch(lt);
+    surge($(".tag", el), lt, 0);
+    titulo(el, lt, 0);
+    cascata($$(".lista .item", el), lt, 1.0, 2 * B);
+    VR.forEach((r, i) => {
+      const t0 = 2.0 + i * B;                                     // uma volta por batida: 2,0 → 4,5s
+      r.g.style.opacity = f(0.25 + 0.75 * E.clamp((lt - t0 + 0.06) / 0.1), 4);
+      r.st.setAttribute("transform", `scale(1 ${f(1 + 0.25 * E.bump(lt, t0 - 0.05, 0.2), 4)})`);
+      r.ln.setAttribute("x2", f(40 + 480 * E.ease.outCubic(E.prog(lt, t0 + 0.05, 0.4))));
+      r.tx.style.fill = lt >= t0 + 0.4 ? "#F5F5F5" : "#9A9D96";
+    });
+  });
+
+  // ── c6: regra, alerta +10 s (único microShake do vídeo) e CTA de salvar ──
+  cena("#c6", 21.5, 26.0, (lt, el) => {
+    efeitos(el, lt);
+    el._punch = Efeitos.zoomPunch(lt);
+    surge($(".sub2", el), lt, 0);
+    titulo(el, lt, 0);
+    surge($("#mais10"), lt, 0.5);
+    const [dx, dy] = Efeitos.microShake(lt, 0.5, 0.12, 2.5);
+    $("#m10").setAttribute("transform", `translate(${f(dx)} ${f(dy)})`);
+    surge($(".cta", el), lt, 2.0);
+  });
+
+  Serie.boot();
+  // Educativo próprio da assessoria: assinatura só da Picorelli (a série usa RTX SPORTS | PICORELLI).
+  $(".rodape .label").textContent = "PICORELLI ASSESSORIA ESPORTIVA";
+</script>
+</body>
+</html>
