@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TRT13 2026 · Slide 04 — Elas no pódio</title>
+<link rel="stylesheet" href="trt.css">
+<style>
+  .title { top: 166px; font-size: 92px; }
+  .pn { width: 296px; }
+  .pn .ph { width: 296px; height: 540px; }
+  .nm { margin-top: 20px; font: 900 28px/1.04 "InterDisplay", sans-serif; letter-spacing: -0.005em; text-transform: uppercase; }
+  .ps { margin-top: 12px; font: 600 16px/1 "InterText", sans-serif; letter-spacing: 0.16em; color: var(--fg2); }
+  .t { display: block; margin-top: 12px; font: 900 52px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; }
+  .r { display: block; margin-top: 8px; font: 600 20px/1 "InterText", sans-serif; letter-spacing: 0.08em; color: var(--fg2); }
+</style>
+</head>
+<body>
+  <p class="kicker"><span class="tick"></span>Pódios no geral · Feminino</p>
+  <h1 class="title"><span class="line">Elas no <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">pódio.</span></span></span></h1>
+
+  <div class="pn nomap" id="p1" style="left:72px;top:292px">
+    <div class="ph card"><img src="../midia/giulliany.jpg" alt="" style="object-position:50% 50%;transform-origin:40% 50%"></div>
+    <div class="nm">Giulliany<br>Seixas</div>
+    <div class="ps"><span>3ª GERAL 5 KM</span></div>
+    <span class="t num">22:09</span><span class="r num">4:26/km</span>
+  </div>
+  <div class="pn nomap" id="p2" style="left:392px;top:322px">
+    <div class="ph card"><img src="../midia/biannca.jpg" alt="" style="object-position:50% 50%;transform-origin:48% 52%"></div>
+    <div class="nm">Biannca<br>Nascimento</div>
+    <div class="ps"><span>4ª GERAL 10 KM</span></div>
+    <span class="t num">51:09</span><span class="r num">5:07/km</span>
+  </div>
+  <div class="pn nomap" id="p3" style="left:712px;top:352px">
+    <div class="ph card"><img src="../midia/adriana.jpg" alt="" style="object-position:50% 50%;transform-origin:52% 46%"></div>
+    <div class="nm">Adriana<br>Nascimento</div>
+    <div class="ps"><span>5ª GERAL 5 KM</span></div>
+    <span class="t num">22:39</span><span class="r num">4:32/km</span>
+  </div>
+
+<script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="trt.js"></script>
+<script>
+  const { E, f, $, $$ } = TRT;
+  TRT.fundo({ grade: 0.09 });
+  TRT.base({ geo: false });
+  const DUR = 6.0, Z0 = 1.32;
+  TRT.boot((t) => {
+    TRT.revela($(".kicker"), t, 0, 0.3);
+    TRT.titulo(t, 0.1);
+    ["#p1", "#p2", "#p3"].forEach((s, i) => {
+      const p = $(s), t0 = 0.55 + i * 0.4;
+      TRT.revela($(".ph", p), t, t0, 0.36);
+      TRT.zoom($("img", p), t, DUR, Z0, Z0 * 1.05);
+      TRT.revela($(".nm", p), t, t0 + 0.28, 0.3);
+      $$(".ps span, .t, .r", p).forEach((n) => { n.style.opacity = t >= t0 + 0.4 ? 1 : 0; Efeitos.telemetryDecode(n, t, t0 + 0.4, 0.25); });
+    });
+  }, DUR);
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* Carrossel TRT13 2026 — tokens clonados do carrossel "Picorelli Runners" (slides/slide-01.html + slides/base.css).
+   Diferença pedida para este carrossel: texto principal off-white #E8E9DF. */
+@font-face { font-family: "InterDisplay"; font-weight: 900; src: url("../../../fonts/InterDisplay-Black.otf") format("opentype"); }
+@font-face { font-family: "InterDisplay"; font-weight: 700; src: url("../../../fonts/InterDisplay-Bold.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 500; src: url("../../../fonts/Inter-Medium.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 600; src: url("../../../fonts/Inter-SemiBold.otf") format("opentype"); }
+
+:root {
+  --bg: #0B0B0C;
+  --fg: #E8E9DF;      /* off-white */
+  --fg2: #B8BBC2;     /* secundário */
+  --olive: #4F5E34;   /* tarja com hastes */
+  --ill: #73874D;     /* detalhes de ilustração SVG */
+  --line: rgba(184, 187, 194, 0.28);
+  --safe: 72px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); }
+body { position: relative; color: var(--fg); -webkit-font-smoothing: antialiased; font-family: "InterText", sans-serif; }
+body > * { position: absolute; }
+svg { overflow: visible; }
+
+/* Eyebrow com travessão (canto superior direito livre) */
+.kicker { left: var(--safe); top: 112px; max-width: 800px; font: 600 22px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--fg2); text-transform: uppercase; }
+.kicker .tick { display: inline-block; width: 36px; height: 2px; background: var(--fg2); vertical-align: middle; margin-right: 16px; transform: translateY(-3px); }
+
+/* Título display ultra-bold */
+.title { left: var(--safe); top: 168px; font: 900 112px/1.0 "InterDisplay", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; color: var(--fg); }
+.line { display: block; transform-origin: 0% 100%; white-space: nowrap; }
+.line + .line { margin-top: 6px; }
+.line.hll { margin-top: 0.16em; }
+
+/* Tarja verde-oliva com hastes verticais (padding superior generoso para acentos) */
+.hl { position: relative; display: inline-block; padding: 0 0.19em; }
+.hl .word { position: relative; z-index: 2; color: var(--fg); }
+.hl .band { position: absolute; left: 12px; right: 12px; top: -0.06em; bottom: -0.015em; background: var(--olive); transform-origin: 0% 50%; z-index: 1; }
+.hl .haste { position: absolute; width: 5px; top: -0.17em; bottom: -0.125em; background: var(--olive); z-index: 1; }
+.hl .haste.l { left: 0; } .hl .haste.r { right: 0; }
+
+/* Texto de apoio */
+.p { left: var(--safe); font: 500 36px/1.32 "InterText", sans-serif; color: var(--fg2); letter-spacing: -0.005em; }
+.p b { font-weight: 600; color: var(--fg); }
+.cap { font: 600 20px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--fg2); text-transform: uppercase; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Card tático: borda fina + marcas de canto */
+.card { border: 1px solid var(--line); }
+.card .cm { position: absolute; width: 16px; height: 16px; border: 0 solid var(--fg); }
+.card .cm.tl { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; }
+.card .cm.tr { right: -1px; top: -1px; border-right-width: 2px; border-top-width: 2px; }
+.card .cm.bl { left: -1px; bottom: -1px; border-left-width: 2px; border-bottom-width: 2px; }
+.card .cm.br { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
+
+/* SVG: traço fino off-white, detalhes oliva */
+.s { fill: none; stroke: var(--fg); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.s.dim { stroke: rgba(184, 187, 194, 0.35); }
+.s.acc { stroke: var(--ill); }
+.lab { font: 600 18px "InterText", sans-serif; letter-spacing: 0.18em; fill: var(--fg2); }
+.lab.w { fill: var(--fg); }
+
+/* Linha de coordenadas + rodapé fixo (canto inferior esquerdo) */
+.geo { left: var(--safe); top: 1196px; font: 600 17px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--fg2); opacity: 0.85; }
+.footer { left: var(--safe); bottom: var(--safe); }
+.footer .rule { position: relative; width: 420px; height: 1px; background: rgba(184, 187, 194, 0.45); margin-bottom: 18px; overflow: hidden; }
+.footer .rule i { position: absolute; top: 0; left: 0; width: 72px; height: 1px; background: var(--fg); opacity: 0; }
+.footer .label { font: 600 20px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--fg2); }
+
+/* Foto de fundo: cor natural com leve contraste editorial + degradês #0B0B0C localizados nas áreas de texto */
+.fundo { left: 0; top: 0; width: 1080px; height: 1350px; overflow: hidden; }
+.fundo img, .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.08) saturate(1.02) brightness(0.96); }
+.fundo .grad { position: absolute; left: 0; width: 1080px; }
+.ret { left: 0; top: 0; }
+
+/* Fotos dos atletas (cards) */
+.ph { position: relative; overflow: hidden; }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TRT13 2026 · Slide 03 — Tempo de pódio</title>
+<link rel="stylesheet" href="trt.css">
+<style>
+  .title { top: 166px; font-size: 92px; }
+  .pc { top: 300px; width: 450px; }
+  .pc .ph { width: 450px; height: 500px; }
+  .nm { margin-top: 22px; font: 900 34px/1 "InterDisplay", sans-serif; letter-spacing: -0.005em; text-transform: uppercase; }
+  .ps { margin-top: 14px; font: 600 18px/1 "InterText", sans-serif; letter-spacing: 0.18em; color: var(--fg2); }
+  .tm { margin-top: 14px; display: flex; align-items: baseline; gap: 16px; }
+  .tm .t { font: 900 64px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; }
+  .tm .r { font: 600 22px/1 "InterText", sans-serif; letter-spacing: 0.08em; color: var(--fg2); }
+  /* Faixa tática inferior (tarja #4F5E34 com hastes) */
+  #cirio { left: 72px; top: 1016px; width: 936px; height: 128px; }
+  #cirio .band { position: absolute; left: 12px; right: 12px; top: 0; bottom: 0; background: var(--olive); transform-origin: 0% 50%; }
+  #cirio .haste { position: absolute; width: 5px; top: -12px; bottom: -12px; background: var(--olive); }
+  #cirio .haste.l { left: 0; } #cirio .haste.r { right: 0; }
+  #cirio .in { position: absolute; left: 44px; right: 44px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; }
+  #cirio .nm { margin: 0; font-size: 36px; }
+  #cirio .ps { color: #E8E9DF; opacity: 0.85; margin-top: 12px; }
+  #cirio .tm { margin: 0; flex-direction: column; align-items: flex-end; gap: 8px; }
+  #cirio .tm .t { font-size: 52px; }
+  #cirio .tm .r { color: #E8E9DF; opacity: 0.85; }
+</style>
+</head>
+<body>
+  <p class="kicker"><span class="tick"></span>Pódios e destaques · TRT13 2026</p>
+  <h1 class="title"><span class="line">Tempo de <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">pódio.</span></span></span></h1>
+
+  <div class="pc card nomap" id="k1" style="left:72px">
+    <div class="ph"><img src="../midia/anderson.jpg" alt="" style="object-position:50% 27%;transform-origin:64% 30%"></div>
+  </div>
+  <div class="pc nomap" id="d1" style="left:72px;top:800px">
+    <div class="nm">Anderson Ferreira</div>
+    <div class="ps"><span>1º GERAL 10 KM</span></div>
+    <div class="tm num"><span class="t">38:47</span><span class="r">3:53/km</span></div>
+  </div>
+
+  <div class="pc card nomap" id="k2" style="left:558px">
+    <div class="ph"><img src="../midia/leandro.jpg" alt="" style="object-position:50% 52%;transform-origin:52% 45%"></div>
+  </div>
+  <div class="pc nomap" id="d2" style="left:558px;top:800px">
+    <div class="nm">Leandro Lima</div>
+    <div class="ps"><span>2º GERAL 5 KM PCD</span></div>
+    <div class="tm num"><span class="t">19:45</span><span class="r">3:57/km</span></div>
+  </div>
+
+  <div id="cirio" class="nomap">
+    <i class="band"></i><i class="haste l"></i><i class="haste r"></i>
+    <div class="in">
+      <div><div class="nm">Cirio José</div><div class="ps"><span>1º FAIXA M-40-49 (16 KM) · 8º GERAL</span></div></div>
+      <div class="tm num"><span class="t">1:05:10</span><span class="r">4:04/km</span></div>
+    </div>
+  </div>
+
+<script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="trt.js"></script>
+<script>
+  const { E, f, $, $$ } = TRT;
+  TRT.fundo({ grade: 0.09 });
+  TRT.base({ geo: false });
+  const DUR = 6.0;
+  function dados(d, t, t0) {
+    TRT.revela($(".nm", d), t, t0, 0.3);
+    $$(".ps span, .t, .r", d).forEach((n) => { n.style.opacity = t >= t0 + 0.12 ? 1 : 0; Efeitos.telemetryDecode(n, t, t0 + 0.12, 0.25); });
+  }
+  TRT.boot((t) => {
+    TRT.revela($(".kicker"), t, 0, 0.3);
+    TRT.titulo(t, 0.1);
+    [["#k1", "#d1", 0.55], ["#k2", "#d2", 0.95]].forEach(([k, d, t0]) => {
+      TRT.revela($(k), t, t0, 0.36);
+      TRT.zoom($(k + " img"), t, DUR, 1.0, 1.05);
+      dados($(d), t, t0 + 0.3);
+    });
+    const c = $("#cirio");
+    TRT.revela(c, t, 1.75, 0.34);
+    const hp = E.bump(t, 2.3, 0.4) * 0.2;
+    $$("#cirio .haste").forEach((h) => (h.style.transform = `scaleY(${f(1 + hp, 4)})`));
+    dados(c, t, 1.95);
+  }, DUR);
+</script>
+</body>
+</html>

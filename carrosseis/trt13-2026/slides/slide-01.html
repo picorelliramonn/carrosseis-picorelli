@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TRT13 2026 · Slide 01 — 34 atletas na pista</title>
+<link rel="stylesheet" href="trt.css">
+<style>
+  .title { top: 166px; font-size: 128px; }
+  #rota { left: 72px; top: 452px; }
+  #cnt { left: 72px; top: 604px; font: 900 64px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; color: var(--fg); }
+  #cnt small { font: 600 22px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--fg2); margin-left: 14px; }
+  #sub { top: 688px; font-size: 32px; }
+</style>
+</head>
+<body>
+  <p class="kicker"><span class="tick"></span>10 Milhas do Trabalho TRT13 · 06/12/2026</p>
+  <h1 class="title">
+    <span class="line">34 atletas</span>
+    <span class="line hll">na <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">pista.</span></span></span>
+  </h1>
+
+  <svg id="rota" class="nomap" width="936" height="150" viewBox="0 0 936 150">
+    <defs><mask id="mRota" maskUnits="userSpaceOnUse"><path id="mPath" d="" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask></defs>
+    <path id="base" d="" fill="none" stroke="rgba(184,187,194,0.22)" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <path id="trilha" d="" fill="none" stroke="#E8E9DF" stroke-width="3.5" stroke-dasharray="14 10" stroke-linecap="round" mask="url(#mRota)"/>
+    <g id="wps"></g>
+  </svg>
+  <div id="cnt" class="num"><span id="km">0.0</span> KM<small>PERCURSO</small></div>
+
+  <p class="p" id="sub">5 km, 10 km e 16 km. Resultados reais<br>construídos com <b>método.</b></p>
+
+<script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="trt.js"></script>
+<script>
+  const { E, f, $, $$, mk } = TRT;
+  TRT.fundo({ foto: "turma.jpg", pos: "50% 50%", z0: 1.0, z1: 1.05, origem: "50% 82%",
+              grads: [[0, 690, 0.93, 0.86], [690, 830, 0.86, 0], [1150, 1186, 0, 0.5], [1186, 1350, 0.5, 0.95]], grade: 0.08 });
+  TRT.base();
+
+  // Percurso 0 → 5 → 10 → 16 km (curva de corrida pela orla, mesma linguagem do mapa do slide 1)
+  const D = "M14 104 C 150 136, 236 40, 352 70 S 560 132, 650 84 S 820 22, 918 52";
+  ["#mPath", "#base", "#trilha"].forEach((s) => $(s).setAttribute("d", D));
+  const P = $("#trilha"), L = P.getTotalLength();
+  const WP = [[0, "0 KM"], [5, "5 KM"], [10, "10 KM"], [16, "16 KM"]].map(([km, txt], i) => {
+    const p = P.getPointAtLength(L * km / 16);
+    const g = mk($("#wps"), "g"); g.dataset.base = `translate(${f(p.x)} ${f(p.y)})`;
+    const ring = mk($("#wps"), "circle", { cx: f(p.x), cy: f(p.y), r: 14, fill: "none", stroke: "#73874D", "stroke-width": 2, opacity: 0 });
+    mk(g, "circle", { r: 13, fill: "#0B0B0C", stroke: "#E8E9DF", "stroke-width": 2 });
+    mk(g, "circle", { r: 5, fill: i === 3 ? "#E8E9DF" : "#73874D" });
+    const lab = mk($("#wps"), "text", { class: "lab w", x: f(p.x), y: f(p.y + (i % 2 ? 44 : -26)), "text-anchor": i === 0 ? "start" : i === 3 ? "end" : "middle" });
+    if (i === 0) lab.setAttribute("x", f(p.x - 12)); if (i === 3) lab.setAttribute("x", f(p.x + 12));
+    lab.textContent = txt;
+    return { g, ring, lab, km };
+  });
+
+  const T0 = 0.9, TD = 2.6;                                       // percurso: 0,9s → 3,5s
+  TRT.boot((t) => {
+    TRT.revela($(".kicker"), t, 0, 0.3);
+    TRT.titulo(t, 0.1);
+    const u = E.ease.inOutSine(E.prog(t, T0, TD));
+    TRT.tracejado($("#mPath"), t, T0, TD);
+    $("#km").textContent = (16 * u).toFixed(1);
+    TRT.surge($("#cnt"), t, 0.7);
+    WP.forEach((w) => { TRT.ponto(w.g, w.ring, t, w.km === 0 ? T0 : T0 + TD * inv(w.km / 16)); w.lab.style.opacity = t >= (w.km === 0 ? T0 : T0 + TD * inv(w.km / 16)) - 0.02 ? 1 : 0.35; });
+    TRT.revela($("#sub"), t, 1.2, 0.4);
+  }, 5.5);
+  // tempo (fração) em que o inOutSine atinge a fração de distância d
+  function inv(d) { return Math.acos(1 - 2 * d) / Math.PI; }
+</script>
+</body>
+</html>
