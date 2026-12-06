@@ -2,66 +2,120 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>TRT13 2026 · Slide 07 — Na próxima, com a gente</title>
+<title>TRT13 2026 · Slide 07 — Periodização</title>
 <link rel="stylesheet" href="trt.css">
 <style>
+  .kicker { font-size: 19px; white-space: nowrap; }
   .title { top: 166px; font-size: 76px; }
-  #sub { top: 452px; font-size: 32px; }
-  #cta { left: 72px; top: 530px; width: 936px; height: 140px; padding: 26px 34px; background: rgba(11, 11, 12, 0.55); }
-  #cta .q { font: 500 28px/1.2 "InterText", sans-serif; color: var(--fg2); }
-  #cta .a { margin-top: 14px; display: flex; align-items: center; gap: 18px; font: 900 46px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; }
-  #cta .ar { display: inline-block; color: var(--ill); }
-  #rotaCta { left: 0; top: 0; }
+  #graf { left: 72px; top: 400px; }
+  #graf .bl { font: 700 20px "InterText", sans-serif; letter-spacing: 0.14em; }
+  #graf .ds { font: 500 18px "InterText", sans-serif; fill: var(--fg2); }
+  #graf .pil { font: 700 18px "InterText", sans-serif; letter-spacing: 0.12em; fill: var(--fg); }
+  .ind { top: 930px; width: 296px; height: 66px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 17px/1 "InterText", sans-serif; letter-spacing: 0.16em; color: var(--fg); }
+  .ind i { width: 10px; height: 10px; background: var(--ill); }
 </style>
 </head>
 <body>
-  <p class="kicker"><span class="tick"></span>Início do novo período de base</p>
+  <p class="kicker"><span class="tick"></span>Método Picorelli · Estrutura de macrociclo</p>
   <h1 class="title">
-    <span class="line">Na próxima você</span>
-    <span class="line">pode estar vivendo</span>
-    <span class="line hll">isso com a <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">gente.</span></span></span>
+    <span class="line">Como nasce o</span>
+    <span class="line hll">próximo <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">resultado?</span></span></span>
   </h1>
-  <p class="p" id="sub">Destravando suas metas, seus bloqueios e medos!</p>
 
-  <svg id="rotaCta" width="1080" height="1350" viewBox="0 0 1080 1350">
-    <defs><mask id="mR" maskUnits="userSpaceOnUse"><path id="mRP" d="" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask></defs>
-    <path id="rc" d="" fill="none" stroke="#E8E9DF" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round" mask="url(#mR)"/>
-    <circle id="wpA" r="8" fill="#73874D"/>
-    <g id="wpB"><circle r="12" fill="#0B0B0C" stroke="#E8E9DF" stroke-width="2.5"/><circle r="4.5" fill="#73874D"/></g>
+  <svg id="graf" class="nomap" width="936" height="490" viewBox="0 0 936 490">
+    <defs><mask id="mInt" maskUnits="userSpaceOnUse"><path id="mIntP" d="" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></mask></defs>
+    <!-- legenda -->
+    <g id="leg">
+      <line x1="0" y1="10" x2="40" y2="10" stroke="#E8E9DF" stroke-width="3.5"/><text class="lab w" x="52" y="16">VOLUME</text>
+      <line x1="200" y1="10" x2="240" y2="10" stroke="#4F5E34" stroke-width="5" stroke-dasharray="10 7"/><text class="lab w" x="252" y="16">INTENSIDADE</text>
+    </g>
+    <line class="s dim" x1="296" y1="40" x2="296" y2="300" stroke-dasharray="2 10"/>
+    <line class="s dim" x1="0" y1="300" x2="936" y2="300"/>
+    <path id="vol" d="" fill="none" stroke="#E8E9DF" stroke-width="3.5" stroke-linecap="round"/>
+    <path id="int" d="" fill="none" stroke="#4F5E34" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round" mask="url(#mInt)"/>
+    <g id="wps"></g>
+    <!-- Fase 1: competitivo (concluído, apagado) -->
+    <g id="b1" opacity="0.55">
+      <rect x="0" y="322" width="288" height="54" fill="none" stroke="rgba(184,187,194,0.6)" stroke-width="2"/>
+      <text class="bl" x="16" y="357" fill="#B8BBC2">COMPETITIVO</text>
+    </g>
+    <g id="d1" opacity="0.6"><text class="ds" x="0" y="414">TRT13 · concluído</text></g>
+    <!-- Fase 2: base (acesa, protagonista) -->
+    <g id="b2">
+      <rect id="b2r" x="304" y="322" width="624" height="54" fill="#4F5E34"/>
+      <rect x="296" y="312" width="5" height="74" fill="#4F5E34"/><rect x="931" y="312" width="5" height="74" fill="#4F5E34"/>
+      <text class="bl" x="324" y="357" fill="#E8E9DF">BASE</text>
+      <text class="lab w" x="908" y="356" text-anchor="end" style="font-size:16px">PERÍODO ATUAL</text>
+    </g>
+    <g id="d2"></g>
+    <g id="agora"><rect x="0" y="0" width="104" height="32" fill="#4F5E34"/><rect x="-6" y="-5" width="4" height="42" fill="#4F5E34"/><rect x="106" y="-5" width="4" height="42" fill="#4F5E34"/>
+      <text x="52" y="22" text-anchor="middle" class="lab w" style="font-size:16px">AGORA</text></g>
   </svg>
 
-  <div id="cta" class="card nomap">
-    <div class="q">Quer planejar seu próximo ciclo com direção?</div>
-    <div class="a"><span>Chama no Direct</span><span class="ar">→</span></div>
-  </div>
+  <div class="ind card nomap" style="left:72px"><i></i>CARGA CONTROLADA</div>
+  <div class="ind card nomap" style="left:392px"><i></i>FORÇA + CORRIDA</div>
+  <div class="ind card nomap" style="left:712px"><i></i>AJUSTE SEMANAL</div>
 
 <script src="../../../slides/engine.js"></script>
 <script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
 <script src="trt.js"></script>
 <script>
-  const { E, f, $ } = TRT;
-  TRT.fundo({ foto: "turma-fechado.jpg", pos: "50% 50%", z0: 1.03, z1: 1.09, origem: "50% 78%",
-              grads: [[0, 700, 0.95, 0.9], [700, 820, 0.9, 0], [1150, 1186, 0, 0.5], [1186, 1350, 0.5, 0.95]], grade: 0.08 });
+  const { E, f, $, $$, mk } = TRT;
+  const Y = (u) => 300 - u * 220;
+  // Competitivo (0–296): volume baixo, intensidade alta → virada → Base (296–936): volume sobe em degraus, intensidade controlada.
+  const VOL = [[0, 0.40], [150, 0.38], [296, 0.36], [460, 0.52], [620, 0.64], [780, 0.76], [936, 0.88]];
+  const INT = [[0, 0.80], [150, 0.86], [296, 0.66], [460, 0.40], [620, 0.34], [780, 0.33], [936, 0.34]];
+  const curva = (P) => {
+    P = P.map(([x, v]) => [x, Y(v)]);
+    let d = `M${P[0][0]} ${f(P[0][1])}`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, P.length - 1)];
+      d += ` C ${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)}, ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)}, ${f(p2[0])} ${f(p2[1])}`;
+    }
+    return d;
+  };
+  $("#vol").setAttribute("d", curva(VOL));
+  $("#int").setAttribute("d", curva(INT)); $("#mIntP").setAttribute("d", curva(INT));
+  // Waypoints no volume: fim do competitivo e os degraus da base.
+  const WP = [1, 3, 4, 5, 6].map((k, i) => {
+    const [x, v] = VOL[k], y = Y(v);
+    const g = mk($("#wps"), "g"); g.dataset.base = `translate(${x === 936 ? 930 : x} ${f(y)})`;
+    mk(g, "circle", { r: 9, fill: "#0B0B0C", stroke: "#E8E9DF", "stroke-width": 2.5 }); mk(g, "circle", { r: 3.5, fill: i === 0 ? "#73874D" : "#E8E9DF" });
+    const ring = mk($("#wps"), "circle", { cx: x === 936 ? 930 : x, cy: f(y), r: 9, fill: "none", stroke: "#73874D", "stroke-width": 2, opacity: 0 });
+    return { g, ring, fr: x / 936 };
+  });
+  // Pilares do bloco BASE (exatamente: VOLUME | Z1 | Z2 | FORTALECIMENTO | FORÇA)
+  (function () {
+    const t = mk($("#d2"), "text", { class: "pil", x: 304, y: 414 });
+    ["VOLUME", "Z1", "Z2", "FORTALECIMENTO", "FORÇA"].forEach((w, i) => {
+      if (i) { const s = mk(t, "tspan", { fill: "#73874D" }); s.textContent = "  |  "; }
+      const s = mk(t, "tspan"); s.textContent = w;
+    });
+  })();
+
+  TRT.fundo({ grade: 0.09 });
   TRT.base();
-  // Rota tracejada: sai da borda esquerda, abaixo do CTA, e chega no canto do card.
-  const D = "M-10 742 C 160 760, 300 700, 470 716 S 760 748, 860 690";
-  $("#rc").setAttribute("d", D); $("#mRP").setAttribute("d", D);
-  const P = $("#rc"), L = P.getTotalLength(), pB = P.getPointAtLength(L);
-  $("#wpB").setAttribute("transform", `translate(${f(pB.x)} ${f(pB.y)})`);
+  const VD = 1.9, VT = 1.4;                        // curvas: 1,9s → 3,3s
   TRT.boot((t) => {
     TRT.revela($(".kicker"), t, 0, 0.3);
     TRT.titulo(t, 0.1);
-    TRT.revela($("#sub"), t, 1.6, 0.4);
-    Efeitos.drawPath($("#mRP"), t, 1.7, 0.9);
-    const u = E.ease.inOutCubic(E.prog(t, 1.7, 0.9)), p = P.getPointAtLength(L * u);
-    $("#wpA").setAttribute("cx", f(p.x)); $("#wpA").setAttribute("cy", f(p.y));
-    $("#wpA").style.opacity = t >= 1.7 && t < 2.6 ? 1 : 0;
-    $("#wpB").style.opacity = t >= 2.6 ? 1 : 0;
-    TRT.revela($("#cta"), t, 2.5, 0.34);
-    // pulso sutil da seta (2 batidas), parado antes do fim
-    const s = E.spring(t, 3.0, 0.5, 14) + E.spring(t, 3.5, 0.5, 14);
-    $("#cta .ar").style.transform = `translate(${f(s)}px, 0px)`;
-  }, 5.5);
+    TRT.revela($("#leg"), t, 0.8, 0.3);
+    TRT.revela($("#b1"), t, 0.9, 0.3); $("#b1").style.opacity = t >= 0.88 ? 0.55 : 0;
+    TRT.revela($("#d1"), t, 1.05, 0.3); $("#d1").style.opacity = t >= 1.03 ? 0.6 : 0;
+    TRT.revela($("#b2"), t, 1.2, 0.36);
+    TRT.revela($("#d2"), t, 1.45, 0.36);
+    Efeitos.drawPath($("#vol"), t, VD, VT);
+    Efeitos.drawPath($("#mIntP"), t, VD + 0.25, VT);
+    WP.forEach((w) => {
+      const tw = VD + VT * w.fr;
+      TRT.ponto(w.g, w.ring, t, tw);
+      w.g.style.opacity = t >= tw ? 1 : 0;
+    });
+    const k = E.kick(t, 2.45, 0.5, -10, 0.06);
+    $("#agora").setAttribute("transform", `translate(312 ${f(40 + k.y)})`);
+    $("#agora").style.opacity = t >= 2.45 ? 1 : 0;
+    $$(".ind").forEach((n, i) => TRT.revela(n, t, 3.4 + i * 0.2, 0.3));
+  }, 6.0);
 </script>
 </body>
 </html>

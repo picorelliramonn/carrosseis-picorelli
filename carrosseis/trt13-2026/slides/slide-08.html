@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TRT13 2026 · Slide 08 — Na próxima, com a gente</title>
+<link rel="stylesheet" href="trt.css">
+<style>
+  .title { top: 166px; font-size: 76px; }
+  #sub { top: 452px; font-size: 32px; }
+  #cta { left: 72px; top: 530px; width: 936px; height: 140px; padding: 26px 34px; background: rgba(11, 11, 12, 0.55); }
+  #cta .q { font: 500 28px/1.2 "InterText", sans-serif; color: var(--fg2); }
+  #cta .a { margin-top: 14px; display: flex; align-items: center; gap: 18px; font: 900 46px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; }
+  #cta .ar { display: inline-block; color: var(--ill); }
+  #rotaCta { left: 0; top: 0; }
+</style>
+</head>
+<body>
+  <p class="kicker"><span class="tick"></span>Início do novo período de base</p>
+  <h1 class="title">
+    <span class="line">Na próxima você</span>
+    <span class="line">pode estar vivendo</span>
+    <span class="line hll">isso com a <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">gente.</span></span></span>
+  </h1>
+  <p class="p" id="sub">Destravando suas metas, seus bloqueios e medos!</p>
+
+  <svg id="rotaCta" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs><mask id="mR" maskUnits="userSpaceOnUse"><path id="mRP" d="" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask></defs>
+    <path id="rc" d="" fill="none" stroke="#E8E9DF" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round" mask="url(#mR)"/>
+    <circle id="wpA" r="8" fill="#73874D"/>
+    <g id="wpB"><circle r="12" fill="#0B0B0C" stroke="#E8E9DF" stroke-width="2.5"/><circle r="4.5" fill="#73874D"/></g>
+  </svg>
+
+  <div id="cta" class="card nomap">
+    <div class="q">Quer planejar seu próximo ciclo com direção?</div>
+    <div class="a"><span>Chama no Direct</span><span class="ar">→</span></div>
+  </div>
+
+<script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="trt.js"></script>
+<script>
+  const { E, f, $ } = TRT;
+  TRT.fundo({ foto: "turma-fechado.jpg", pos: "50% 50%", z0: 1.03, z1: 1.09, origem: "50% 78%",
+              grads: [[0, 700, 0.95, 0.9], [700, 820, 0.9, 0], [1150, 1186, 0, 0.5], [1186, 1350, 0.5, 0.95]], grade: 0.08 });
+  TRT.base();
+  // Rota tracejada: sai da borda esquerda, abaixo do CTA, e chega no canto do card.
+  const D = "M-10 742 C 160 760, 300 700, 470 716 S 760 748, 860 690";
+  $("#rc").setAttribute("d", D); $("#mRP").setAttribute("d", D);
+  const P = $("#rc"), L = P.getTotalLength(), pB = P.getPointAtLength(L);
+  $("#wpB").setAttribute("transform", `translate(${f(pB.x)} ${f(pB.y)})`);
+  TRT.boot((t) => {
+    TRT.revela($(".kicker"), t, 0, 0.3);
+    TRT.titulo(t, 0.1);
+    TRT.revela($("#sub"), t, 1.6, 0.4);
+    Efeitos.drawPath($("#mRP"), t, 1.7, 0.9);
+    const u = E.ease.inOutCubic(E.prog(t, 1.7, 0.9)), p = P.getPointAtLength(L * u);
+    $("#wpA").setAttribute("cx", f(p.x)); $("#wpA").setAttribute("cy", f(p.y));
+    $("#wpA").style.opacity = t >= 1.7 && t < 2.6 ? 1 : 0;
+    $("#wpB").style.opacity = t >= 2.6 ? 1 : 0;
+    TRT.revela($("#cta"), t, 2.5, 0.34);
+    // pulso sutil da seta (2 batidas), parado antes do fim
+    const s = E.spring(t, 3.0, 0.5, 14) + E.spring(t, 3.5, 0.5, 14);
+    $("#cta .ar").style.transform = `translate(${f(s)}px, 0px)`;
+  }, 5.5);
+</script>
+</body>
+</html>

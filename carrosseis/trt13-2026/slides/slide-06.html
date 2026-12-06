@@ -2,120 +2,88 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>TRT13 2026 · Slide 06 — Periodização</title>
+<title>TRT13 2026 · Slide 06 — Resultados 10 km e 5 km</title>
 <link rel="stylesheet" href="trt.css">
 <style>
-  .kicker { font-size: 19px; white-space: nowrap; }
-  .title { top: 166px; font-size: 76px; }
-  #graf { left: 72px; top: 400px; }
-  #graf .bl { font: 700 20px "InterText", sans-serif; letter-spacing: 0.14em; }
-  #graf .ds { font: 500 18px "InterText", sans-serif; fill: var(--fg2); }
-  #graf .pil { font: 700 18px "InterText", sans-serif; letter-spacing: 0.12em; fill: var(--fg); }
-  .ind { top: 930px; width: 296px; height: 66px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 17px/1 "InterText", sans-serif; letter-spacing: 0.16em; color: var(--fg); }
-  .ind i { width: 10px; height: 10px; background: var(--ill); }
+  .title { top: 160px; font-size: 66px; }
+  #sub { top: 322px; font-size: 29px; line-height: 1.34; }
+  #sub b { color: var(--fg); }
+  .tab { left: 72px; top: 432px; width: 936px; }
+  .pg { position: absolute; left: 0; top: 0; width: 936px; }
+  .hd { display: flex; align-items: center; justify-content: space-between; height: 48px; margin-bottom: 6px; }
+  .chip { position: relative; display: inline-block; padding: 9px 22px 7px; font: 900 26px/1 "InterDisplay", sans-serif; letter-spacing: 0.02em; color: var(--fg); }
+  .chip .band { position: absolute; left: 8px; right: 8px; top: 0; bottom: 0; background: var(--olive); }
+  .chip .haste { position: absolute; width: 4px; top: -6px; bottom: -6px; background: var(--olive); }
+  .chip .haste.l { left: 0; } .chip .haste.r { right: 0; }
+  .chip span { position: relative; }
+  .cols { font: 600 15px/1 "InterText", sans-serif; letter-spacing: 0.2em; color: var(--fg2); display: flex; gap: 0; }
+  .cols span:first-child { width: 250px; } .cols span:last-child { width: 130px; text-align: right; }
+  .row .c em { font-style: normal; }
+  .row { display: flex; align-items: center; height: 58px; border-bottom: 1px solid rgba(184, 187, 194, 0.14); }
+  .row .n { flex: 1; font: 600 29px/1 "InterText", sans-serif; color: var(--fg); }
+  .row .c { width: 250px; font: 600 21px/1 "InterText", sans-serif; letter-spacing: 0.1em; color: var(--fg2); }
+  .row .c.pod { color: var(--fg); }
+  .row .c.pod em { position: relative; display: inline-block; font-style: normal; padding: 7px 14px 5px; }
+  .row .c.pod em::before { content: ""; position: absolute; left: 6px; right: 6px; top: 0; bottom: 0; background: var(--olive); z-index: -1; }
+  .row .c.pod em::after { content: ""; position: absolute; left: 0; right: 0; top: -5px; bottom: -5px; border-left: 3px solid var(--olive); border-right: 3px solid var(--olive); z-index: -1; }
+  .row .c em { isolation: isolate; }
+  .row .tm { width: 130px; text-align: right; font: 700 31px/1 "InterDisplay", sans-serif; color: var(--fg); }
+  .gap { height: 18px; }
+  /* Slide dedicado aos 10 km + 5 km */
+  .tab { top: 372px; }
+  .row { height: 55px; }
+  .row .n { font-size: 30px; }
+  .row .c { font-size: 21px; }
+  .row .tm { font-size: 32px; width: 150px; }
+  .cols span:last-child { width: 150px; }
+  .gap { height: 30px; }
 </style>
 </head>
 <body>
-  <p class="kicker"><span class="tick"></span>Método Picorelli · Estrutura de macrociclo</p>
+  <p class="kicker"><span class="tick"></span>Resultados oficiais · 10 km e 5 km</p>
   <h1 class="title">
-    <span class="line">Como nasce o</span>
-    <span class="line hll">próximo <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">resultado?</span></span></span>
+    <span class="line">Cada um na sua meta,</span>
+    <span class="line hll">no seu <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">ritmo.</span></span></span>
   </h1>
 
-  <svg id="graf" class="nomap" width="936" height="490" viewBox="0 0 936 490">
-    <defs><mask id="mInt" maskUnits="userSpaceOnUse"><path id="mIntP" d="" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></mask></defs>
-    <!-- legenda -->
-    <g id="leg">
-      <line x1="0" y1="10" x2="40" y2="10" stroke="#E8E9DF" stroke-width="3.5"/><text class="lab w" x="52" y="16">VOLUME</text>
-      <line x1="200" y1="10" x2="240" y2="10" stroke="#4F5E34" stroke-width="5" stroke-dasharray="10 7"/><text class="lab w" x="252" y="16">INTENSIDADE</text>
-    </g>
-    <line class="s dim" x1="296" y1="40" x2="296" y2="300" stroke-dasharray="2 10"/>
-    <line class="s dim" x1="0" y1="300" x2="936" y2="300"/>
-    <path id="vol" d="" fill="none" stroke="#E8E9DF" stroke-width="3.5" stroke-linecap="round"/>
-    <path id="int" d="" fill="none" stroke="#4F5E34" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round" mask="url(#mInt)"/>
-    <g id="wps"></g>
-    <!-- Fase 1: competitivo (concluído, apagado) -->
-    <g id="b1" opacity="0.55">
-      <rect x="0" y="322" width="288" height="54" fill="none" stroke="rgba(184,187,194,0.6)" stroke-width="2"/>
-      <text class="bl" x="16" y="357" fill="#B8BBC2">COMPETITIVO</text>
-    </g>
-    <g id="d1" opacity="0.6"><text class="ds" x="0" y="414">TRT13 · concluído</text></g>
-    <!-- Fase 2: base (acesa, protagonista) -->
-    <g id="b2">
-      <rect id="b2r" x="304" y="322" width="624" height="54" fill="#4F5E34"/>
-      <rect x="296" y="312" width="5" height="74" fill="#4F5E34"/><rect x="931" y="312" width="5" height="74" fill="#4F5E34"/>
-      <text class="bl" x="324" y="357" fill="#E8E9DF">BASE</text>
-      <text class="lab w" x="908" y="356" text-anchor="end" style="font-size:16px">PERÍODO ATUAL</text>
-    </g>
-    <g id="d2"></g>
-    <g id="agora"><rect x="0" y="0" width="104" height="32" fill="#4F5E34"/><rect x="-6" y="-5" width="4" height="42" fill="#4F5E34"/><rect x="106" y="-5" width="4" height="42" fill="#4F5E34"/>
-      <text x="52" y="22" text-anchor="middle" class="lab w" style="font-size:16px">AGORA</text></g>
-  </svg>
-
-  <div class="ind card nomap" style="left:72px"><i></i>CARGA CONTROLADA</div>
-  <div class="ind card nomap" style="left:392px"><i></i>FORÇA + CORRIDA</div>
-  <div class="ind card nomap" style="left:712px"><i></i>AJUSTE SEMANAL</div>
+  <div class="tab nomap" id="tab"></div>
 
 <script src="../../../slides/engine.js"></script>
 <script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
 <script src="trt.js"></script>
 <script>
-  const { E, f, $, $$, mk } = TRT;
-  const Y = (u) => 300 - u * 220;
-  // Competitivo (0–296): volume baixo, intensidade alta → virada → Base (296–936): volume sobe em degraus, intensidade controlada.
-  const VOL = [[0, 0.40], [150, 0.38], [296, 0.36], [460, 0.52], [620, 0.64], [780, 0.76], [936, 0.88]];
-  const INT = [[0, 0.80], [150, 0.86], [296, 0.66], [460, 0.40], [620, 0.34], [780, 0.33], [936, 0.34]];
-  const curva = (P) => {
-    P = P.map(([x, v]) => [x, Y(v)]);
-    let d = `M${P[0][0]} ${f(P[0][1])}`;
-    for (let i = 0; i < P.length - 1; i++) {
-      const p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, P.length - 1)];
-      d += ` C ${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)}, ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)}, ${f(p2[0])} ${f(p2[1])}`;
-    }
-    return d;
-  };
-  $("#vol").setAttribute("d", curva(VOL));
-  $("#int").setAttribute("d", curva(INT)); $("#mIntP").setAttribute("d", curva(INT));
-  // Waypoints no volume: fim do competitivo e os degraus da base.
-  const WP = [1, 3, 4, 5, 6].map((k, i) => {
-    const [x, v] = VOL[k], y = Y(v);
-    const g = mk($("#wps"), "g"); g.dataset.base = `translate(${x === 936 ? 930 : x} ${f(y)})`;
-    mk(g, "circle", { r: 9, fill: "#0B0B0C", stroke: "#E8E9DF", "stroke-width": 2.5 }); mk(g, "circle", { r: 3.5, fill: i === 0 ? "#73874D" : "#E8E9DF" });
-    const ring = mk($("#wps"), "circle", { cx: x === 936 ? 930 : x, cy: f(y), r: 9, fill: "none", stroke: "#73874D", "stroke-width": 2, opacity: 0 });
-    return { g, ring, fr: x / 936 };
-  });
-  // Pilares do bloco BASE (exatamente: VOLUME | Z1 | Z2 | FORTALECIMENTO | FORÇA)
-  (function () {
-    const t = mk($("#d2"), "text", { class: "pil", x: 304, y: 414 });
-    ["VOLUME", "Z1", "Z2", "FORTALECIMENTO", "FORÇA"].forEach((w, i) => {
-      if (i) { const s = mk(t, "tspan", { fill: "#73874D" }); s.textContent = "  |  "; }
-      const s = mk(t, "tspan"); s.textContent = w;
-    });
-  })();
+  const { E, f, $, $$ } = TRT;
+  // Resultados oficiais (tempos líquidos), exatamente como informados.
+  const KM16 = [["Gabriel Dias", "5º M-29", "1:25:39"], ["Larissa Ligia", "4ª F-30-39", "1:31:02"], ["Thaysa Videres", "5ª F-30-39", "1:31:22"],
+    ["Rúbia Lins", "4ª F-50-59", "1:32:13"], ["Walfrido Siqueira", "14º M-40-49", "1:33:09"], ["Kezya Kayllanne", "8ª F-30-39", "1:33:41"],
+    ["Eliane de Lima", "5ª F-50-59", "1:42:13"], ["Beatriz Linhares", "13ª F-30-39", "1:48:15"], ["Adriano Pavezi", "25º M-40-49", "1:48:17"],
+    ["Egberto Sousa", "29º M-30-39", "2:04:17"]];
+  const KM10 = [["Wendell Rocha", "3º M-40-49", "50:29"], ["Fabio Augusto", "5º M-40-49", "53:32"], ["Rita Sobral", "2ª F-40-49", "57:36"],
+    ["Gilbert Monte", "8º M-50-59", "59:12"], ["Vanessa Cabral", "2ª F-30-39", "59:43"], ["Vivianne Aluska", "4ª F-30-39", "1:02:29"],
+    ["Yzabel Silva", "2ª F-29", "1:05:48"], ["Jessica Queiroz", "3ª F-29", "1:05:56"], ["Jose Roberto", "17º M-50-59", "1:08:49"],
+    ["Eliane Gomes", "3ª F-60+", "1:11:42"]];
+  const KM5 = [["Ingryd Lins", "4ª PCD", "29:16"], ["Anna Flavia", "30ª F-50-59", "39:13"]];
+  const pod = (c) => parseInt(c, 10) <= 3;          // pódio de faixa etária (1º–3º) em verde-oliva
+  const cab = (km) => `<div class="hd"><span class="chip"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span>${km}</span></span>` +
+    `<span class="cols"><span>CATEGORIA</span><span>TEMPO</span></span></div>`;
+  const linhas = (L) => L.map(([n, c, t]) => `<div class="row"><span class="n">${n}</span>` +
+    `<span class="c${pod(c) ? " pod" : ""}"><em>${c}</em></span><span class="tm num"><span>${t}</span></span></div>`).join("");
+  $("#tab").innerHTML = cab("10 KM") + linhas(KM10) + '<div class="gap"></div>' + cab("5 KM") + linhas(KM5);
 
   TRT.fundo({ grade: 0.09 });
-  TRT.base();
-  const VD = 1.9, VT = 1.4;                        // curvas: 1,9s → 3,3s
+  TRT.base({ geo: false });
+  // Cascata rápida até ~1,4s; depois a tabela fica 100% visível e parada.
   TRT.boot((t) => {
     TRT.revela($(".kicker"), t, 0, 0.3);
-    TRT.titulo(t, 0.1);
-    TRT.revela($("#leg"), t, 0.8, 0.3);
-    TRT.revela($("#b1"), t, 0.9, 0.3); $("#b1").style.opacity = t >= 0.88 ? 0.55 : 0;
-    TRT.revela($("#d1"), t, 1.05, 0.3); $("#d1").style.opacity = t >= 1.03 ? 0.6 : 0;
-    TRT.revela($("#b2"), t, 1.2, 0.36);
-    TRT.revela($("#d2"), t, 1.45, 0.36);
-    Efeitos.drawPath($("#vol"), t, VD, VT);
-    Efeitos.drawPath($("#mIntP"), t, VD + 0.25, VT);
-    WP.forEach((w) => {
-      const tw = VD + VT * w.fr;
-      TRT.ponto(w.g, w.ring, t, tw);
-      w.g.style.opacity = t >= tw ? 1 : 0;
+    TRT.titulo(t, 0.05);
+    const hd = $$(".hd");
+    TRT.revela(hd[0], t, 0.3, 0.3); TRT.revela(hd[1], t, 0.9, 0.3);
+    $$(".row").forEach((r, i) => {
+      const t0 = 0.38 + i * 0.055 + (i >= 10 ? 0.06 : 0);
+      TRT.revela(r, t, t0, 0.3);
+      Efeitos.telemetryDecode($(".tm span", r), t, t0 + 0.05, 0.25);
     });
-    const k = E.kick(t, 2.45, 0.5, -10, 0.06);
-    $("#agora").setAttribute("transform", `translate(312 ${f(40 + k.y)})`);
-    $("#agora").style.opacity = t >= 2.45 ? 1 : 0;
-    $$(".ind").forEach((n, i) => TRT.revela(n, t, 3.4 + i * 0.2, 0.3));
-  }, 6.0);
+  }, 6.5);
 </script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Carrossel TRT13 2026 — previews e MP4 finais (1080x1350, 30 fps, H.264 yuv420p, +faststart).
 
-  python3 carrosseis/trt13-2026/render.py --previews        → preview-01.png … preview-07.png (+ 05a/05b)
-  python3 carrosseis/trt13-2026/render.py --final [01 02…]  → slide-01.mp4 … slide-07.mp4
+  python3 carrosseis/trt13-2026/render.py --previews        → preview-01.png … preview-08.png
+  python3 carrosseis/trt13-2026/render.py --final [01 02…]  → slide-01.mp4 … slide-08.mp4
 
 Sem trilha: cada MP4 leva uma faixa AAC silenciosa (estéreo 48 kHz), pronta para receber a música do Instagram.
 """
@@ -19,9 +19,10 @@ SLIDES = {
     "02": (5.5, {"preview-02.png": 5.2}),
     "03": (6.0, {"preview-03.png": 5.7}),
     "04": (6.0, {"preview-04.png": 5.7}),
-    "05": (6.5, {"preview-05a.png": 3.0, "preview-05b.png": 6.2}),
-    "06": (6.0, {"preview-06.png": 5.7}),
-    "07": (5.5, {"preview-07.png": 5.2}),
+    "05": (6.0, {"preview-05.png": 5.7}),
+    "06": (6.5, {"preview-06.png": 6.2}),
+    "07": (6.0, {"preview-07.png": 5.7}),
+    "08": (5.5, {"preview-08.png": 5.2}),
 }
 
 
