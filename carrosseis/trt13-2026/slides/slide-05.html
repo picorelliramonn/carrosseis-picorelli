@@ -67,8 +67,7 @@
   const linhas = (L) => L.map(([n, c, t]) => `<div class="row"><span class="n">${n}</span>` +
     `<span class="c${pod(c) ? " pod" : ""}"><em>${c}</em></span><span class="tm num"><span>${t}</span></span></div>`).join("");
   $("#pA").innerHTML = cab("16 KM") + linhas(KM16);
-  $("#pB").innerHTML = cab("10 KM") + linhas(KM10) + '<div class="gap"></div>' + cab("5 KM") + linhas(KM5) +
-    '<p class="nota">+ 6 atletas da equipe fora da listagem oficial = 34 na pista.</p>';
+  $("#pB").innerHTML = cab("10 KM") + linhas(KM10) + '<div class="gap"></div>' + cab("5 KM") + linhas(KM5);
 
   const VIRA = 3.25;                                  // página 1 (16 KM) 0–3,2s · página 2 (10 + 5 KM) 3,3–6,5s
   function pagina(pg, lt) {
@@ -78,7 +77,6 @@
       TRT.revela(r, lt, t0, 0.3);
       const tm = $(".tm span", r); Efeitos.telemetryDecode(tm, lt, t0 + 0.08, 0.25);
     });
-    const nt = $(".nota", pg); if (nt) TRT.revela(nt, lt, 1.3, 0.4);
   }
   TRT.fundo({ grade: 0.09 });
   TRT.base({ geo: false });

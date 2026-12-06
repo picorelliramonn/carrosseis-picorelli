@@ -8,8 +8,9 @@
   .kicker { font-size: 19px; white-space: nowrap; }
   .title { top: 166px; font-size: 76px; }
   #graf { left: 72px; top: 400px; }
-  #graf .bl { font: 700 18px "InterText", sans-serif; letter-spacing: 0.14em; }
+  #graf .bl { font: 700 20px "InterText", sans-serif; letter-spacing: 0.14em; }
   #graf .ds { font: 500 18px "InterText", sans-serif; fill: var(--fg2); }
+  #graf .pil { font: 700 18px "InterText", sans-serif; letter-spacing: 0.12em; fill: var(--fg); }
   .ind { top: 930px; width: 296px; height: 66px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 17px/1 "InterText", sans-serif; letter-spacing: 0.16em; color: var(--fg); }
   .ind i { width: 10px; height: 10px; background: var(--ill); }
 </style>
@@ -18,7 +19,7 @@
   <p class="kicker"><span class="tick"></span>Método Picorelli · Estrutura de macrociclo</p>
   <h1 class="title">
     <span class="line">Como nasce o</span>
-    <span class="line hll">próximo <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">resultado.</span></span></span>
+    <span class="line hll">próximo <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">resultado?</span></span></span>
   </h1>
 
   <svg id="graf" class="nomap" width="936" height="490" viewBox="0 0 936 490">
@@ -28,15 +29,27 @@
       <line x1="0" y1="10" x2="40" y2="10" stroke="#E8E9DF" stroke-width="3.5"/><text class="lab w" x="52" y="16">VOLUME</text>
       <line x1="200" y1="10" x2="240" y2="10" stroke="#4F5E34" stroke-width="5" stroke-dasharray="10 7"/><text class="lab w" x="252" y="16">INTENSIDADE</text>
     </g>
-    <g id="divs"></g>
+    <line class="s dim" x1="296" y1="40" x2="296" y2="300" stroke-dasharray="2 10"/>
     <line class="s dim" x1="0" y1="300" x2="936" y2="300"/>
     <path id="vol" d="" fill="none" stroke="#E8E9DF" stroke-width="3.5" stroke-linecap="round"/>
     <path id="int" d="" fill="none" stroke="#4F5E34" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round" mask="url(#mInt)"/>
     <g id="wps"></g>
-    <g id="bars"></g>
+    <!-- Fase 1: competitivo (concluído, apagado) -->
+    <g id="b1" opacity="0.55">
+      <rect x="0" y="322" width="288" height="54" fill="none" stroke="rgba(184,187,194,0.6)" stroke-width="2"/>
+      <text class="bl" x="16" y="357" fill="#B8BBC2">COMPETITIVO</text>
+    </g>
+    <g id="d1" opacity="0.6"><text class="ds" x="0" y="414">TRT13 · concluído</text></g>
+    <!-- Fase 2: base (acesa, protagonista) -->
+    <g id="b2">
+      <rect id="b2r" x="304" y="322" width="624" height="54" fill="#4F5E34"/>
+      <rect x="296" y="312" width="5" height="74" fill="#4F5E34"/><rect x="931" y="312" width="5" height="74" fill="#4F5E34"/>
+      <text class="bl" x="324" y="357" fill="#E8E9DF">BASE</text>
+      <text class="lab w" x="908" y="356" text-anchor="end" style="font-size:16px">PERÍODO ATUAL</text>
+    </g>
+    <g id="d2"></g>
     <g id="agora"><rect x="0" y="0" width="104" height="32" fill="#4F5E34"/><rect x="-6" y="-5" width="4" height="42" fill="#4F5E34"/><rect x="106" y="-5" width="4" height="42" fill="#4F5E34"/>
       <text x="52" y="22" text-anchor="middle" class="lab w" style="font-size:16px">AGORA</text></g>
-    <g id="descs"></g>
   </svg>
 
   <div class="ind card nomap" style="left:72px"><i></i>CARGA CONTROLADA</div>
@@ -48,16 +61,12 @@
 <script src="trt.js"></script>
 <script>
   const { E, f, $, $$, mk } = TRT;
-  const BL = [
-    { n: "COMPETITIVO", d: ["TRT13 ·", "concluído"], v: 0.42, i: 0.80 },
-    { n: "BASE", d: ["Volume Z2 ·", "Força estrutural ·", "Prevenção"], v: 0.84, i: 0.34 },
-    { n: "ESPECÍFICO", d: ["Limiar · Ritmo", "de prova ·", "Transições"], v: 0.78, i: 0.74 },
-    { n: "PRÓXIMO ALVO", d: ["Polimento ·", "Pico de", "performance"], v: 0.40, i: 0.93 },
-  ];
-  const W = 234, Y = (u) => 300 - u * 220;
-  // Curva suave pelos centros dos blocos (Catmull-Rom → Bézier), com pontas nas bordas do gráfico.
-  const curva = (k) => {
-    const P = [[0, Y(BL[0][k])], ...BL.map((b, i) => [i * W + W / 2 - 4, Y(b[k])]), [936, Y(BL[3][k])]];
+  const Y = (u) => 300 - u * 220;
+  // Competitivo (0–296): volume baixo, intensidade alta → virada → Base (296–936): volume sobe em degraus, intensidade controlada.
+  const VOL = [[0, 0.40], [150, 0.38], [296, 0.36], [460, 0.52], [620, 0.64], [780, 0.76], [936, 0.88]];
+  const INT = [[0, 0.80], [150, 0.86], [296, 0.66], [460, 0.40], [620, 0.34], [780, 0.33], [936, 0.34]];
+  const curva = (P) => {
+    P = P.map(([x, v]) => [x, Y(v)]);
     let d = `M${P[0][0]} ${f(P[0][1])}`;
     for (let i = 0; i < P.length - 1; i++) {
       const p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, P.length - 1)];
@@ -65,45 +74,47 @@
     }
     return d;
   };
-  $("#vol").setAttribute("d", curva("v"));
-  $("#int").setAttribute("d", curva("i")); $("#mIntP").setAttribute("d", curva("i"));
-  const barras = BL.map((b, i) => {
-    const x0 = i * W, g = mk($("#bars"), "g");
-    if (i) mk($("#divs"), "line", { class: "s dim", x1: x0 - 4, x2: x0 - 4, y1: 40, y2: 300, "stroke-dasharray": "2 10" });
-    const atual = i === 1, feito = i === 0;
-    const r = mk(g, "rect", { x: x0, y: 322, width: W - 8, height: 54, fill: atual ? "#4F5E34" : "none", stroke: atual ? "none" : feito ? "rgba(184,187,194,0.35)" : "rgba(232,233,223,0.6)", "stroke-width": 2 });
-    if (atual) { mk(g, "rect", { x: x0 - 8, y: 314, width: 4, height: 70, fill: "#4F5E34" }); mk(g, "rect", { x: x0 + W - 4, y: 314, width: 4, height: 70, fill: "#4F5E34" }); }
-    const tx = mk(g, "text", { class: "bl", x: x0 + 16, y: 356, fill: feito ? "rgba(184,187,194,0.6)" : "#E8E9DF" }); tx.textContent = b.n;
-    const dg = mk($("#descs"), "g");
-    b.d.forEach((l, j) => { const t = mk(dg, "text", { class: "ds", x: x0, y: 414 + j * 26 }); t.textContent = l; if (atual) t.style.fill = "#E8E9DF"; if (feito) t.style.opacity = 0.55; });
-    const p = [i * W + W / 2 - 4, Y(b.v)];
-    const wg = mk($("#wps"), "g"); wg.dataset.base = `translate(${f(p[0])} ${f(p[1])})`;
-    mk(wg, "circle", { r: 9, fill: "#0B0B0C", stroke: "#E8E9DF", "stroke-width": 2.5 }); mk(wg, "circle", { r: 3.5, fill: atual ? "#E8E9DF" : "#73874D" });
-    const ring = mk($("#wps"), "circle", { cx: f(p[0]), cy: f(p[1]), r: 9, fill: "none", stroke: "#73874D", "stroke-width": 2, opacity: 0 });
-    return { g, r, dg, wg, ring, feito };
+  $("#vol").setAttribute("d", curva(VOL));
+  $("#int").setAttribute("d", curva(INT)); $("#mIntP").setAttribute("d", curva(INT));
+  // Waypoints no volume: fim do competitivo e os degraus da base.
+  const WP = [1, 3, 4, 5, 6].map((k, i) => {
+    const [x, v] = VOL[k], y = Y(v);
+    const g = mk($("#wps"), "g"); g.dataset.base = `translate(${x === 936 ? 930 : x} ${f(y)})`;
+    mk(g, "circle", { r: 9, fill: "#0B0B0C", stroke: "#E8E9DF", "stroke-width": 2.5 }); mk(g, "circle", { r: 3.5, fill: i === 0 ? "#73874D" : "#E8E9DF" });
+    const ring = mk($("#wps"), "circle", { cx: x === 936 ? 930 : x, cy: f(y), r: 9, fill: "none", stroke: "#73874D", "stroke-width": 2, opacity: 0 });
+    return { g, ring, fr: x / 936 };
   });
-  $("#agora").dataset.x = W + 12; $("#agora").dataset.y = 40;
+  // Pilares do bloco BASE (exatamente: VOLUME | Z1 | Z2 | FORTALECIMENTO | FORÇA)
+  (function () {
+    const t = mk($("#d2"), "text", { class: "pil", x: 304, y: 414 });
+    ["VOLUME", "Z1", "Z2", "FORTALECIMENTO", "FORÇA"].forEach((w, i) => {
+      if (i) { const s = mk(t, "tspan", { fill: "#73874D" }); s.textContent = "  |  "; }
+      const s = mk(t, "tspan"); s.textContent = w;
+    });
+  })();
 
   TRT.fundo({ grade: 0.09 });
   TRT.base();
+  const VD = 1.9, VT = 1.4;                        // curvas: 1,9s → 3,3s
   TRT.boot((t) => {
     TRT.revela($(".kicker"), t, 0, 0.3);
     TRT.titulo(t, 0.1);
     TRT.revela($("#leg"), t, 0.8, 0.3);
-    barras.forEach((b, i) => {
-      const t0 = 0.9 + i * 0.22;
-      TRT.revela(b.g, t, t0, 0.3);
-      b.g.style.opacity = t >= t0 - 0.02 ? (b.feito ? 0.55 : 1) : 0;
-      TRT.revela(b.dg, t, t0 + 0.15, 0.3);
-      TRT.ponto(b.wg, b.ring, t, 1.9 + 1.1 * (i + 0.5) / 4);
-      b.wg.style.opacity = t >= 1.9 + 1.1 * (i + 0.5) / 4 ? (b.feito ? 0.55 : 1) : 0;
+    TRT.revela($("#b1"), t, 0.9, 0.3); $("#b1").style.opacity = t >= 0.88 ? 0.55 : 0;
+    TRT.revela($("#d1"), t, 1.05, 0.3); $("#d1").style.opacity = t >= 1.03 ? 0.6 : 0;
+    TRT.revela($("#b2"), t, 1.2, 0.36);
+    TRT.revela($("#d2"), t, 1.45, 0.36);
+    Efeitos.drawPath($("#vol"), t, VD, VT);
+    Efeitos.drawPath($("#mIntP"), t, VD + 0.25, VT);
+    WP.forEach((w) => {
+      const tw = VD + VT * w.fr;
+      TRT.ponto(w.g, w.ring, t, tw);
+      w.g.style.opacity = t >= tw ? 1 : 0;
     });
-    Efeitos.drawPath($("#vol"), t, 1.9, 1.1);
-    Efeitos.drawPath($("#mIntP"), t, 2.3, 1.1);
-    const k = E.kick(t, 2.7, 0.5, -10, 0.06);
-    $("#agora").setAttribute("transform", `translate(${W + 12} ${f(40 + k.y)})`);
-    $("#agora").style.opacity = t >= 2.7 ? 1 : 0;
-    $$(".ind").forEach((n, i) => TRT.revela(n, t, 3.3 + i * 0.2, 0.3));
+    const k = E.kick(t, 2.45, 0.5, -10, 0.06);
+    $("#agora").setAttribute("transform", `translate(312 ${f(40 + k.y)})`);
+    $("#agora").style.opacity = t >= 2.45 ? 1 : 0;
+    $$(".ind").forEach((n, i) => TRT.revela(n, t, 3.4 + i * 0.2, 0.3));
   }, 6.0);
 </script>
 </body>

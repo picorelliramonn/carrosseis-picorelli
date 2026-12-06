@@ -105,7 +105,7 @@
   };
 
   // Linha de coordenadas + rodapé fixo.
-  T.base = ({ geo = true } = {}) => {
+  T.base = ({ geo = false } = {}) => {
     if (geo) { const g = document.createElement("div"); g.className = "geo"; g.innerHTML = "JOÃO PESSOA · PB &nbsp;—&nbsp; 7°07′S 34°52′W"; document.body.appendChild(g); }
     const r = document.createElement("div"); r.className = "footer";
     r.innerHTML = '<div class="rule"><i></i></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>';

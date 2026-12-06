@@ -7,9 +7,7 @@
 <style>
   .title { top: 166px; font-size: 128px; }
   #rota { left: 72px; top: 452px; }
-  #cnt { left: 72px; top: 604px; font: 900 64px/1 "InterDisplay", sans-serif; letter-spacing: -0.01em; color: var(--fg); }
-  #cnt small { font: 600 22px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--fg2); margin-left: 14px; }
-  #sub { top: 688px; font-size: 32px; }
+  #sub { top: 636px; font-size: 32px; }
 </style>
 </head>
 <body>
@@ -25,7 +23,6 @@
     <path id="trilha" d="" fill="none" stroke="#E8E9DF" stroke-width="3.5" stroke-dasharray="14 10" stroke-linecap="round" mask="url(#mRota)"/>
     <g id="wps"></g>
   </svg>
-  <div id="cnt" class="num"><span id="km">0.0</span> KM<small>PERCURSO</small></div>
 
   <p class="p" id="sub">5 km, 10 km e 16 km. Resultados reais<br>construídos com <b>método.</b></p>
 
@@ -60,8 +57,6 @@
     TRT.titulo(t, 0.1);
     const u = E.ease.inOutSine(E.prog(t, T0, TD));
     TRT.tracejado($("#mPath"), t, T0, TD);
-    $("#km").textContent = (16 * u).toFixed(1);
-    TRT.surge($("#cnt"), t, 0.7);
     WP.forEach((w) => { TRT.ponto(w.g, w.ring, t, w.km === 0 ? T0 : T0 + TD * inv(w.km / 16)); w.lab.style.opacity = t >= (w.km === 0 ? T0 : T0 + TD * inv(w.km / 16)) - 0.02 ? 1 : 0.35; });
     TRT.revela($("#sub"), t, 1.2, 0.4);
   }, 5.5);
