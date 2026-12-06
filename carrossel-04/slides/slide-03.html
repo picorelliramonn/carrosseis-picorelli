@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="c4.css">
+<style>
+  body { background: var(--bk); }
+  .tag { position: absolute; left: 72px; top: 110px; }
+  .pan { position: absolute; top: 180px; width: 456px; height: 760px; box-shadow: 0 40px 70px rgba(0,0,0,0.6); }
+  .pan .ph { inset: 0; }
+  .pan .fade { bottom: 0; height: 380px; background: linear-gradient(0deg, rgba(11,13,10,1) 0%, rgba(11,13,10,1) 40%, rgba(11,13,10,0) 100%); }
+  .pan .rimt { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ow); }
+  .pan .card { position: absolute; left: 28px; right: 24px; bottom: 30px; }
+  .a { left: 72px; } .a .ph { background-image: url("../fotos/c-anderson.jpg"); background-size: 100% auto; background-position: 50% 0; background-repeat: no-repeat; }
+  .b { left: 552px; } .b .ph { background-image: url("../fotos/c-leandro.jpg"); background-size: 100% auto; background-position: 50% 0; background-repeat: no-repeat; }
+  .card .nome { font-size: 36px; }
+  .card .res { font-size: 22px; }
+  .bar { position: absolute; left: 72px; top: 970px; width: 936px; height: 200px; background: var(--hl); padding: 26px 32px; box-shadow: 12px 12px 0 var(--ol), 0 30px 60px rgba(0,0,0,0.5); border-top: 2px solid var(--ow); }
+  .bar .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .bar .nome { font: 700 40px/1 "BC"; letter-spacing: 0.06em; }
+  .bar .res { margin-top: 12px; font: 700 24px/1.15 "BC"; letter-spacing: 0.1em; }
+  .bar .t { font: 700 78px/0.9 "BC"; font-variant-numeric: tabular-nums; text-align: right; }
+  .bar .pace { margin-top: 10px; font: 600 22px/1 "BC"; letter-spacing: 0.14em; text-align: right; }
+  .bar .pace b { font: 700 28px/1 "BC"; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+  .bar .ticks { position: absolute; left: 32px; right: 32px; bottom: 22px; height: 10px; background: repeating-linear-gradient(90deg, rgba(232,233,223,0.55) 0 2px, transparent 2px 22px); }
+</style></head><body>
+  <div class="tag">Destaques · Masculino</div>
+  <div class="pan a"><div class="ph"></div><div class="fade"></div><i class="rimt"></i>
+    <div class="card"><div class="nome">Anderson Ferreira</div><div class="res">1º Geral 10 km</div>
+      <div class="tempo"><span class="t">38:47</span><span class="pace">Pace <b>3:53</b>/km</span></div></div></div>
+  <div class="pan b"><div class="ph"></div><div class="fade"></div><i class="rimt"></i>
+    <div class="card"><div class="nome">Leandro Lima</div><div class="res">2º Geral 5 km PCD</div>
+      <div class="tempo"><span class="t">19:45</span><span class="pace">Pace <b>3:57</b>/km</span></div></div></div>
+  <div class="bar">
+    <div class="top">
+      <div><div class="nome">CIRIO JOSÉ</div><div class="res">1º FAIXA M-40-49 NOS 16 KM<br>(8º GERAL)</div></div>
+      <div><div class="t">1:05:10</div><div class="pace">PACE <b>4:04</b>/KM</div></div>
+    </div>
+    <i class="ticks"></i>
+  </div>
+  <script src="c4.js"></script>
+</body></html>

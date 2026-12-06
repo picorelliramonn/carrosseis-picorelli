@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="c4.css">
+<style>
+  .panel { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; background: var(--bk); }
+  .slab { position: absolute; left: -40px; top: 990px; width: 1200px; height: 520px; background: linear-gradient(170deg, #2A3A18 0%, var(--ol) 35%, #141C0B 100%); transform: skewY(-6deg); transform-origin: 0 0; border-top: 2px solid var(--ow); box-shadow: 0 -30px 60px rgba(0,0,0,0.6); }
+  .lab { position: absolute; left: 72px; top: 150px; }
+  .h { position: absolute; left: 72px; top: 210px; width: 880px; font-size: 96px; line-height: 0.98; text-transform: uppercase; }
+  .p { position: absolute; left: 72px; top: 610px; width: 880px; font-size: 33px; }
+  /* progressão: degraus de linha que sobem, cada um um ciclo */
+  svg.prog { position: absolute; left: 140px; top: 1010px; overflow: visible; }
+</style></head><body>
+  <div class="panel"></div><div class="slab"></div>
+  <div class="lab lbl">Método</div>
+  <h1 class="h">Meu trabalho não é fazer você correr igual ao outro.</h1>
+  <p class="p">É montar um planejamento que respeita o seu ponto de partida, protege seu corpo da sobrecarga e faz você cruzar a chegada sabendo exatamente o porquê daquele resultado.</p>
+  <svg class="prog" width="760" height="180" viewBox="0 0 760 180" transform="scale(0.85)">
+    <path d="M0 170 H140 V140 H280 V104 H420 V62 H560 V14 H700" fill="none" stroke="#E8E9DF" stroke-width="2.5"/>
+    <g fill="#4F5E34"><rect x="128" y="158" width="24" height="24"/><rect x="268" y="128" width="24" height="24"/><rect x="408" y="92" width="24" height="24"/><rect x="548" y="50" width="24" height="24"/></g>
+    <circle cx="700" cy="14" r="9" fill="#E8E9DF"/>
+    <g style="font:700 16px 'BC';letter-spacing:.18em" fill="#E8E9DF"><text x="0" y="204">PONTO DE PARTIDA</text><text x="610" y="-6">CHEGADA</text></g>
+  </svg>
+  <script src="c4.js"></script>
+</body></html>

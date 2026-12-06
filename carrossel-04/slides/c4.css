@@ -1,0 +1,48 @@
+/* Carrossel 04 — 10 Milhas do Trabalho TRT13 2026. Estático 1080x1350 (4:5).
+   Paleta: #0B0D0A preto · #202D11 oliva escuro · #4F5E34 oliva de destaque (tags/blocos) · #E8E9DF off-white (100% dos textos). */
+@font-face { font-family: "Anton"; src: url("../fonts/Anton.woff2"); }
+@font-face { font-family: "BC"; font-weight: 600; src: url("../fonts/barlow-condensed-latin-600-normal.woff2"); }
+@font-face { font-family: "BC"; font-weight: 700; src: url("../fonts/barlow-condensed-latin-700-normal.woff2"); }
+@font-face { font-family: "T"; font-weight: 500; src: url("../../fonts/Inter-Medium.otf"); }
+@font-face { font-family: "T"; font-weight: 600; src: url("../../fonts/Inter-SemiBold.otf"); }
+
+:root { --bk: #0B0D0A; --ol: #202D11; --hl: #4F5E34; --ow: #E8E9DF; --m: 72px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bk); }
+body { position: relative; color: var(--ow); font-family: "T", sans-serif; -webkit-font-smoothing: antialiased; }
+.abs { position: absolute; }
+
+/* Foto: cor real, contraste editorial leve já aplicado no recorte */
+.ph { position: absolute; background-size: cover; background-position: center; overflow: hidden; }
+.fade { position: absolute; left: 0; right: 0; pointer-events: none; }
+
+/* Tag oliva */
+.tag { display: inline-flex; align-items: center; gap: 12px; background: var(--hl); padding: 11px 18px 10px; font: 700 26px/1 "BC"; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ow); }
+.tag::before { content: ""; width: 8px; height: 8px; background: var(--ow); }
+
+/* Tipografia */
+.hero { font: 400 150px/0.92 "Anton"; letter-spacing: 0.005em; text-transform: uppercase; color: var(--ow); }
+.h { font: 400 76px/1.0 "Anton"; letter-spacing: 0.01em; color: var(--ow); }
+.p { font: 500 30px/1.42 "T"; color: var(--ow); }
+.p b { font-weight: 600; }
+.lbl { font: 700 22px/1 "BC"; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ow); }
+.num { font-family: "BC"; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; color: var(--ow); }
+
+/* Filetes de luz de recorte */
+.rim { position: absolute; background: var(--ow); }
+
+/* Card de telemetria */
+.card .nome { font: 700 34px/1 "BC"; letter-spacing: 0.06em; text-transform: uppercase; }
+.card .res { margin-top: 10px; display: inline-block; background: var(--hl); padding: 7px 10px 6px; font: 700 21px/1 "BC"; letter-spacing: 0.1em; text-transform: uppercase; }
+.card .tempo { margin-top: 14px; display: flex; align-items: baseline; gap: 18px; }
+.card .tempo .t { font: 700 64px/0.9 "BC"; font-variant-numeric: tabular-nums; }
+.card .tempo .pace { font: 600 22px/1 "BC"; letter-spacing: 0.14em; text-transform: uppercase; }
+.card .tempo .pace b { font: 700 28px/1 "BC"; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+
+/* Granulação fina */
+.grain { position: absolute; inset: 0; width: 1080px; height: 1350px; opacity: 0.08; mix-blend-mode: overlay; pointer-events: none; z-index: 50; }
+
+/* Rodapé discreto */
+.sig { position: absolute; left: var(--m); bottom: 64px; z-index: 40; }
+.sig .rule { width: 340px; height: 1px; background: var(--ow); opacity: 0.6; margin-bottom: 12px; }
+.sig .l { font: 600 18px/1 "BC"; letter-spacing: 0.3em; color: var(--ow); }
