@@ -1,0 +1,20 @@
+{
+  "nome": "story-ultima-trilha-paisagens",
+  "bpm": 160,
+  "duracao": 24.0,
+  "cortes": [0, 3.0, 6.0, 7.5, 9.0, 10.5, 13.5, 16.5],
+  "impactos_extra": [15.0],
+  "previews": [1.5, 4.5, 6.6, 8.4, 10.2, 12.4, 14.2, 15.8, 19.0, 23.5],
+  "variantes": ["so-impactos"],
+  "tratamento": {"saturacao": 0.88, "contraste": 1.08, "brilho": -0.02},
+  "fundos": {
+    "c1": {"clips": [{"video": "midia/nascer-sol.mp4", "de": 0.5, "ate": 3.5, "dur": 3.0}]},
+    "c2": {"clips": [{"video": "midia/falesia.mp4", "de": 0.0, "ate": 3.0, "dur": 3.0}]},
+    "c3": {"clips": [{"video": "midia/praia-balanco.mp4", "de": 0.0, "ate": 0.8, "dur": 1.5, "suave": true}]},
+    "c4": {"clips": [{"video": "midia/falesia.mp4", "de": 3.2, "ate": 4.7, "dur": 1.5}]},
+    "c5": {"clips": [{"video": "midia/praia-balanco.mp4", "de": 6.2, "ate": 7.7, "dur": 1.5}]},
+    "c7": {"clips": [{"video": "midia/turma-praia.mp4", "de": 3.0, "ate": 4.5, "dur": 1.5},
+                     {"video": "midia/praia-balanco.mp4", "de": 7.8, "ate": 9.3, "dur": 1.5}]},
+    "c8": {"clips": [{"video": "midia/nascer-sol.mp4", "de": 3.6, "ate": 9.4, "dur": 7.5, "suave": true}]}
+  }
+}
