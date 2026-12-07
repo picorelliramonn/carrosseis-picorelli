@@ -1,0 +1,17 @@
+{
+  "nome": "story-ultima-trilha-adventure",
+  "duracao": 24.0,
+  "cortes": [0, 2.5, 6.0, 9.5, 11.5, 14.0, 17.0],
+  "impactos_extra": [10.5],
+  "previews": [1.2, 4.6, 7.6, 10.8, 13.2, 15.5, 19.5, 23.5],
+  "variantes": ["so-impactos"],
+  "tratamento": {"saturacao": 0.72, "contraste": 1.10, "brilho": -0.02},
+  "fundos": {
+    "c1": {"clips": [{"video": "midia/trilha-a.mp4", "de": 0.45, "ate": 1.95, "dur": 2.5, "suave": true}]},
+    "c3": {"clips": [{"video": "midia/trilha-a.mp4", "de": 2.0, "ate": 3.65, "dur": 3.5, "suave": true}]},
+    "c4": {"foto": "midia/foto-atleta.jpg", "pos": [0.5, 0.35]},
+    "c5": {"clips": [{"video": "midia/trilha-b.mp4", "de": 1.0, "ate": 3.5, "dur": 2.5}]},
+    "c6": {"clips": [{"video": "midia/trilha-a.mp4", "de": 3.75, "ate": 5.6, "dur": 3.0, "suave": true}]},
+    "c7": {"foto": "midia/foto-grupo.jpg", "pos": [0.5, 0.4]}
+  }
+}
