@@ -1,0 +1,21 @@
+{
+  "nome": "story-ultima-trilha-litoral-sul",
+  "duracao": 24.0,
+  "cortes": [0, 6.5, 10.5, 12.5, 14.5, 17.0, 19.5],
+  "impactos_extra": [18.5],
+  "previews": [1.5, 5.5, 8.0, 11.3, 13.4, 16.0, 17.8, 18.9, 21.5, 23.5],
+  "variantes": ["so-impactos"],
+  "tratamento": {"saturacao": 0.78, "contraste": 1.08, "brilho": -0.02},
+  "fundos": {
+    "c1": {"clips": [{"video": "midia/fala.mp4", "de": 0.25, "ate": 6.75, "dur": 6.5}]},
+    "c2": {"clips": [{"video": "midia/fala.mp4", "de": 6.85, "ate": 10.85, "dur": 4.0}]},
+    "c3": {"foto": "midia/foto-atleta.jpg", "pos": [0.5, 0.35]},
+    "c4": {"clips": [{"video": "midia/trilha-a.mp4", "de": 3.75, "ate": 5.6, "dur": 2.0, "suave": true}]},
+    "c6": {"clips": [{"video": "midia/fala.mp4", "de": 11.0, "ate": 12.5, "dur": 1.5},
+                     {"video": "midia/trilha-a.mp4", "de": 4.7, "ate": 5.6, "dur": 1.0, "suave": true}]},
+    "c7": {"foto": "midia/foto-grupo.jpg", "pos": [0.5, 0.4]}
+  },
+  "voz": {"arquivo": "midia/fala-voz.wav",
+          "trechos": [{"de": 0.25, "ate": 6.75, "em": 0.0}, {"de": 6.85, "ate": 10.55, "em": 6.5}, {"de": 11.0, "ate": 12.55, "em": 17.0}],
+          "trilha_abaixo_db": 13}
+}

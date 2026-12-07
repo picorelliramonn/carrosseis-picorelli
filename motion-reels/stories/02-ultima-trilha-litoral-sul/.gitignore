@@ -1,0 +1,5 @@
+midia/*.mp4
+midia/fala-voz.wav
+story-*.mp4
+.frames-video/
+.tmp/
