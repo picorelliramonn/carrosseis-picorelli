@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Story · Dúvidas Prova dos Guerreiros Penha</title>
+<style>
+@font-face { font-family: "Anton"; src: url("fonts/Anton.woff2"); }
+@font-face { font-family: "BC"; font-weight: 600; src: url("fonts/barlow-condensed-latin-600-normal.woff2"); }
+@font-face { font-family: "BC"; font-weight: 700; src: url("fonts/barlow-condensed-latin-700-normal.woff2"); }
+:root { --bg: #1A1513; --sand: #E3CF8E; --off: #F3EEE4; --sec: #B9AE9C; --brown: #5A4E4A; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { position: relative; color: var(--off); -webkit-font-smoothing: antialiased; }
+.abs { position: absolute; }
+#foto { inset: 0; background: url(midia/escadaria.jpg) center/cover; transform-origin: 50% 40%; }
+#veu { inset: 0; background: rgba(26, 21, 19, 0.70); }
+.mask { overflow: hidden; display: block; }
+.mask > span { display: block; }
+#t1 { left: 0; right: 0; top: 268px; text-align: center; font: 400 104px/1.12 "Anton"; letter-spacing: 0.01em; text-transform: uppercase; }
+#t2 { left: 0; right: 0; top: 400px; text-align: center; font: 700 34px/1 "BC"; letter-spacing: 0.5em; color: var(--sand); padding-left: 0.5em; }
+#t2 span { display: inline-block; }
+#cam { left: 140px; top: 470px; width: 800px; height: 938px; perspective: 1600px; }
+#cam .in { position: absolute; inset: 0; transform-origin: 50% 70%; }
+#cam img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 40px 40px rgba(0,0,0,0.55)); }
+#rim { position: absolute; inset: 0; -webkit-mask: url(midia/camisa.png) center/100% 100% no-repeat; mix-blend-mode: screen; }
+#sombra { left: 290px; top: 1385px; width: 500px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.5); filter: blur(18px); }
+#zona { left: 0; top: 0; width: 1080px; height: 1920px; }
+.slot { left: 0; right: 0; top: 1392px; text-align: center; font: 400 78px/1.15 "Anton"; text-transform: uppercase; }
+.slot b { font-weight: 400; color: var(--sand); }
+#chips { left: 0; right: 0; top: 1500px; display: flex; justify-content: center; gap: 14px; }
+.chip { border: 2px solid var(--sand); color: var(--sand); font: 700 28px/1 "BC"; letter-spacing: 0.16em; padding: 10px 16px 8px; text-transform: uppercase; }
+#foot { left: 72px; top: 1578px; font: 700 20px/1 "BC"; letter-spacing: 0.24em; color: var(--sec); border-top: 1px solid rgba(243,238,228,0.45); padding-top: 10px; }
+#grao { inset: 0; opacity: 0.08; mix-blend-mode: overlay; }
+</style></head>
+<body>
+<div id="foto" class="abs"></div>
+<div id="veu" class="abs"></div>
+<svg class="abs" id="linhas" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0">
+  <path id="elev" d="M-20 1470 L250 1270 C300 1236 340 1228 420 1224 L1100 1190" fill="none" stroke="#E3CF8E" stroke-width="3" stroke-linecap="round"/>
+  <path id="elevP" d="M-20 1470 L250 1270 C300 1236 340 1228 420 1224 L1100 1190" fill="none" stroke="#F3EEE4" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div id="t1" class="abs mask"><span>Prova dos Guerreiros</span></div>
+<div id="t2" class="abs"></div>
+<div id="sombra" class="abs"></div>
+<div id="cam" class="abs"><div class="in"><img src="midia/camisa.png" alt=""><div id="rim"></div></div></div>
+<svg class="abs" id="zona" viewBox="0 0 1080 1920">
+  <g fill="none" stroke="#E3CF8E" stroke-width="4" stroke-linecap="square">
+    <path class="br" d="M150 1110 V1050 H210"/><path class="br" d="M870 1050 H930 V1110"/>
+    <path class="br" d="M930 1300 V1360 H870"/><path class="br" d="M210 1360 H150 V1300"/>
+  </g>
+</svg>
+<div class="abs slot mask" id="s1"><span>A escadaria te <b>espera.</b></span></div>
+<div class="abs slot mask" id="s2"><span>Ficou com <b>dúvida?</b></span></div>
+<div class="abs slot mask" id="s3"><span>Manda na <b>caixinha ↑</b></span></div>
+<div id="chips" class="abs"><div class="chip">Percurso</div><div class="chip">Kit</div><div class="chip">Horário</div><div class="chip">Categorias</div></div>
+<div id="foot" class="abs">PICORELLI ASSESSORIA ESPORTIVA</div>
+<svg id="grao" class="abs" viewBox="0 0 1080 1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>
+<script src="../../prova-dos-guerreiros/_base/engine.js"></script>
+<script>
+const E = window.Engine, { clamp, lerp, ease, prog, bump, kick, outBack } = E;
+const $ = (s) => document.querySelector(s);
+const PENHA = "PENHA · ESCADARIA";
+$("#t2").innerHTML = [...PENHA].map((c) => `<span>${c === " " ? "&nbsp;" : c}</span>`).join("");
+const letras = [...document.querySelectorAll("#t2 span")];
+const elev = $("#elev"), elevP = $("#elevP"), L = elev.getTotalLength();
+const brs = [...document.querySelectorAll(".br")];
+const chips = [...document.querySelectorAll(".chip")];
+
+// Revelação por máscara: entra de baixo (t0..t0+0.45) e sai para cima (t1..t1+0.3)
+function slot(el, t, t0, t1 = 99) {
+  const a = ease.outCubic(prog(t, t0, 0.45)), b = ease.inOutCubic(prog(t, t1, 0.3));
+  el.firstElementChild.style.transform = `translateY(${(1 - a) * 105 - b * 105}%)`;
+  el.style.visibility = a > 0 && b < 1 ? "visible" : "hidden";
+}
+
+window.seek = function (t) {
+  // Fundo: zoom contínuo lento (1,00 → 1,05)
+  $("#foto").style.transform = `scale(${lerp(1, 1.05, ease.inOutSine(prog(t, 0, 10)))})`;
+  // Linha de elevação (como a estampa) se desenha 0–1,5 s; pulso claro percorre a linha a cada compasso até 8,5 s
+  elev.style.strokeDasharray = L; elev.style.strokeDashoffset = L * (1 - ease.inOutCubic(prog(t, 0, 1.5)));
+  elev.style.opacity = 0.75;
+  const k = Math.floor((t - 2) / 2), u = (t - 2) / 2 - k;
+  const ativo = t >= 2 && t < 8.5 && u < 0.9;
+  elevP.style.strokeDasharray = `90 ${L}`; elevP.style.strokeDashoffset = 90 - u / 0.9 * (L + 90);
+  elevP.style.opacity = ativo ? 0.85 * Math.sin(Math.PI * u / 0.9) : 0;
+  // Título
+  slot($("#t1"), t, 0.5);
+  letras.forEach((s, i) => { const p = ease.outCubic(prog(t, 1.0 + i * 0.025, 0.35)); s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 18}px)`; });
+  // Camisa: entra com peso (1,5 s), respira em 3D (±3°) e volta ao repouso às 8,5 s
+  const pe = prog(t, 1.5, 0.8), sc = lerp(1.08, 1, ease.outCubic(pe)), ty = (1 - outBack(pe, 1.3)) * 90;
+  const kk = kick(t, 2.3, 0.6, 10, 0.03);
+  const resp = bump(t, 2.5, 6.0);
+  const ry = 3 * Math.sin(2 * Math.PI * (t - 2.5) / 3) * resp, rx = -1.2 * Math.sin(2 * Math.PI * (t - 2.5) / 6) * resp;
+  const cam = $("#cam .in");
+  cam.style.opacity = ease.outCubic(prog(t, 1.5, 0.4));
+  cam.style.transform = `translateY(${ty + kk.y}px) scale(${sc * kk.sx}, ${sc * kk.sy}) rotateY(${ry}deg) rotateX(${rx}deg)`;
+  $("#sombra").style.opacity = ease.outCubic(prog(t, 1.7, 0.6)) * (1 - 0.15 * resp);
+  // Luz de recorte: faixa areia atravessa a camisa (2,6–3,6 s e 6,6–7,6 s)
+  const sw = (t0) => prog(t, t0, 1.0);
+  const r = t < 5 ? sw(2.6) : sw(6.6), on = (t >= 2.6 && t < 3.6) || (t >= 6.6 && t < 7.6);
+  $("#rim").style.background = `linear-gradient(105deg, transparent ${r * 140 - 30}%, rgba(227,207,142,0.32) ${r * 140 - 15}%, transparent ${r * 140}%)`;
+  $("#rim").style.opacity = on ? 1 : 0;
+  // Faixa de texto inferior (troca por batida)
+  slot($("#s1"), t, 2.5, 4.3); slot($("#s2"), t, 4.5, 6.8); slot($("#s3"), t, 7.0);
+  const pulso = bump(t, 7.5, 0.5) + bump(t, 8.0, 0.5);
+  $("#s3 span").style.transform += ` scale(${1 + 0.035 * pulso})`;
+  // Etiquetas: uma por batida (5,0 / 5,5 / 6,0 / 6,5)
+  chips.forEach((c, i) => { const p = prog(t, 5.0 + i * 0.5, 0.45); c.style.opacity = ease.outCubic(clamp(p * 2)); c.style.transform = `scale(${lerp(0.7, 1, outBack(p, 2))})`; });
+  // Cantoneiras da área da caixinha (7,0–7,5 s)
+  brs.forEach((b, i) => { const l = 120; b.style.strokeDasharray = l; b.style.strokeDashoffset = l * (1 - ease.outCubic(prog(t, 7.0 + i * 0.06, 0.4))); });
+  $("#foot").style.opacity = ease.outCubic(prog(t, 1.0, 0.5));
+};
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]).then(() => window.seek(0));
+</script>
+</body></html>
