@@ -14,20 +14,25 @@ body { position: relative; color: var(--off); -webkit-font-smoothing: antialiase
 #veu { inset: 0; background: rgba(26, 21, 19, 0.70); }
 .mask { overflow: hidden; display: block; }
 .mask > span { display: block; }
-#t1 { left: 0; right: 0; top: 268px; text-align: center; font: 400 104px/1.12 "Anton"; letter-spacing: 0.01em; text-transform: uppercase; }
-#t2 { left: 0; right: 0; top: 400px; text-align: center; font: 700 34px/1 "BC"; letter-spacing: 0.5em; color: var(--sand); padding-left: 0.5em; }
+#t1 { left: 0; right: 0; top: 418px; text-align: center; font: 400 88px/1.12 "Anton"; letter-spacing: 0.01em; text-transform: uppercase; }
+#t2 { left: 0; right: 0; top: 528px; text-align: center; font: 700 30px/1 "BC"; letter-spacing: 0.5em; color: var(--sand); padding-left: 0.5em; }
 #t2 span { display: inline-block; }
-#cam { left: 140px; top: 470px; width: 800px; height: 938px; perspective: 1600px; }
+#cam { left: 240px; top: 590px; width: 600px; height: 703px; perspective: 1600px; }
 #cam .in { position: absolute; inset: 0; transform-origin: 50% 70%; }
 #cam img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 40px 40px rgba(0,0,0,0.55)); }
 #rim { position: absolute; inset: 0; -webkit-mask: url(midia/camisa.png) center/100% 100% no-repeat; mix-blend-mode: screen; }
-#sombra { left: 290px; top: 1385px; width: 500px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.5); filter: blur(18px); }
+#sombra { left: 340px; top: 1272px; width: 400px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.5); filter: blur(18px); }
 #zona { left: 0; top: 0; width: 1080px; height: 1920px; }
-.slot { left: 0; right: 0; top: 1392px; text-align: center; font: 400 78px/1.15 "Anton"; text-transform: uppercase; }
+.slot { left: 0; right: 0; top: 1316px; text-align: center; font: 400 70px/1.15 "Anton"; text-transform: uppercase; }
 .slot b { font-weight: 400; color: var(--sand); }
-#chips { left: 0; right: 0; top: 1500px; display: flex; justify-content: center; gap: 14px; }
-.chip { border: 2px solid var(--sand); color: var(--sand); font: 700 28px/1 "BC"; letter-spacing: 0.16em; padding: 10px 16px 8px; text-transform: uppercase; }
-#foot { left: 72px; top: 1578px; font: 700 20px/1 "BC"; letter-spacing: 0.24em; color: var(--sec); border-top: 1px solid rgba(243,238,228,0.45); padding-top: 10px; }
+#chips { left: 0; right: 0; top: 1412px; display: flex; justify-content: center; gap: 14px; }
+.chip { border: 2px solid var(--sand); color: var(--sand); font: 700 25px/1 "BC"; letter-spacing: 0.16em; padding: 10px 16px 8px; text-transform: uppercase; }
+#tfs { left: 375px; top: 262px; width: 330px; }
+#porto { left: 285px; top: 322px; width: 205px; }
+#div { left: 526px; top: 317px; width: 2px; height: 84px; background: rgba(243,238,228,0.7); }
+#tf { left: 564px; top: 323px; width: 230px; transform-origin: 50% 50%; }
+#tfbar { left: 220px; top: 980px; width: 640px; height: 3px; background: var(--sand); transform-origin: 0 50%; }
+#apoio { left: 260px; top: 1482px; width: 560px; }
 #grao { inset: 0; opacity: 0.08; mix-blend-mode: overlay; }
 </style></head>
 <body>
@@ -43,15 +48,17 @@ body { position: relative; color: var(--off); -webkit-font-smoothing: antialiase
 <div id="cam" class="abs"><div class="in"><img src="midia/camisa.png" alt=""><div id="rim"></div></div></div>
 <svg class="abs" id="zona" viewBox="0 0 1080 1920">
   <g fill="none" stroke="#E3CF8E" stroke-width="4" stroke-linecap="square">
-    <path class="br" d="M150 1110 V1050 H210"/><path class="br" d="M870 1050 H930 V1110"/>
-    <path class="br" d="M930 1300 V1360 H870"/><path class="br" d="M210 1360 H150 V1300"/>
+    <path class="br" d="M180 1085 V1030 H235"/><path class="br" d="M845 1030 H900 V1085"/>
+    <path class="br" d="M900 1245 V1300 H845"/><path class="br" d="M235 1300 H180 V1245"/>
   </g>
 </svg>
 <div class="abs slot mask" id="s1"><span>A escadaria te <b>espera.</b></span></div>
 <div class="abs slot mask" id="s2"><span>Ficou com <b>dúvida?</b></span></div>
 <div class="abs slot mask" id="s3"><span>Manda na <b>caixinha ↑</b></span></div>
 <div id="chips" class="abs"><div class="chip">Percurso</div><div class="chip">Kit</div><div class="chip">Horário</div><div class="chip">Categorias</div></div>
-<div id="foot" class="abs">PICORELLI ASSESSORIA ESPORTIVA</div>
+<img id="tfs" class="abs" src="midia/tfs.png" alt=""><img id="porto" class="abs" src="midia/porto.png" alt=""><div id="div" class="abs"></div>
+<div id="tfbar" class="abs"></div><img id="tf" class="abs" src="midia/tf.png" alt="">
+<img id="apoio" class="abs" src="midia/apoio.png" alt="">
 <svg id="grao" class="abs" viewBox="0 0 1080 1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>
 <script src="../../prova-dos-guerreiros/_base/engine.js"></script>
 <script>
@@ -73,40 +80,49 @@ function slot(el, t, t0, t1 = 99) {
 
 window.seek = function (t) {
   // Fundo: zoom contínuo lento (1,00 → 1,05)
-  $("#foto").style.transform = `scale(${lerp(1, 1.05, ease.inOutSine(prog(t, 0, 10)))})`;
+  $("#foto").style.transform = `scale(${lerp(1, 1.05, ease.inOutSine(prog(t, 0, 12)))})`;
   // Linha de elevação (como a estampa) se desenha 0–1,5 s; pulso claro percorre a linha a cada compasso até 8,5 s
   elev.style.strokeDasharray = L; elev.style.strokeDashoffset = L * (1 - ease.inOutCubic(prog(t, 0, 1.5)));
   elev.style.opacity = 0.75;
   const k = Math.floor((t - 2) / 2), u = (t - 2) / 2 - k;
-  const ativo = t >= 2 && t < 8.5 && u < 0.9;
+  const ativo = t >= 2 && t < 10.5 && u < 0.9;
   elevP.style.strokeDasharray = `90 ${L}`; elevP.style.strokeDashoffset = 90 - u / 0.9 * (L + 90);
   elevP.style.opacity = ativo ? 0.85 * Math.sin(Math.PI * u / 0.9) : 0;
   // Título
-  slot($("#t1"), t, 0.5);
-  letras.forEach((s, i) => { const p = ease.outCubic(prog(t, 1.0 + i * 0.025, 0.35)); s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 18}px)`; });
+  slot($("#t1"), t, 2.0);
+  letras.forEach((s, i) => { const p = ease.outCubic(prog(t, 2.4 + i * 0.025, 0.35)); s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 18}px)`; });
   // Camisa: entra com peso (1,5 s), respira em 3D (±3°) e volta ao repouso às 8,5 s
-  const pe = prog(t, 1.5, 0.8), sc = lerp(1.08, 1, ease.outCubic(pe)), ty = (1 - outBack(pe, 1.3)) * 90;
-  const kk = kick(t, 2.3, 0.6, 10, 0.03);
-  const resp = bump(t, 2.5, 6.0);
-  const ry = 3 * Math.sin(2 * Math.PI * (t - 2.5) / 3) * resp, rx = -1.2 * Math.sin(2 * Math.PI * (t - 2.5) / 6) * resp;
+  const pe = prog(t, 2.5, 0.8), sc = lerp(1.08, 1, ease.outCubic(pe)), ty = (1 - outBack(pe, 1.3)) * 90;
+  const kk = kick(t, 3.3, 0.6, 10, 0.03);
+  const resp = bump(t, 3.5, 7.0);
+  const ry = 3 * Math.sin(2 * Math.PI * (t - 3.5) / 3.5) * resp, rx = -1.2 * Math.sin(2 * Math.PI * (t - 3.5) / 7) * resp;
   const cam = $("#cam .in");
-  cam.style.opacity = ease.outCubic(prog(t, 1.5, 0.4));
+  cam.style.opacity = ease.outCubic(prog(t, 2.5, 0.4));
   cam.style.transform = `translateY(${ty + kk.y}px) scale(${sc * kk.sx}, ${sc * kk.sy}) rotateY(${ry}deg) rotateX(${rx}deg)`;
-  $("#sombra").style.opacity = ease.outCubic(prog(t, 1.7, 0.6)) * (1 - 0.15 * resp);
+  $("#sombra").style.opacity = ease.outCubic(prog(t, 2.7, 0.6)) * (1 - 0.15 * resp);
   // Luz de recorte: faixa areia atravessa a camisa (2,6–3,6 s e 6,6–7,6 s)
   const sw = (t0) => prog(t, t0, 1.0);
-  const r = t < 5 ? sw(2.6) : sw(6.6), on = (t >= 2.6 && t < 3.6) || (t >= 6.6 && t < 7.6);
+  const r = t < 6 ? sw(3.6) : sw(8.6), on = (t >= 3.6 && t < 4.6) || (t >= 8.6 && t < 9.6);
   $("#rim").style.background = `linear-gradient(105deg, transparent ${r * 140 - 30}%, rgba(227,207,142,0.32) ${r * 140 - 15}%, transparent ${r * 140}%)`;
   $("#rim").style.opacity = on ? 1 : 0;
   // Faixa de texto inferior (troca por batida)
-  slot($("#s1"), t, 2.5, 4.3); slot($("#s2"), t, 4.5, 6.8); slot($("#s3"), t, 7.0);
-  const pulso = bump(t, 7.5, 0.5) + bump(t, 8.0, 0.5);
+  slot($("#s1"), t, 3.5, 5.8); slot($("#s2"), t, 6.0, 8.3); slot($("#s3"), t, 8.5);
+  const pulso = bump(t, 9.0, 0.5) + bump(t, 9.5, 0.5);
   $("#s3 span").style.transform += ` scale(${1 + 0.035 * pulso})`;
   // Etiquetas: uma por batida (5,0 / 5,5 / 6,0 / 6,5)
-  chips.forEach((c, i) => { const p = prog(t, 5.0 + i * 0.5, 0.45); c.style.opacity = ease.outCubic(clamp(p * 2)); c.style.transform = `scale(${lerp(0.7, 1, outBack(p, 2))})`; });
+  chips.forEach((c, i) => { const p = prog(t, 6.5 + i * 0.5, 0.45); c.style.opacity = ease.outCubic(clamp(p * 2)); c.style.transform = `scale(${lerp(0.7, 1, outBack(p, 2))})`; });
   // Cantoneiras da área da caixinha (7,0–7,5 s)
-  brs.forEach((b, i) => { const l = 120; b.style.strokeDasharray = l; b.style.strokeDashoffset = l * (1 - ease.outCubic(prog(t, 7.0 + i * 0.06, 0.4))); });
-  $("#foot").style.opacity = ease.outCubic(prog(t, 1.0, 0.5));
+  brs.forEach((b, i) => { const l = 120; b.style.strokeDasharray = l; b.style.strokeDashoffset = l * (1 - ease.outCubic(prog(t, 8.5 + i * 0.06, 0.4))); });
+  // Patrocínio: tfsports apresenta → TRACK & FIELD EXPERIENCE em destaque no centro → assenta no selo do topo
+  $("#tfs").style.opacity = ease.outCubic(prog(t, 0.15, 0.5));
+  const hin = ease.outCubic(prog(t, 0.2, 0.6)), mv = ease.inOutCubic(prog(t, 1.5, 0.6));
+  const s0 = 640 / 230, dx = 540 - 679, dy = 870 - 359;
+  $("#tf").style.opacity = hin;
+  $("#tf").style.transform = `translate(${dx * (1 - mv)}px, ${dy * (1 - mv) + (1 - hin) * 30}px) scale(${lerp(s0 * lerp(1.06, 1, hin), 1, mv)})`;
+  $("#tfbar").style.transform = `scaleX(${ease.inOutCubic(prog(t, 0.6, 0.6))})`;
+  $("#tfbar").style.opacity = 1 - ease.outCubic(prog(t, 1.4, 0.3));
+  ["#porto", "#div"].forEach((q, i) => { $(q).style.opacity = ease.outCubic(prog(t, 1.9 + i * 0.1, 0.4)); });
+  $("#apoio").style.opacity = 0.9 * ease.outCubic(prog(t, 3.0, 0.6));
 };
 window.ready = Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]).then(() => window.seek(0));
 </script>
