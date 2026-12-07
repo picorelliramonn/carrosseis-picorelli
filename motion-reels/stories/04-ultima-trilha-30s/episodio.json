@@ -1,0 +1,24 @@
+{
+  "nome": "story-ultima-trilha-30s",
+  "bpm": 160,
+  "duracao": 30.0,
+  "cortes": [0, 3.0, 6.0, 7.5, 9.0, 10.5, 12.0, 15.0, 16.5, 18.0, 19.5, 21.0],
+  "impactos_extra": [4.5],
+  "previews": [1.5, 3.8, 5.2, 6.4, 8.2, 9.7, 11.2, 13.5, 15.7, 17.2, 18.7, 20.2, 24.0, 29.5],
+  "variantes": ["so-impactos"],
+  "tratamento": {"saturacao": 0.88, "contraste": 1.08, "brilho": -0.02},
+  "fundos": {
+    "c1": {"clips": [{"video": "midia/amanhecer.mp4", "de": 0.5, "ate": 3.5, "dur": 3.0}]},
+    "c2": {"clips": [{"video": "midia/turma-gramado.mp4", "de": 1.9, "ate": 2.9, "dur": 1.5, "suave": true},
+                     {"video": "midia/turma-rosa.mp4", "de": 0.5, "ate": 2.0, "dur": 1.5}]},
+    "c3": {"clips": [{"video": "midia/falesia-caminhada.mp4", "de": 1.0, "ate": 2.5, "dur": 1.5}]},
+    "c4": {"foto": "midia/foto-falesia.jpg", "pos": [0.5, 0.5]},
+    "c5": {"foto": "midia/foto-aerea.jpg", "pos": [0.5, 0.5]},
+    "c6": {"clips": [{"video": "midia/falesia-caminhada.mp4", "de": 5.5, "ate": 7.0, "dur": 1.5}]},
+    "c8": {"clips": [{"video": "midia/turma-gramado.mp4", "de": 5.0, "ate": 6.5, "dur": 1.5}]},
+    "c9": {"foto": "midia/foto-placas.jpg", "pos": [0.5, 0.5]},
+    "c10": {"foto": "midia/foto-mirante.jpg", "pos": [0.5, 0.5]},
+    "c11": {"clips": [{"video": "midia/turma-gramado.mp4", "de": 17.0, "ate": 18.5, "dur": 1.5}]},
+    "c12": {"clips": [{"video": "midia/turma-gramado.mp4", "de": 8.0, "ate": 15.5, "dur": 9.0, "suave": true}]}
+  }
+}
