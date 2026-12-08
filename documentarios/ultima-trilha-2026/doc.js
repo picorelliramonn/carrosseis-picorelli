@@ -158,16 +158,24 @@
       mk(cn, "path", { d: d + "Z" });
     }
     const b = $("#barras"), x0 = 72, px = 88.8;          // escala 0–10 km na largura útil
-    const LIN = [["FALÉSIAS", "3,2 KM", 0, 3.2], ["BRAVO", "4 A 6 KM", 4, 6], ["ALPHA", "8 A 10 KM", 8, 10]];
+    // [categoria, rótulo, km de falésias, mín, máx] — falésias em oliva, resto do percurso em branco, faixa mín–máx em #4F5E34
+    const LIN = [["BRAVO", "4 A 6 KM · 3,2 KM FALÉSIAS", 3.2, 4, 6], ["ALPHA", "8 A 10 KM · ±6 KM FALÉSIAS", 6, 8, 10]];
     els.barras = LIN.map((l, i) => {
-      const y = 1100 + i * 70;
+      const y = 1110 + i * 76;
       const tx = mk(b, "text", { x: x0, y, class: "barlab" });
       tx.innerHTML = `${l[0]} <tspan class="s">· ${l[1]}</tspan>`;
       mk(b, "rect", { x: x0, y: y + 14, width: 10 * px, height: 14, fill: "rgba(245,245,245,0.08)" });
-      const cheio = mk(b, "rect", { x: x0, y: y + 14, width: 0, height: 14, fill: i === 0 ? "#73874D" : "#F5F5F5" });
-      const faixa = mk(b, "rect", { x: x0 + l[2] * px, y: y + 14, width: 0, height: 14, fill: "#4F5E34" });
-      return { tx, cheio, faixa, l };
+      const resto = mk(b, "rect", { x: x0, y: y + 14, width: 0, height: 14, fill: "#F5F5F5" });
+      const fal = mk(b, "rect", { x: x0, y: y + 14, width: 0, height: 14, fill: "#73874D" });
+      const faixa = mk(b, "rect", { x: x0 + l[3] * px, y: y + 14, width: 0, height: 14, fill: "#4F5E34" });
+      return { tx, resto, fal, faixa, l };
     });
+    const lg = mk(b, "g");
+    mk(lg, "rect", { x: x0, y: 1252, width: 14, height: 14, fill: "#73874D" });
+    const lt = mk(lg, "text", { x: x0 + 24, y: 1265, class: "escala" }); lt.textContent = "FALÉSIAS";
+    mk(lg, "rect", { x: x0 + 170, y: 1252, width: 14, height: 14, fill: "#4F5E34" });
+    const lt2 = mk(lg, "text", { x: x0 + 194, y: 1265, class: "escala" }); lt2.textContent = "VARIAÇÃO DO PERCURSO";
+    els.legBarras = lg;
     for (const k of [0, 5, 10]) {
       mk(b, "line", { x1: x0 + k * px, x2: x0 + k * px, y1: 1300, y2: 1312, stroke: "#B8BBC2", "stroke-width": 2 });
       const e = mk(b, "text", { x: x0 + k * px - (k === 10 ? 60 : 0), y: 1332, class: "escala" }); e.textContent = `${k} KM`;
@@ -190,12 +198,14 @@
       FX.clipReveal(k, t - t0, 0, 0.3);
     }
     els.barras.forEach((r, i) => {
-      const t0 = M.panoramica + 0.5 + i * E.BEAT, u = E.ease.outCubic(prog(t, t0, 0.45));
-      const px = 88.8, l = r.l;
-      r.cheio.setAttribute("width", f(u * (i === 0 ? l[3] : l[2]) * px, 1));
-      r.faixa.setAttribute("width", f(i === 0 ? 0 : E.ease.outCubic(prog(t, t0 + 0.3, 0.35)) * (l[3] - l[2]) * px, 1));
+      const t0 = M.panoramica + 0.5 + i * E.BEAT, px = 88.8, l = r.l;
+      const u = E.ease.outCubic(prog(t, t0, 0.45));
+      r.fal.setAttribute("width", f(u * l[2] * px, 1));
+      r.resto.setAttribute("width", f(u * l[3] * px, 1));
+      r.faixa.setAttribute("width", f(E.ease.outCubic(prog(t, t0 + 0.3, 0.35)) * (l[4] - l[3]) * px, 1));
       r.tx.style.opacity = f(clamp((t - t0) / 0.15), 3);
     });
+    els.legBarras.style.opacity = f(clamp((t - M.panoramica - 1.3) / 0.2), 3);
   }
 
   // ── Legenda: pílula centralizada, palavra ativa acesa ──

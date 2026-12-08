@@ -113,3 +113,10 @@ body { position: relative; color: var(--fg); font-family: "InterText", sans-seri
 .barlab { font: 700 26px "InterDisplay"; letter-spacing: 0.08em; fill: #F5F5F5; }
 .barlab tspan.s { fill: #B8BBC2; font-weight: 700; }
 .escala { font: 600 20px "InterText"; letter-spacing: 0.2em; fill: #B8BBC2; }
+
+/* distâncias de falésias por categoria */
+.dist .l1 { font-size: 36px; }
+.dist .l1.b { margin-top: 12px; }
+.dist .o, #lock .dados .o { color: #73874D; }
+#lock .dados .km1 + .km1 { margin-top: 10px; }
+.tele .v { font-size: 30px; letter-spacing: 0.01em; }
