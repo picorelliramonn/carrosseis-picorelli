@@ -336,7 +336,7 @@ def final():
         raise SystemExit("Falha na captura (os quadros já feitos ficam em .tmp/quadros; rode --final de novo para continuar).")
     run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(quadros / "%05d.png"),
          "-vf", "noise=c0s=5:c0f=t+u:all_seed=17,vignette=angle=0.38:mode=forward",   # grão fino de filme, determinístico
-         "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-tune", "film", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-tune", "film", "-pix_fmt", "yuv420p",
          "-profile:v", "high", "-level", "4.1", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
          "-r", str(FPS), str(video)])
     mixar(video, tmp)

@@ -16,4 +16,4 @@ python3 documentarios/ultima-trilha-2026/render.py --previews
 python3 documentarios/ultima-trilha-2026/render.py --final          # → ultima-trilha-2026.mp4
 ```
 
-Status: Portão 2 (quadros parados) aguardando aprovação visual.
+Status: MP4 final renderizado (`ultima-trilha-2026.mp4`, H.264 High 4.1 CRF 20 · AAC-LC 48 kHz · -14,0 LUFS · true peak -1,9 dBTP).
