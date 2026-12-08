@@ -261,9 +261,10 @@
     const kT = $("#kinTrilha"); show(kT, janela(t, M.ultima_trilha - 0.05, M.do_brasil - 0.05)); pop(kT, t, M.ultima_trilha - 0.05);
     const kB = $("#kinBrasil"); show(kB, janela(t, M.do_brasil - 0.05, M.mergulho + 0.15)); pop(kB, t, M.do_brasil - 0.05);
     if (t >= M.mergulho) kB.style.opacity = f(1 - prog(t, M.mergulho, 0.15), 3);
-    const chK = $("#chipKm"); show(chK, janela(t, 4.5, M.mergulho)); entra(chK, t, 4.5, 0.32);
-    FX.telemetryDecode($("#chipKmV"), t - 4.5, 0.1, 0.4);
-    if (t >= M.do_brasil - 0.05) chK.style.top = "560px";
+    // bloco de distâncias: entra quando o gancho sai (3,0 s), logo no início, sob as palavras cinéticas
+    const chK = $("#chipKm"); show(chK, janela(t, 3.0, M.mergulho)); entra(chK, t, 3.0, 0.34);
+    FX.telemetryDecode($("#chipKmV"), t - 3.0, 0.1, 0.4);
+    FX.telemetryDecode($("#chipKmV2"), t - 3.0, 0.35, 0.35);
 
     // UI — mapa
     const tele = $("#tele");

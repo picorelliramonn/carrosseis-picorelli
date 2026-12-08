@@ -54,7 +54,7 @@ body { position: relative; color: var(--fg); font-family: "InterText", sans-seri
 /* Telemetria */
 .tele { padding: 18px 22px; }
 .tele .k { font: 600 22px/1 "InterText"; letter-spacing: 0.2em; color: var(--sec); }
-.tele .v { font: 900 58px/1.05 "InterDisplay"; letter-spacing: -0.01em; margin-top: 12px; white-space: nowrap; }
+.tele .v { font: 900 44px/1.05 "InterDisplay"; letter-spacing: -0.01em; margin-top: 12px; white-space: nowrap; }
 .tele .v2 { font: 600 26px/1 "InterText"; letter-spacing: 0.12em; color: var(--sec); margin-top: 12px; white-space: nowrap; }
 
 /* Card fotográfico emoldurado: moldura #F5F5F5, cantoneiras #73874D */
@@ -95,3 +95,12 @@ body { position: relative; color: var(--fg); font-family: "InterText", sans-seri
 .rodape { position: absolute; left: 72px; width: 888px; }
 .rodape .rule { height: 2px; background: rgba(245, 245, 245, 0.55); }
 .rodape .lb { margin-top: 16px; font: 600 20px/1 "InterText"; letter-spacing: 0.2em; color: var(--sec); white-space: nowrap; }
+
+/* v3 — distâncias por categoria */
+.dist .l1 { font: 700 40px/1 "InterDisplay"; letter-spacing: 0.03em; white-space: nowrap; }
+.dist .l2 { font: 700 30px/1 "InterDisplay"; letter-spacing: 0.08em; color: #73874D; margin-top: 12px; white-space: nowrap; }
+.painel .km { font: 900 60px/1 "InterDisplay"; letter-spacing: -0.005em; margin-top: 20px; white-space: nowrap; }
+.painel .km + .t { margin-top: 16px; }
+.painel .s { color: #73874D; }
+#lock .dados .km1 { margin-top: 16px; font: 700 34px/1 "InterDisplay"; letter-spacing: 0.03em; }
+#lock .dados .km2 { margin-top: 12px; font: 700 30px/1 "InterDisplay"; letter-spacing: 0.08em; color: #73874D; }
