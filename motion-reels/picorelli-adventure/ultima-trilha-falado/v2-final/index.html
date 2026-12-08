@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A Última Trilha do Ano · v2</title>
+<link rel="stylesheet" href="v2.css">
+</head>
+<body>
+<div id="tela">
+  <canvas id="fundo" width="1080" height="1920"></canvas>
+  <div id="escuro"></div>
+
+  <!-- ATO 2 · palco cartográfico (coordenadas do mundo em metros; a câmera é o viewBox) -->
+  <svg id="mapa" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <g id="grade"></g>
+    <g id="curvas"></g>
+    <path id="rota-fantasma" fill="none" stroke="#F5F5F5" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <path id="rota-recorte" fill="none" stroke="#0B0B0C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path id="rota" fill="none" stroke="#73874D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path id="rota-fio" fill="none" stroke="#F5F5F5" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div id="flash"></div>
+  <div id="mapa-ui">
+    <div id="radar"><i></i><i></i><i></i></div>
+    <div class="wp" id="wp1"><div class="alvo"><b></b></div><div class="rot mono">FALÉSIAS · ENTRADA</div><div class="foto"><img src=".quadros/cards/falesias.jpg"></div></div>
+    <div class="wp" id="wp2"><div class="alvo"><b></b></div><div class="rot mono">DEDO DE DEUS · <span class="num">52 M</span></div><div class="foto"><img src=".quadros/cards/dedo.jpg"></div></div>
+    <div class="wp" id="wp3"><div class="alvo"><b></b></div><div class="rot mono">MIRANTE DAS TARTARUGAS</div><div class="foto"><img src=".quadros/cards/mirante.jpg"></div></div>
+    <div id="cabeca"></div>
+    <div id="selo" class="mono"><span class="haste"></span>TERRENO REAL · LITORAL SUL/PB<span class="haste"></span></div>
+    <div id="leitura" class="mono num"></div>
+    <div id="alti">
+      <div id="alti-tit" class="mono num">3,2 KM · +76 M DE GANHO</div>
+      <svg id="alti-svg" width="888" height="190" viewBox="0 0 888 190">
+        <line x1="0" y1="170" x2="888" y2="170" stroke="#F5F5F5" stroke-opacity="0.35" stroke-width="1.5"/>
+        <path id="alti-area" fill="#73874D" fill-opacity="0.16"/>
+        <path id="alti-linha" fill="none" stroke="#73874D" stroke-width="3"/>
+      </svg>
+      <div id="alti-min" class="mono num"></div><div id="alti-max" class="mono num"></div>
+    </div>
+  </div>
+
+  <div class="sombra" id="sombra-topo"></div>
+  <div class="sombra" id="sombra-base"></div>
+  <div id="tag" class="mono">— PICORELLI ADVENTURE · 13/12</div>
+
+  <!-- ATO 3 -->
+  <div id="carimbo1" class="carimbo mono">ETAPA GUERRILHA <span class="x">✕</span><i class="risco"></i></div>
+  <div id="carimbo2" class="carimbo mono on"><b>2</b> CATEGORIAS · 13/12</div>
+
+  <div class="card" id="c-alpha"><div class="badge num">01</div><div class="k mono">CATEGORIA</div><div class="nome">ALPHA</div>
+    <div class="sub mono">REALIZA O PERCURSO CORRENDO</div><div class="prog"><i></i></div></div>
+  <div class="card" id="c-bravo"><div class="badge num">02</div><div class="k mono">CATEGORIA</div><div class="nome">BRAVO</div>
+    <div class="sub mono">CAMINHADA</div><div class="prog"><i></i></div></div>
+
+  <div id="split">
+    <div id="sp-h" class="h">ESCOLHA SUA<br><span class="faixa">CATEGORIA.</span></div>
+    <div class="mini" id="sp-a"><div class="badge num">01</div><div class="nome">ALPHA</div><div class="sub mono">REALIZA O PERCURSO<br>CORRENDO</div></div>
+    <div id="sp-div"></div>
+    <div class="mini" id="sp-b"><div class="badge num">02</div><div class="nome">BRAVO</div><div class="sub mono">CAMINHADA</div></div>
+  </div>
+
+  <div id="legenda"></div>
+
+  <!-- ATO 4 -->
+  <div id="veu"></div>
+  <svg id="rota-final" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="rf" fill="none" stroke="#73874D" stroke-opacity="0.5" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+  <div id="lockup">
+    <div class="h" id="lk1">A ÚLTIMA TRILHA</div>
+    <div class="h" id="lk2">DO <span class="faixa">ANO.</span></div>
+    <div class="tec mono" id="lk3">DOMINGO · 13/12 · ALPHA OU BRAVO</div>
+    <div class="cta" id="lk4">Comenta <b>ALPHA</b> ou <b>BRAVO</b><br>ou chama no <span class="nw">Direct →</span></div>
+  </div>
+  <div id="rodape" class="mono"><div class="fio"></div>PICORELLI ADVENTURE · PICORELLI ASSESSORIA ESPORTIVA</div>
+</div>
+<script src="../../../prova-dos-guerreiros/_base/engine.js"></script>
+<script src="../../../prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="cues.js"></script>
+<script src="v2.js"></script>
+</body>
+</html>
