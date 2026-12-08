@@ -1,0 +1,41 @@
+{
+  "_metodo": "Tempos medidos por envelope RMS (janelas de 20 ms, highpass 85 Hz) + silencedetect/volumedetect do ffmpeg. NÃO há transcrição automática: as palavras foram encaixadas nos blocos de fala pela transcrição fornecida pelo Ramon e pela contagem de palavras; os tempos marcados 'estimado' não têm pausa medida que os confirme.",
+  "fps": 30, "bpm": 120, "duracao": 48.0,
+  "fontes": {
+    "abertura": {"arquivo": "02-midias-reais/01-abertura-falada.mov", "duracao": 10.033, "video": "HEVC 720x1280 30 fps", "audio": "AAC 44,1 kHz estéreo", "lufs": -19.3, "volumedetect": {"media_db": -22.8, "max_db": -2.5}},
+    "narracao": {"arquivo": "01-narracao/narracao-principal.m4a", "duracao": 42.686, "fala_de": 3.40, "fala_ate": 38.34, "audio": "AAC 48 kHz estéreo", "lufs": -14.1, "volumedetect": {"media_db": -17.0, "max_db": -1.3}},
+    "panoramica": {"arquivo": "02-midias-reais/03-panoramica-final.mov", "duracao": 11.609, "video": "HEVC 720x1280 60 fps", "uso": "0:05.5–11.5 MUDO, câmera lenta 0,5x com quadros reais (60→30 fps)"},
+    "broll": {"arquivo": "02-midias-reais/02-broll-acao.mov", "status": "AUSENTE — não veio nos anexos nem existe no repositório"}
+  },
+  "mapeamento": {"abertura": "tempo do vídeo = tempo do arquivo (0,0–9,6)", "narracao": "tempo do vídeo = tempo do arquivo + 6,20 (fala começa em 9,60 = batida 19)"},
+  "fala": [
+    {"bloco": "ato1", "fonte": "abertura", "de": 0.70, "ate": 1.98, "texto": "Depois de muitos pedidos,", "medido": true},
+    {"bloco": "ato1", "fonte": "abertura", "de": 2.80, "ate": 3.38, "texto": "domingo,", "medido": true},
+    {"bloco": "ato1", "fonte": "abertura", "de": 3.66, "ate": 4.32, "texto": "dia 13,", "medido": true},
+    {"bloco": "ato1", "fonte": "abertura", "de": 4.62, "ate": 6.20, "texto": "é dia da última trilha do ano", "medido": true},
+    {"bloco": "ato1", "fonte": "abertura", "de": 6.46, "ate": 8.96, "texto": "e escolhemos uma das paisagens mais bonitas do Brasil.", "medido": true},
+    {"bloco": "ato1", "fonte": "abertura", "de": 7.90, "ate": 8.96, "texto": "(mais bonitas do Brasil)", "medido": false, "nota": "estimado por proporção de sílabas"},
+    {"bloco": "mapa", "fonte": "narracao", "de": 9.60, "ate": 13.64, "texto": "Mais de três quilômetros pelo circuito das falésias,", "medido": true},
+    {"bloco": "mapa", "fonte": "narracao", "de": 13.96, "ate": 15.08, "texto": "chegando em Coqueirinho,", "medido": true},
+    {"bloco": "mapa", "fonte": "narracao", "de": 15.32, "ate": 17.12, "texto": "passando pelo Dedo de Deus,", "medido": true},
+    {"bloco": "mapa", "fonte": "narracao", "de": 17.46, "ate": 18.94, "texto": "Mirante das Tartarugas.", "medido": true},
+    {"bloco": "categorias", "fonte": "narracao", "de": 20.70, "ate": 23.12, "texto": "Diferente da última trilha que realizamos,", "medido": true},
+    {"bloco": "categorias", "fonte": "narracao", "de": 23.68, "ate": 27.38, "texto": "a Etapa Guerrilha, desta vez vamos ter duas categorias:", "medido": true, "nota": "divisão interna 'Guerrilha' | 'desta vez' estimada ~25,0"},
+    {"bloco": "categorias", "fonte": "narracao", "de": 28.00, "ate": 31.48, "texto": "Categoria Alfa, para quem realiza o percurso correndo;", "medido": true},
+    {"bloco": "categorias", "fonte": "narracao", "de": 32.08, "ate": 35.88, "texto": "Categoria Bravo, para quem faz o percurso caminhando.", "medido": true, "nota": "pausa interna 34,70–35,22 (provável antes de 'caminhando')"},
+    {"bloco": "fechamento", "fonte": "narracao", "de": 36.48, "ate": 40.10, "texto": "O cenário tá incrível e o percurso é fantástico.", "medido": false, "nota": "fim estimado: sem pausa medida entre as duas frases"},
+    {"bloco": "fechamento", "fonte": "narracao", "de": 40.10, "ate": 44.54, "texto": "Escolha sua categoria e feche o ano com o Picorelli Adventure.", "medido": false, "nota": "início estimado; pausa medida 43,56–43,86 (provável antes de 'Picorelli Adventure')"}
+  ],
+  "cenas": [
+    {"id": "c1-abertura", "de": 0.0, "ate": 7.90, "midia": "abertura 0,0–7,9 (cor natural, voz original tratada)"},
+    {"id": "c2-inserto-baia", "de": 7.90, "ate": 9.10, "midia": "foto-baia-coqueirinho.jpg zoom 1,00→1,06 (voz da abertura continua por baixo)"},
+    {"id": "c3-mergulho-mapa", "de": 9.10, "ate": 9.60, "transicao": "ZOOM — mergulho na malha cartográfica, pousa na batida 9,60"},
+    {"id": "c4-mapa-traçado", "de": 9.60, "ate": 13.90, "camera": "plano geral da rota", "pecas": ["drawPath da rota", "telemetria 3,2 KM · +76 M", "card foto-falesias.jpg"]},
+    {"id": "c5-mapa-waypoints", "de": 13.90, "ate": 19.50, "camera": "desliza pelo traçado", "pecas": ["COQUEIRINHO @14,0", "DEDO DE DEUS @15,5 + card placa", "MIRANTE DAS TARTARUGAS @17,5 + card baía"]},
+    {"id": "c6-dossie", "de": 19.50, "ate": 27.50, "camera": "desliza ao dossiê lateral", "pecas": ["monitor com B-roll mudo (ou plano B)", "ETAPA GUERRILHA @23,7", "2 CATEGORIAS · 13/12 @26,0"]},
+    {"id": "c7-categorias", "de": 27.50, "ate": 36.00, "pecas": ["01 · ALPHA clipReveal @28,0", "02 · BRAVO clipReveal @32,0"]},
+    {"id": "c8-panoramica", "de": 36.00, "ate": 45.00, "midia": "panorâmica 0:05.5→ (0,5x, muda)"},
+    {"id": "c9-lockup", "de": 45.00, "ate": 48.00, "pecas": ["escurecimento até rgba(11,11,12,0.58)", "ESCOLHA SUA CATEGORIA", "A ÚLTIMA TRILHA / DO [ANO.]", "DOMINGO · 13/12 · ALPHA OU BRAVO", "CTA", "rodapé"]}
+  ],
+  "impactos": [7.90, 9.60, 14.00, 15.50, 17.50, 19.50, 23.50, 28.00, 32.00, 36.00, 45.00]
+}
