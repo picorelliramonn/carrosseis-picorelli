@@ -1,0 +1,325 @@
+{
+ "duracao": 39.4667,
+ "fps": 30,
+ "bpm": 120,
+ "grade_batida_s": 0.09999999999999964,
+ "atos": [
+  0,
+  8.6,
+  13.6,
+  29.62,
+  36.48
+ ],
+ "planos": [
+  {
+   "id": "gancho-a",
+   "t0": 0.0,
+   "t1": 1.42,
+   "tipo": "video",
+   "fonte": "01-gancho.mov",
+   "de": 0.66,
+   "zoom": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "gancho-b",
+   "t0": 1.42,
+   "t1": 6.6733,
+   "tipo": "video",
+   "fonte": "01-gancho.mov",
+   "de": 2.74,
+   "zoom": [
+    1.07,
+    1.07
+   ]
+  },
+  {
+   "id": "baia",
+   "t0": 6.6733,
+   "t1": 8.6,
+   "tipo": "foto",
+   "fonte": "foto-baia-coqueirinho.jpg",
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "id": "placa",
+   "t0": 8.6,
+   "t1": 9.6,
+   "tipo": "foto",
+   "fonte": "foto-placa-dedo-de-deus.jpg",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "origem": "50% 40%"
+  },
+  {
+   "id": "borda",
+   "t0": 9.6,
+   "t1": 11.1,
+   "tipo": "foto",
+   "fonte": "foto-borda-falesia.jpg",
+   "zoom": [
+    1.03,
+    1.0
+   ],
+   "origem": "30% 62%"
+  },
+  {
+   "id": "falesias",
+   "t0": 11.1,
+   "t1": 12.6,
+   "tipo": "foto",
+   "fonte": "foto-falesias.jpg",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "origem": "70% 60%"
+  },
+  {
+   "id": "maceio",
+   "t0": 12.6,
+   "t1": 13.6,
+   "tipo": "foto",
+   "fonte": "foto-maceio-praia.jpg",
+   "zoom": [
+    1.05,
+    1.0
+   ],
+   "origem": "50% 70%"
+  },
+  {
+   "id": "categorias",
+   "t0": 13.6,
+   "t1": 29.62,
+   "tipo": "video",
+   "fonte": "02-categorias.mov",
+   "de": 0.38,
+   "zoom": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "vento",
+   "t0": 15.52,
+   "t1": 17.02,
+   "tipo": "foto",
+   "fonte": "foto-falesias.jpg",
+   "zoom": [
+    1.04,
+    1.0
+   ],
+   "origem": "70% 60%",
+   "sobre": true
+  },
+  {
+   "id": "fechamento",
+   "t0": 29.62,
+   "t1": 36.48,
+   "tipo": "video",
+   "fonte": "03-fechamento.mov",
+   "de": 0.0,
+   "zoom": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "panoramica",
+   "t0": 36.48,
+   "t1": 39.48,
+   "tipo": "video",
+   "fonte": "03-fechamento.mov",
+   "de": 6.86,
+   "zoom": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "voz": [
+  {
+   "fonte": "01-gancho.mov",
+   "de": 0.66,
+   "ate": 2.08,
+   "t0": 0.0
+  },
+  {
+   "fonte": "01-gancho.mov",
+   "de": 2.74,
+   "ate": 9.92,
+   "t0": 1.42
+  },
+  {
+   "fonte": "02-categorias.mov",
+   "de": 0.38,
+   "ate": 16.4,
+   "t0": 13.6
+  },
+  {
+   "fonte": "03-fechamento.mov",
+   "de": 0.0,
+   "ate": 6.86,
+   "t0": 29.619999999999997
+  }
+ ],
+ "gestos": {
+  "alfa": 20.653,
+  "bravo": 24.813,
+  "escolha": 28.653,
+  "domingo": 1.653,
+  "ultima": 3.893,
+  "ato2": 8.6,
+  "ato3": 13.6,
+  "ato4": 29.62,
+  "panoramica": 36.48,
+  "lockup": 36.967,
+  "broll": [
+   8.6,
+   9.6,
+   11.1,
+   12.6
+  ]
+ },
+ "legendas": [
+  {
+   "t0": 0.0,
+   "texto": "Depois de muitos pedidos,",
+   "fonte": "01-gancho.mov",
+   "t1": 1.653
+  },
+  {
+   "t0": 1.653,
+   "texto": "[domingo, dia 13]",
+   "fonte": "01-gancho.mov",
+   "t1": 2.973
+  },
+  {
+   "t0": 2.973,
+   "texto": "é dia da [última trilha do ano]",
+   "fonte": "01-gancho.mov",
+   "t1": 4.993
+  },
+  {
+   "t0": 4.993,
+   "texto": "e escolhemos uma das",
+   "fonte": "01-gancho.mov",
+   "t1": 6.173
+  },
+  {
+   "t0": 6.173,
+   "texto": "paisagens mais bonitas",
+   "fonte": "01-gancho.mov",
+   "t1": 7.913
+  },
+  {
+   "t0": 7.913,
+   "texto": "do Brasil.",
+   "fonte": "01-gancho.mov",
+   "t1": 8.72
+  },
+  {
+   "t0": 13.573,
+   "texto": "Diferente da última etapa,",
+   "fonte": "02-categorias.mov",
+   "t1": 14.953
+  },
+  {
+   "t0": 14.953,
+   "texto": "Guerrilha, que a gente fez,",
+   "fonte": "02-categorias.mov",
+   "t1": 16.573
+  },
+  {
+   "t0": 16.573,
+   "texto": "essa é diferente também.",
+   "fonte": "02-categorias.mov",
+   "t1": 18.333
+  },
+  {
+   "t0": 18.333,
+   "texto": "Haverá duas categorias:",
+   "fonte": "02-categorias.mov",
+   "t1": 20.173
+  },
+  {
+   "t0": 20.173,
+   "texto": "[Categoria Alfa]:",
+   "fonte": "02-categorias.mov",
+   "t1": 21.793
+  },
+  {
+   "t0": 21.793,
+   "texto": "o pessoal que faz",
+   "fonte": "02-categorias.mov",
+   "t1": 22.673
+  },
+  {
+   "t0": 22.673,
+   "texto": "o percurso correndo.",
+   "fonte": "02-categorias.mov",
+   "t1": 23.633
+  },
+  {
+   "t0": 23.633,
+   "texto": "E a [categoria Bravo]:",
+   "fonte": "02-categorias.mov",
+   "t1": 25.553
+  },
+  {
+   "t0": 25.553,
+   "texto": "o pessoal que faz o percurso",
+   "fonte": "02-categorias.mov",
+   "t1": 26.693
+  },
+  {
+   "t0": 26.693,
+   "texto": "caminhando e trotando leve.",
+   "fonte": "02-categorias.mov",
+   "t1": 28.653
+  },
+  {
+   "t0": 28.653,
+   "texto": "Escolha a sua categoria.",
+   "fonte": "02-categorias.mov",
+   "t1": 29.553
+  },
+  {
+   "t0": 29.553,
+   "texto": "O cenário tá incrível,",
+   "fonte": "03-fechamento.mov",
+   "t1": 31.213
+  },
+  {
+   "t0": 31.213,
+   "texto": "o percurso é fantástico.",
+   "fonte": "03-fechamento.mov",
+   "t1": 33.093
+  },
+  {
+   "t0": 33.093,
+   "texto": "Uma última trilha",
+   "fonte": "03-fechamento.mov",
+   "t1": 34.253
+  },
+  {
+   "t0": 34.253,
+   "texto": "do Picorelli Team",
+   "fonte": "03-fechamento.mov",
+   "t1": 35.313
+  },
+  {
+   "t0": 35.313,
+   "texto": "que você não pode perder.",
+   "fonte": "03-fechamento.mov",
+   "t1": 36.6
+  }
+ ]
+}

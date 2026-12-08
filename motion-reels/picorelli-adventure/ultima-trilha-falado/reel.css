@@ -1,0 +1,61 @@
+/* A Última Trilha do Ano — Reels falado 1080x1920. Áreas seguras: topo 250, base 380 (conteúdo até y 1540), direita 120. */
+@font-face { font-family: "Inter Display"; font-weight: 700; src: url("../../../fonts/InterDisplay-Bold.otf"); }
+@font-face { font-family: "Inter Display"; font-weight: 900; src: url("../../../fonts/InterDisplay-Black.otf"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("../../../fonts/Inter-Medium.otf"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../../../fonts/Inter-SemiBold.otf"); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0B0C; }
+#tela { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #F5F5F5;
+  font-family: "Inter Display", "Inter", sans-serif; font-variant-numeric: tabular-nums; }
+#fundo { position: absolute; left: 0; top: 0; }
+#veu { position: absolute; inset: 0; background: rgb(11, 11, 12); opacity: 0; }
+.mono { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+
+.sombra { position: absolute; left: 0; width: 1080px; pointer-events: none; }
+#sombra-topo { top: 150px; height: 420px; background: linear-gradient(to bottom, rgba(11,11,12,0) 0%, rgba(11,11,12,0.34) 30%, rgba(11,11,12,0.34) 45%, rgba(11,11,12,0) 100%); }
+#sombra-base { top: 1220px; height: 420px; background: linear-gradient(to bottom, rgba(11,11,12,0) 0%, rgba(11,11,12,0.66) 45%, rgba(11,11,12,0.66) 75%, rgba(11,11,12,0) 100%); }
+
+#tag { position: absolute; left: 72px; top: 265px; font-size: 26px; color: #F5F5F5; }
+
+/* faixa oliva com hastes nas pontas */
+.faixa { position: relative; display: inline-block; background: #4F5E34; color: #F5F5F5; padding: 0 0.16em; margin: 0 0.04em; }
+.faixa::before, .faixa::after { content: ""; position: absolute; top: -0.12em; bottom: -0.12em; width: 4px; background: #F5F5F5; }
+.faixa::before { left: -4px; } .faixa::after { right: -4px; }
+
+#legenda { position: absolute; left: 72px; width: 888px; bottom: 380px; text-align: center; font-weight: 700;
+  font-size: 64px; line-height: 1.22; letter-spacing: -0.01em; }
+#legenda .bloco { display: inline-block; max-width: 888px; }
+
+/* Ato 2 */
+#selo { position: absolute; left: 72px; top: 330px; font-size: 24px; color: #F5F5F5; padding: 10px 22px;
+  background: rgba(11,11,12,0.62); border: 1.5px solid #73874D; display: flex; align-items: center; gap: 16px; }
+#selo .haste { width: 2px; height: 26px; background: #73874D; display: inline-block; }
+#rota { position: absolute; left: 72px; top: 1330px; overflow: visible; }
+#rota .wp circle { fill: #0B0B0C; stroke: #F5F5F5; stroke-width: 2.5; }
+#rota .wp .miolo { fill: #73874D; stroke: none; }
+#rota text { font-family: "Inter", sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 0.14em; fill: #F5F5F5; }
+
+/* Ato 3: cards */
+.card { position: absolute; background: rgba(11,11,12,0.80); border: 3px solid #4F5E34; padding: 26px 34px 30px; }
+.card::before, .card::after { content: ""; position: absolute; top: 18px; bottom: 18px; width: 4px; background: #73874D; }
+.card::before { left: 10px; } .card::after { right: 10px; }
+.card .k { font-size: 22px; color: #B8BBC2; }
+.card .nome { font-weight: 900; font-size: 132px; line-height: 1.0; letter-spacing: -0.02em; margin-top: 6px; }
+.card .sub { font-size: 25px; color: #F5F5F5; margin-top: 12px; }
+.card.solo { left: 72px; top: 360px; width: 640px; }
+.card.par { top: 360px; width: 432px; padding: 22px 26px 26px; }
+.card.par .nome { font-size: 104px; }
+.card.par .sub { font-size: 20px; letter-spacing: 0.12em; line-height: 1.35; }
+#par-alfa { left: 72px; } #par-bravo { left: 528px; }
+
+/* Ato 4: lockup */
+#lockup { position: absolute; left: 72px; top: 720px; width: 888px; }
+#lockup .h { font-weight: 900; font-size: 104px; white-space: nowrap; line-height: 1.04; letter-spacing: -0.02em; }
+#lockup .h .faixa { padding: 0 0.12em; }
+#lockup .tec { font-size: 27px; color: #B8BBC2; margin-top: 48px; padding-top: 22px; border-top: 1.5px solid rgba(245,245,245,0.35); }
+#lockup .cta { font-family: "Inter", sans-serif; font-weight: 600; font-size: 40px; line-height: 1.3; margin-top: 40px; color: #F5F5F5; }
+#lockup .cta .nw { white-space: nowrap; }
+#lockup .cta b { font-weight: 600; border-bottom: 3px solid #73874D; }
+#rodape { position: absolute; left: 72px; top: 1490px; font-size: 20px; color: #B8BBC2; letter-spacing: 0.14em; }
+#rodape .fio { width: 300px; height: 1.5px; background: rgba(245,245,245,0.5); margin-bottom: 14px; }

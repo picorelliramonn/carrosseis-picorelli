@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A Última Trilha do Ano · Picorelli Adventure</title>
+<link rel="stylesheet" href="reel.css">
+</head>
+<body>
+<div id="tela">
+  <canvas id="fundo" width="1080" height="1920"></canvas>
+  <div id="veu"></div>
+
+  <!-- gradientes localizados (só atrás dos textos) -->
+  <div class="sombra" id="sombra-topo"></div>
+  <div class="sombra" id="sombra-base"></div>
+
+  <div id="tag" class="mono">— PICORELLI ADVENTURE · 13/12</div>
+
+  <!-- Ato 2: selo + linha tática de waypoints -->
+  <div id="selo" class="mono"><span class="haste"></span>TERRENO REAL · LITORAL SUL/PB<span class="haste"></span></div>
+  <svg id="rota" width="888" height="150" viewBox="0 0 888 150">
+    <path id="rota-linha" d="M 40 70 C 220 20, 300 120, 444 70 S 700 20, 848 70" fill="none" stroke="#F5F5F5" stroke-width="2.5"/>
+    <path id="rota-pont" d="M 40 70 C 220 20, 300 120, 444 70 S 700 20, 848 70" fill="none" stroke="#73874D" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <g class="wp" id="wp0"><circle cx="40" cy="70" r="13"/><circle class="miolo" cx="40" cy="70" r="5"/><text x="40" y="126" text-anchor="start">FALÉSIAS</text></g>
+    <g class="wp" id="wp1"><circle cx="444" cy="70" r="13"/><circle class="miolo" cx="444" cy="70" r="5"/><text x="444" y="126" text-anchor="middle">DEDO DE DEUS</text></g>
+    <g class="wp" id="wp2"><circle cx="848" cy="70" r="13"/><circle class="miolo" cx="848" cy="70" r="5"/><text x="848" y="126" text-anchor="end">COQUEIRINHO</text></g>
+  </svg>
+
+  <!-- Ato 3: cards de categoria -->
+  <div class="card solo" id="card-alfa"><div class="k mono">CATEGORIA</div><div class="nome">ALFA</div><div class="sub mono">PERCURSO CORRENDO</div></div>
+  <div class="card solo" id="card-bravo"><div class="k mono">CATEGORIA</div><div class="nome">BRAVO</div><div class="sub mono">CAMINHANDO E TROTANDO LEVE</div></div>
+  <div class="card par" id="par-alfa"><div class="k mono">CATEGORIA</div><div class="nome">ALFA</div><div class="sub mono">PERCURSO CORRENDO</div></div>
+  <div class="card par" id="par-bravo"><div class="k mono">CATEGORIA</div><div class="nome">BRAVO</div><div class="sub mono">CAMINHANDO E TROTANDO LEVE</div></div>
+
+  <div id="legenda"></div>
+
+  <!-- Ato 4: lockup final -->
+  <div id="lockup">
+    <div class="h" id="lk1">A ÚLTIMA TRILHA</div>
+    <div class="h" id="lk2">DO <span class="faixa">ANO.</span></div>
+    <div class="tec mono" id="lk3">DOMINGO · 13/12 · CATEGORIAS ALFA E BRAVO</div>
+    <div class="cta" id="lk4">Comenta <b>ALFA</b> ou <b>BRAVO</b><br>ou chama no <span class="nw">Direct →</span></div>
+  </div>
+  <div id="rodape" class="mono"><div class="fio"></div>PICORELLI ADVENTURE · PICORELLI ASSESSORIA ESPORTIVA</div>
+</div>
+<script src="../../prova-dos-guerreiros/_base/engine.js"></script>
+<script src="../../prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="cues.js"></script>
+<script src="reel.js"></script>
+</body>
+</html>
