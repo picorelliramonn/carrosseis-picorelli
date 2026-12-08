@@ -68,7 +68,7 @@ def main(pasta):
     fx = np.zeros(n, np.float32)
     # viradas grandes: sub + whoosh; waypoints: pulso
     eventos = [("sub", M["mergulho"]), ("whoosh", M["mergulho"]), ("sub", M["bloco2"]), ("whoosh", M["bloco2"]),
-               ("sub", M["alfa"]), ("pulso", M["bravo"]), ("sub", M["panoramica"]), ("whoosh", M["panoramica"]), ("sub", M["lockup"]),
+               ("sub", M["alfa"]), ("pulso", M["bravo"]), ("sub", M["panoramica"]), ("sub", M["percurso"]), ("pulso", M["corte_pano"]), ("whoosh", M["corte_pano"]), ("sub", M["lockup"]),
                ("pulso", M["duas_categorias"]), ("pulso", M["coqueirinho"]), ("pulso", M["dedo"]), ("pulso", M["mirante"]), ("pulso", M["guerrilha"])]
     ganho = {"sub": 0.30, "whoosh": 0.10, "pulso": 0.16}
     for k, (tipo, t0) in enumerate(eventos):

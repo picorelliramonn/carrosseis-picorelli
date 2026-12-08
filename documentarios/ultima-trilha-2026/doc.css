@@ -104,3 +104,12 @@ body { position: relative; color: var(--fg); font-family: "InterText", sans-seri
 .painel .s { color: #73874D; }
 #lock .dados .km1 { margin-top: 16px; font: 700 34px/1 "InterDisplay"; letter-spacing: 0.03em; }
 #lock .dados .km2 { margin-top: 12px; font: 700 30px/1 "InterDisplay"; letter-spacing: 0.08em; color: #73874D; }
+
+/* Ato 3 — plano B (motion graphics puro) */
+#planoB { position: absolute; inset: 0; background: #0B0B0C; }
+.kinB { font: 900 124px/0.98 "InterDisplay"; letter-spacing: -0.02em; white-space: nowrap; transform-origin: 0 50%; }
+.kinB .ln { display: block; }
+.kinB .ln + .ln { margin-top: 0.12em; }
+.barlab { font: 700 26px "InterDisplay"; letter-spacing: 0.08em; fill: #F5F5F5; }
+.barlab tspan.s { fill: #B8BBC2; font-weight: 700; }
+.escala { font: 600 20px "InterText"; letter-spacing: 0.2em; fill: #B8BBC2; }

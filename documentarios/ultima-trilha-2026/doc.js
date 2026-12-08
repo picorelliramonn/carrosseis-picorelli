@@ -21,7 +21,7 @@
     [M.duas_categorias, M.alfa, "guerrilha", 11.2, 13.35, 60, 804],          // rede de escalada
     [M.alfa, M.bravo, "drone", 0.0, 4.3, 30, 131],                          // drone: fila correndo (ALPHA)
     [M.bravo, M.panoramica, "bravo", 0.0, 3.55, 30, 108],                   // caminhada na trilha da falésia (BRAVO), ~0,83x
-    [M.panoramica, D, "pano", 7.6, 11.6, 60, 246, 7.5],                     // só a paisagem limpa (sem o Ramon)
+    [M.corte_pano, D, "pano", 7.6, 11.6, 60, 246, 7.5],                     // só a paisagem limpa, a partir de "Escolha sua categoria"
   ];
 
   // ── Câmera virtual (centro no palco + zoom). Interpolação inOutCubic, zoom geométrico. ──
@@ -139,6 +139,63 @@
   function montarRegua() {
     const g = $("#regua");
     for (let y = 360; y <= 1440; y += 48) mk(g, "line", { x1: 72, x2: y % 192 === 0 ? 96 : 86, y1: y, y2: y });
+  }
+
+  // ── Ato 3, plano B: retícula topográfica, barras de distância reais (0–10 km), fotos e tipografia cinética ──
+  function montarPlanoB() {
+    const s = $("#topo");
+    els.topoG = mk(s, "g");
+    const gg = mk(els.topoG, "g", { stroke: "rgba(245,245,245,0.07)", "stroke-width": 1.5 });
+    for (let x = 72; x <= 1080; x += 96) mk(gg, "line", { x1: x, x2: x, y1: -96, y2: 2016 });
+    for (let y = -96; y <= 2016; y += 96) mk(gg, "line", { x1: 0, x2: 1080, y1: y, y2: y });
+    const cn = mk(els.topoG, "g", { fill: "none", stroke: "rgba(115,135,77,0.22)", "stroke-width": 2 });
+    for (let k = 1; k <= 9; k++) {
+      let d = "";
+      for (let i = 0; i <= 96; i++) {
+        const a = (i / 96) * Math.PI * 2, r = 90 * k * (1 + 0.12 * Math.sin(3 * a + k) + 0.07 * Math.sin(5 * a - k * 1.7));
+        d += (i ? "L" : "M") + f(760 + r * 0.9 * Math.cos(a), 1) + " " + f(900 + r * 1.2 * Math.sin(a), 1);
+      }
+      mk(cn, "path", { d: d + "Z" });
+    }
+    const b = $("#barras"), x0 = 72, px = 88.8;          // escala 0–10 km na largura útil
+    const LIN = [["FALÉSIAS", "3,2 KM", 0, 3.2], ["BRAVO", "4 A 6 KM", 4, 6], ["ALPHA", "8 A 10 KM", 8, 10]];
+    els.barras = LIN.map((l, i) => {
+      const y = 1100 + i * 70;
+      const tx = mk(b, "text", { x: x0, y, class: "barlab" });
+      tx.innerHTML = `${l[0]} <tspan class="s">· ${l[1]}</tspan>`;
+      mk(b, "rect", { x: x0, y: y + 14, width: 10 * px, height: 14, fill: "rgba(245,245,245,0.08)" });
+      const cheio = mk(b, "rect", { x: x0, y: y + 14, width: 0, height: 14, fill: i === 0 ? "#73874D" : "#F5F5F5" });
+      const faixa = mk(b, "rect", { x: x0 + l[2] * px, y: y + 14, width: 0, height: 14, fill: "#4F5E34" });
+      return { tx, cheio, faixa, l };
+    });
+    for (const k of [0, 5, 10]) {
+      mk(b, "line", { x1: x0 + k * px, x2: x0 + k * px, y1: 1300, y2: 1312, stroke: "#B8BBC2", "stroke-width": 2 });
+      const e = mk(b, "text", { x: x0 + k * px - (k === 10 ? 60 : 0), y: 1332, class: "escala" }); e.textContent = `${k} KM`;
+    }
+  }
+  function planoB(t) {
+    const on = janela(t, M.panoramica, M.corte_pano);
+    show($("#planoB"), on);
+    if (!on) return;
+    els.topoG.setAttribute("transform", `translate(0 ${f(((t - M.panoramica) * 24) % 96, 2)})`);   // deriva lenta da retícula
+    card($("#pbFoto1"), t, M.panoramica + 0.25, M.corte_pano + 1);
+    card($("#pbFoto2"), t, M.panoramica + 0.5, M.corte_pano + 1);
+    for (const [sel, t0, t1] of [["#pbK1", M.panoramica + 0.05, M.percurso - 0.05], ["#pbK2", M.percurso - 0.05, M.corte_pano + 1]]) {
+      const k = $(sel); show(k, janela(t, t0, t1));
+      if (!janela(t, t0, t1)) continue;
+      const u = E.outBack(prog(t, t0, 0.4), 1.6);
+      const beat = Math.floor((t - t0) / E.BEAT) * E.BEAT + t0;      // pulso rítmico a cada batida
+      const pulso = 0.02 * E.bump(t, beat, 0.3);
+      k.style.transform = `scale(${f(0.95 + 0.05 * u + pulso, 4)})`;
+      FX.clipReveal(k, t - t0, 0, 0.3);
+    }
+    els.barras.forEach((r, i) => {
+      const t0 = M.panoramica + 0.5 + i * E.BEAT, u = E.ease.outCubic(prog(t, t0, 0.45));
+      const px = 88.8, l = r.l;
+      r.cheio.setAttribute("width", f(u * (i === 0 ? l[3] : l[2]) * px, 1));
+      r.faixa.setAttribute("width", f(i === 0 ? 0 : E.ease.outCubic(prog(t, t0 + 0.3, 0.35)) * (l[3] - l[2]) * px, 1));
+      r.tx.style.opacity = f(clamp((t - t0) / 0.15), 3);
+    });
   }
 
   // ── Legenda: pílula centralizada, palavra ativa acesa ──
@@ -301,6 +358,8 @@
       p.querySelector(".barra").style.transformOrigin = "50% 0";
     }
 
+    planoB(t);
+
     // Legenda
     const leg = $("#legenda"), pil = $("#pilula");
     const b = t < M.lockup ? LEG.find((x) => t >= x.de && t < x.ate) : null;
@@ -333,6 +392,7 @@
   montarPalco();
   montarRotulos();
   montarRegua();
+  montarPlanoB();
   window.seek = seek;
   window.ready = document.fonts.ready.then(() => Promise.all(Array.from(document.images).filter((i) => i.getAttribute("src")).map((i) => i.decode().catch(() => {}))));
 })();

@@ -94,6 +94,8 @@ def main(pasta):
     marcos["lockup"] = round(dur - 3.0, 3)
     marcos["panoramica"] = round(marcos["bloco3"] - 0.10, 3)
     marcos["mirante_fim"] = n("narracao", 12.74)
+    marcos["percurso"] = next(x["de"] for x in blocos if x["texto"] == "E O PERCURSO")   # estimado (letras)
+    marcos["corte_pano"] = round(marcos["escolha"] - 0.05, 3)                              # corte seco p/ a panorâmica limpa
     marcos = {k: round(v, 3) for k, v in marcos.items()}
     cues = {"_metodo": "Tempos de fala medidos na fonte por envelope RMS (20 ms, highpass 85 Hz) + silencedetect/volumedetect; "
                        "sem transcrição automática. Blocos de legenda distribuídos dentro de cada frase por nº de letras (estimado). "
