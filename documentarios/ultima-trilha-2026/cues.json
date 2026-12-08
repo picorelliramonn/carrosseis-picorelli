@@ -1,41 +1,489 @@
 {
-  "_metodo": "Tempos medidos por envelope RMS (janelas de 20 ms, highpass 85 Hz) + silencedetect/volumedetect do ffmpeg. NÃO há transcrição automática: as palavras foram encaixadas nos blocos de fala pela transcrição fornecida pelo Ramon e pela contagem de palavras; os tempos marcados 'estimado' não têm pausa medida que os confirme.",
-  "fps": 30, "bpm": 120, "duracao": 48.0,
-  "fontes": {
-    "abertura": {"arquivo": "02-midias-reais/01-abertura-falada.mov", "duracao": 10.033, "video": "HEVC 720x1280 30 fps", "audio": "AAC 44,1 kHz estéreo", "lufs": -19.3, "volumedetect": {"media_db": -22.8, "max_db": -2.5}},
-    "narracao": {"arquivo": "01-narracao/narracao-principal.m4a", "duracao": 42.686, "fala_de": 3.40, "fala_ate": 38.34, "audio": "AAC 48 kHz estéreo", "lufs": -14.1, "volumedetect": {"media_db": -17.0, "max_db": -1.3}},
-    "panoramica": {"arquivo": "02-midias-reais/03-panoramica-final.mov", "duracao": 11.609, "video": "HEVC 720x1280 60 fps", "uso": "0:05.5–11.5 MUDO, câmera lenta 0,5x com quadros reais (60→30 fps)"},
-    "broll": {"arquivo": "02-midias-reais/02-broll-acao.mov", "status": "AUSENTE — não veio nos anexos nem existe no repositório"}
+ "_metodo": "Tempos de fala medidos na fonte por envelope RMS (20 ms, highpass 85 Hz) + silencedetect/volumedetect; sem transcrição automática. Blocos de legenda distribuídos dentro de cada frase por nº de letras (estimado). medido=false: início/fim da frase estimado.",
+ "fps": 30,
+ "bpm": 120,
+ "duracao": 41.5,
+ "marcos": {
+  "inserto_baia": 6.78,
+  "mergulho": 7.99,
+  "narr_inicio": 8.393,
+  "coqueirinho": 12.503,
+  "dedo": 13.863,
+  "mirante": 15.753,
+  "bloco2": 18.593,
+  "guerrilha": 21.323,
+  "duas_categorias": 23.443,
+  "alfa": 25.343,
+  "bravo": 29.123,
+  "bloco3": 32.873,
+  "escolha": 36.493,
+  "voz_fim": 40.783,
+  "lockup": 38.5,
+  "panoramica": 32.773
+ },
+ "frases": [
+  {
+   "fonte": "abertura",
+   "fonte_de": 0.7,
+   "fonte_ate": 1.98,
+   "video_de": 0.2,
+   "video_ate": 1.48,
+   "texto": "DEPOIS DE MUITOS PEDIDOS,",
+   "medido": true
   },
-  "mapeamento": {"abertura": "tempo do vídeo = tempo do arquivo (0,0–9,6)", "narracao": "tempo do vídeo = tempo do arquivo + 6,20 (fala começa em 9,60 = batida 19)"},
-  "fala": [
-    {"bloco": "ato1", "fonte": "abertura", "de": 0.70, "ate": 1.98, "texto": "Depois de muitos pedidos,", "medido": true},
-    {"bloco": "ato1", "fonte": "abertura", "de": 2.80, "ate": 3.38, "texto": "domingo,", "medido": true},
-    {"bloco": "ato1", "fonte": "abertura", "de": 3.66, "ate": 4.32, "texto": "dia 13,", "medido": true},
-    {"bloco": "ato1", "fonte": "abertura", "de": 4.62, "ate": 6.20, "texto": "é dia da última trilha do ano", "medido": true},
-    {"bloco": "ato1", "fonte": "abertura", "de": 6.46, "ate": 8.96, "texto": "e escolhemos uma das paisagens mais bonitas do Brasil.", "medido": true},
-    {"bloco": "ato1", "fonte": "abertura", "de": 7.90, "ate": 8.96, "texto": "(mais bonitas do Brasil)", "medido": false, "nota": "estimado por proporção de sílabas"},
-    {"bloco": "mapa", "fonte": "narracao", "de": 9.60, "ate": 13.64, "texto": "Mais de três quilômetros pelo circuito das falésias,", "medido": true},
-    {"bloco": "mapa", "fonte": "narracao", "de": 13.96, "ate": 15.08, "texto": "chegando em Coqueirinho,", "medido": true},
-    {"bloco": "mapa", "fonte": "narracao", "de": 15.32, "ate": 17.12, "texto": "passando pelo Dedo de Deus,", "medido": true},
-    {"bloco": "mapa", "fonte": "narracao", "de": 17.46, "ate": 18.94, "texto": "Mirante das Tartarugas.", "medido": true},
-    {"bloco": "categorias", "fonte": "narracao", "de": 20.70, "ate": 23.12, "texto": "Diferente da última trilha que realizamos,", "medido": true},
-    {"bloco": "categorias", "fonte": "narracao", "de": 23.68, "ate": 27.38, "texto": "a Etapa Guerrilha, desta vez vamos ter duas categorias:", "medido": true, "nota": "divisão interna 'Guerrilha' | 'desta vez' estimada ~25,0"},
-    {"bloco": "categorias", "fonte": "narracao", "de": 28.00, "ate": 31.48, "texto": "Categoria Alfa, para quem realiza o percurso correndo;", "medido": true},
-    {"bloco": "categorias", "fonte": "narracao", "de": 32.08, "ate": 35.88, "texto": "Categoria Bravo, para quem faz o percurso caminhando.", "medido": true, "nota": "pausa interna 34,70–35,22 (provável antes de 'caminhando')"},
-    {"bloco": "fechamento", "fonte": "narracao", "de": 36.48, "ate": 40.10, "texto": "O cenário tá incrível e o percurso é fantástico.", "medido": false, "nota": "fim estimado: sem pausa medida entre as duas frases"},
-    {"bloco": "fechamento", "fonte": "narracao", "de": 40.10, "ate": 44.54, "texto": "Escolha sua categoria e feche o ano com o Picorelli Adventure.", "medido": false, "nota": "início estimado; pausa medida 43,56–43,86 (provável antes de 'Picorelli Adventure')"}
-  ],
-  "cenas": [
-    {"id": "c1-abertura", "de": 0.0, "ate": 7.90, "midia": "abertura 0,0–7,9 (cor natural, voz original tratada)"},
-    {"id": "c2-inserto-baia", "de": 7.90, "ate": 9.10, "midia": "foto-baia-coqueirinho.jpg zoom 1,00→1,06 (voz da abertura continua por baixo)"},
-    {"id": "c3-mergulho-mapa", "de": 9.10, "ate": 9.60, "transicao": "ZOOM — mergulho na malha cartográfica, pousa na batida 9,60"},
-    {"id": "c4-mapa-traçado", "de": 9.60, "ate": 13.90, "camera": "plano geral da rota", "pecas": ["drawPath da rota", "telemetria 3,2 KM · +76 M", "card foto-falesias.jpg"]},
-    {"id": "c5-mapa-waypoints", "de": 13.90, "ate": 19.50, "camera": "desliza pelo traçado", "pecas": ["COQUEIRINHO @14,0", "DEDO DE DEUS @15,5 + card placa", "MIRANTE DAS TARTARUGAS @17,5 + card baía"]},
-    {"id": "c6-dossie", "de": 19.50, "ate": 27.50, "camera": "desliza ao dossiê lateral", "pecas": ["monitor com B-roll mudo (ou plano B)", "ETAPA GUERRILHA @23,7", "2 CATEGORIAS · 13/12 @26,0"]},
-    {"id": "c7-categorias", "de": 27.50, "ate": 36.00, "pecas": ["01 · ALPHA clipReveal @28,0", "02 · BRAVO clipReveal @32,0"]},
-    {"id": "c8-panoramica", "de": 36.00, "ate": 45.00, "midia": "panorâmica 0:05.5→ (0,5x, muda)"},
-    {"id": "c9-lockup", "de": 45.00, "ate": 48.00, "pecas": ["escurecimento até rgba(11,11,12,0.58)", "ESCOLHA SUA CATEGORIA", "A ÚLTIMA TRILHA / DO [ANO.]", "DOMINGO · 13/12 · ALPHA OU BRAVO", "CTA", "rodapé"]}
-  ],
-  "impactos": [7.90, 9.60, 14.00, 15.50, 17.50, 19.50, 23.50, 28.00, 32.00, 36.00, 45.00]
+  {
+   "fonte": "abertura",
+   "fonte_de": 2.8,
+   "fonte_ate": 4.32,
+   "video_de": 1.73,
+   "video_ate": 3.25,
+   "texto": "DOMINGO, DIA 13,",
+   "medido": true
+  },
+  {
+   "fonte": "abertura",
+   "fonte_de": 4.62,
+   "fonte_ate": 6.2,
+   "video_de": 3.55,
+   "video_ate": 5.13,
+   "texto": "É DIA DA ÚLTIMA TRILHA DO ANO",
+   "medido": true
+  },
+  {
+   "fonte": "abertura",
+   "fonte_de": 6.46,
+   "fonte_ate": 7.9,
+   "video_de": 5.39,
+   "video_ate": 6.83,
+   "texto": "E ESCOLHEMOS UMA DAS PAISAGENS",
+   "medido": true
+  },
+  {
+   "fonte": "abertura",
+   "fonte_de": 7.9,
+   "fonte_ate": 8.96,
+   "video_de": 6.83,
+   "video_ate": 7.89,
+   "texto": "MAIS BONITAS DO BRASIL.",
+   "medido": false
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 3.4,
+   "fonte_ate": 7.44,
+   "video_de": 8.393,
+   "video_ate": 12.433,
+   "texto": "MAIS DE TRÊS QUILÔMETROS PELO CIRCUITO DAS FALÉSIAS,",
+   "medido": true
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 7.76,
+   "fonte_ate": 8.88,
+   "video_de": 12.503,
+   "video_ate": 13.623,
+   "texto": "CHEGANDO EM COQUEIRINHO,",
+   "medido": true
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 9.12,
+   "fonte_ate": 10.92,
+   "video_de": 13.863,
+   "video_ate": 15.663,
+   "texto": "PASSANDO PELO DEDO DE DEUS,",
+   "medido": true
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 11.26,
+   "fonte_ate": 12.74,
+   "video_de": 15.753,
+   "video_ate": 17.233,
+   "texto": "MIRANTE DAS TARTARUGAS.",
+   "medido": true
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 14.5,
+   "fonte_ate": 16.92,
+   "video_de": 18.593,
+   "video_ate": 21.013,
+   "texto": "DIFERENTE DA ÚLTIMA TRILHA QUE REALIZAMOS,",
+   "medido": true
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 17.48,
+   "fonte_ate": 21.18,
+   "video_de": 21.323,
+   "video_ate": 25.023,
+   "texto": "A ETAPA GUERRILHA, DESTA VEZ VAMOS TER DUAS CATEGORIAS:",
+   "medido": true
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 21.8,
+   "fonte_ate": 25.28,
+   "video_de": 25.343,
+   "video_ate": 28.823,
+   "texto": "CATEGORIA ALFA, PARA QUEM REALIZA O PERCURSO CORRENDO;",
+   "medido": true
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 25.88,
+   "fonte_ate": 29.68,
+   "video_de": 29.123,
+   "video_ate": 32.673,
+   "texto": "CATEGORIA BRAVO, PARA QUEM FAZ O PERCURSO CAMINHANDO.",
+   "medido": true
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 30.28,
+   "fonte_ate": 33.9,
+   "video_de": 32.873,
+   "video_ate": 36.493,
+   "texto": "O CENÁRIO TÁ INCRÍVEL E O PERCURSO É FANTÁSTICO.",
+   "medido": false
+  },
+  {
+   "fonte": "narracao",
+   "fonte_de": 33.9,
+   "fonte_ate": 38.34,
+   "video_de": 36.493,
+   "video_ate": 40.683,
+   "texto": "ESCOLHA SUA CATEGORIA E FECHE O ANO COM O PICORELLI ADVENTURE.",
+   "medido": false
+  }
+ ],
+ "legenda": [
+  {
+   "de": 0.2,
+   "ate": 0.692,
+   "texto": "DEPOIS DE",
+   "destaque": []
+  },
+  {
+   "de": 0.692,
+   "ate": 1.73,
+   "texto": "MUITOS PEDIDOS,",
+   "destaque": []
+  },
+  {
+   "de": 1.73,
+   "ate": 2.574,
+   "texto": "DOMINGO,",
+   "destaque": []
+  },
+  {
+   "de": 2.574,
+   "ate": 3.55,
+   "texto": "DIA 13,",
+   "destaque": [
+    "13,"
+   ]
+  },
+  {
+   "de": 3.55,
+   "ate": 3.986,
+   "texto": "É DIA DA",
+   "destaque": []
+  },
+  {
+   "de": 3.986,
+   "ate": 4.749,
+   "texto": "ÚLTIMA TRILHA",
+   "destaque": []
+  },
+  {
+   "de": 4.749,
+   "ate": 5.39,
+   "texto": "DO ANO",
+   "destaque": [
+    "ANO"
+   ]
+  },
+  {
+   "de": 5.39,
+   "ate": 6.014,
+   "texto": "E ESCOLHEMOS",
+   "destaque": []
+  },
+  {
+   "de": 6.014,
+   "ate": 6.83,
+   "texto": "UMA DAS PAISAGENS",
+   "destaque": []
+  },
+  {
+   "de": 6.83,
+   "ate": 7.404,
+   "texto": "MAIS BONITAS",
+   "destaque": []
+  },
+  {
+   "de": 7.404,
+   "ate": 8.393,
+   "texto": "DO BRASIL.",
+   "destaque": []
+  },
+  {
+   "de": 8.393,
+   "ate": 9.308,
+   "texto": "MAIS DE TRÊS",
+   "destaque": []
+  },
+  {
+   "de": 9.308,
+   "ate": 10.299,
+   "texto": "QUILÔMETROS",
+   "destaque": []
+  },
+  {
+   "de": 10.299,
+   "ate": 11.366,
+   "texto": "PELO CIRCUITO",
+   "destaque": []
+  },
+  {
+   "de": 11.366,
+   "ate": 12.503,
+   "texto": "DAS FALÉSIAS,",
+   "destaque": [
+    "FALÉSIAS,"
+   ]
+  },
+  {
+   "de": 12.503,
+   "ate": 13.02,
+   "texto": "CHEGANDO EM",
+   "destaque": []
+  },
+  {
+   "de": 13.02,
+   "ate": 13.863,
+   "texto": "COQUEIRINHO,",
+   "destaque": [
+    "COQUEIRINHO,"
+   ]
+  },
+  {
+   "de": 13.863,
+   "ate": 14.796,
+   "texto": "PASSANDO PELO",
+   "destaque": []
+  },
+  {
+   "de": 14.796,
+   "ate": 15.753,
+   "texto": "DEDO DE DEUS,",
+   "destaque": [
+    "DEDO",
+    "DEUS,"
+   ]
+  },
+  {
+   "de": 15.753,
+   "ate": 16.463,
+   "texto": "MIRANTE DAS",
+   "destaque": []
+  },
+  {
+   "de": 16.463,
+   "ate": 17.233,
+   "texto": "TARTARUGAS.",
+   "destaque": [
+    "TARTARUGAS."
+   ]
+  },
+  {
+   "de": 18.593,
+   "ate": 19.325,
+   "texto": "DIFERENTE DA",
+   "destaque": []
+  },
+  {
+   "de": 19.325,
+   "ate": 20.113,
+   "texto": "ÚLTIMA TRILHA",
+   "destaque": []
+  },
+  {
+   "de": 20.113,
+   "ate": 21.323,
+   "texto": "QUE REALIZAMOS,",
+   "destaque": []
+  },
+  {
+   "de": 21.323,
+   "ate": 21.842,
+   "texto": "A ETAPA",
+   "destaque": []
+  },
+  {
+   "de": 21.842,
+   "ate": 22.621,
+   "texto": "GUERRILHA,",
+   "destaque": [
+    "GUERRILHA,"
+   ]
+  },
+  {
+   "de": 22.621,
+   "ate": 23.27,
+   "texto": "DESTA VEZ",
+   "destaque": []
+  },
+  {
+   "de": 23.27,
+   "ate": 23.919,
+   "texto": "VAMOS TER",
+   "destaque": []
+  },
+  {
+   "de": 23.919,
+   "ate": 25.343,
+   "texto": "DUAS CATEGORIAS:",
+   "destaque": []
+  },
+  {
+   "de": 25.343,
+   "ate": 26.015,
+   "texto": "CATEGORIA",
+   "destaque": [
+    "CATEGORIA"
+   ]
+  },
+  {
+   "de": 26.015,
+   "ate": 26.686,
+   "texto": "ALFA, PARA",
+   "destaque": [
+    "ALFA,"
+   ]
+  },
+  {
+   "de": 26.686,
+   "ate": 27.48,
+   "texto": "QUEM REALIZA",
+   "destaque": []
+  },
+  {
+   "de": 27.48,
+   "ate": 28.151,
+   "texto": "O PERCURSO",
+   "destaque": []
+  },
+  {
+   "de": 28.151,
+   "ate": 29.123,
+   "texto": "CORRENDO;",
+   "destaque": []
+  },
+  {
+   "de": 29.123,
+   "ate": 29.82,
+   "texto": "CATEGORIA",
+   "destaque": [
+    "CATEGORIA"
+   ]
+  },
+  {
+   "de": 29.82,
+   "ate": 30.581,
+   "texto": "BRAVO, PARA",
+   "destaque": [
+    "BRAVO,"
+   ]
+  },
+  {
+   "de": 30.581,
+   "ate": 31.152,
+   "texto": "QUEM FAZ",
+   "destaque": []
+  },
+  {
+   "de": 31.152,
+   "ate": 31.849,
+   "texto": "O PERCURSO",
+   "destaque": []
+  },
+  {
+   "de": 31.849,
+   "ate": 32.873,
+   "texto": "CAMINHANDO.",
+   "destaque": []
+  },
+  {
+   "de": 32.873,
+   "ate": 33.627,
+   "texto": "O CENÁRIO",
+   "destaque": []
+  },
+  {
+   "de": 33.627,
+   "ate": 34.532,
+   "texto": "TÁ INCRÍVEL",
+   "destaque": []
+  },
+  {
+   "de": 34.532,
+   "ate": 35.437,
+   "texto": "E O PERCURSO",
+   "destaque": []
+  },
+  {
+   "de": 35.437,
+   "ate": 36.493,
+   "texto": "É FANTÁSTICO.",
+   "destaque": []
+  },
+  {
+   "de": 36.493,
+   "ate": 37.304,
+   "texto": "ESCOLHA SUA",
+   "destaque": []
+  },
+  {
+   "de": 37.304,
+   "ate": 38.047,
+   "texto": "CATEGORIA",
+   "destaque": [
+    "CATEGORIA"
+   ]
+  },
+  {
+   "de": 38.047,
+   "ate": 38.858,
+   "texto": "E FECHE O ANO",
+   "destaque": [
+    "ANO"
+   ]
+  },
+  {
+   "de": 38.858,
+   "ate": 39.872,
+   "texto": "COM O PICORELLI",
+   "destaque": []
+  },
+  {
+   "de": 39.872,
+   "ate": 40.683,
+   "texto": "ADVENTURE.",
+   "destaque": []
+  }
+ ],
+ "impactos": [
+  7.99,
+  12.503,
+  13.863,
+  15.753,
+  21.323,
+  25.343,
+  29.123,
+  32.773,
+  38.5
+ ]
 }

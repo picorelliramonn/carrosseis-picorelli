@@ -18,12 +18,12 @@ NS = {"g": "http://www.topografix.com/GPX/1/1"}
 PALCO_W, PALCO_H = 3600, 4800
 # Caixa da rota no palco (deixa a faixa x 2300–3450 livre para o dossiê lateral)
 CAIXA = (520, 700, 2100, 3700)          # x0, y0, x1, y1
-PERFIL = (360, 3980, 3240, 4420)       # caixa do perfil de altimetria
+PERFIL = (360, 3980, 2200, 4420)       # caixa do perfil de altimetria
 
 # Waypoints confirmados pelo Ramon (lat, lon) — o índice é o trackpoint mais próximo
 WAYPOINTS = [
     ("entrada", "ENTRADA DAS FALÉSIAS", (-7.3185, -34.8018)),
-    ("plato", "PLATÔ", (-7.3278, -34.8009)),
+    ("plato", "PLATÔ DAS FALÉSIAS", (-7.3278, -34.8009)),
     ("dedo", "DEDO DE DEUS", (-7.3276, -34.7983)),
     ("tartarugas", "MIRANTE DAS TARTARUGAS", (-7.3230, -34.7990)),
 ]
@@ -81,6 +81,7 @@ def main(pasta):
         "acum_m": [round(a, 1) for a in acum], "xy": palco, "waypoints": wps,
     }
     (saida / "rota.json").write_text(json.dumps(dados, ensure_ascii=False))
+    (saida / "rota.js").write_text("window.ROTA = " + json.dumps(dados, ensure_ascii=False) + ";\n")
 
     circ = "".join(f'<circle cx="{w["x"]}" cy="{w["y"]}" r="14" fill="#0B0B0C" stroke="#F5F5F5" stroke-width="4"/>'
                    f'<text x="{w["x"] + 34}" y="{w["y"] + 12}" fill="#F5F5F5" font-family="Inter" font-size="40" '

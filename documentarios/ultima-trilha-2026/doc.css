@@ -1,0 +1,85 @@
+/* Última Trilha 2026 — Reel 1080x1920. Identidade do CLAUDE.md; cor natural nas mídias, scrim só atrás do texto. */
+@font-face { font-family: "InterDisplay"; font-weight: 900; src: url("../../fonts/InterDisplay-Black.otf") format("opentype"); }
+@font-face { font-family: "InterDisplay"; font-weight: 700; src: url("../../fonts/InterDisplay-Bold.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 500; src: url("../../fonts/Inter-Medium.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 600; src: url("../../fonts/Inter-SemiBold.otf") format("opentype"); }
+
+:root { --bg: #0B0B0C; --fg: #F5F5F5; --sec: #B8BBC2; --olive: #4F5E34; --ill: #73874D; --scrim: rgba(11, 11, 12, 0.62); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { position: relative; color: var(--fg); font-family: "InterText", sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+.abs { position: absolute; }
+
+/* Camada de mídia (abertura, inserto, panorâmica) — cor natural, sem película de tela cheia */
+#midia { position: absolute; inset: 0; overflow: hidden; }
+#midia img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 50%; }
+#veu { position: absolute; inset: 0; background: rgb(11, 11, 12); opacity: 0; }
+
+/* Palco cartográfico 3600x4800 com câmera virtual (só translate/scale 2D) */
+#palco { position: absolute; left: 0; top: 0; width: 3600px; height: 4800px; transform-origin: 0 0; background: var(--bg); }
+#palco svg { position: absolute; left: 0; top: 0; overflow: visible; }
+
+/* UI fixa na tela */
+#ui { position: absolute; inset: 0; }
+.scrim { background: var(--scrim); }
+.tag { font: 600 24px/1 "InterText"; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg); padding: 12px 16px; white-space: nowrap; }
+.tag .s { color: var(--sec); }
+.titulo { font: 900 92px/1.0 "InterDisplay"; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; }
+.titulo .ln { display: block; transform-origin: 0 100%; }
+.titulo .ln + .ln { margin-top: 0.16em; }
+
+/* Faixa verde-oliva com hastes (exclusiva para palavra-chave branca) */
+.hl { position: relative; display: inline-block; padding: 0 0.19em; }
+.hl .w { position: relative; z-index: 2; }
+.hl .band { position: absolute; left: 0.1em; right: 0.1em; top: -0.06em; bottom: -0.04em; background: var(--olive); z-index: 1; }
+.hl .haste { position: absolute; width: 0.05em; min-width: 4px; top: -0.18em; bottom: -0.16em; background: var(--olive); z-index: 1; }
+.hl .haste.l { left: 0; } .hl .haste.r { right: 0; }
+
+/* Legenda editorial: posição fixa, base em 1490 px */
+#legenda { position: absolute; left: 72px; bottom: 430px; max-width: 888px; font: 700 62px/1.08 "InterDisplay"; text-transform: uppercase;
+  letter-spacing: -0.005em; padding: 14px 20px 16px; white-space: nowrap; }
+
+/* Telemetria */
+.tele { padding: 18px 22px; }
+.tele .k { font: 600 22px/1 "InterText"; letter-spacing: 0.2em; color: var(--sec); }
+.tele .v { font: 900 58px/1.05 "InterDisplay"; letter-spacing: -0.01em; margin-top: 12px; white-space: nowrap; }
+.tele .v2 { font: 600 26px/1 "InterText"; letter-spacing: 0.12em; color: var(--sec); margin-top: 12px; white-space: nowrap; }
+
+/* Card fotográfico emoldurado: moldura #F5F5F5, cantoneiras #73874D */
+.card { position: absolute; border: 6px solid var(--fg); background: var(--bg); }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card .c { position: absolute; width: 34px; height: 34px; border: 0 solid var(--ill); }
+.card .c1 { left: -16px; top: -16px; border-left-width: 6px; border-top-width: 6px; }
+.card .c2 { right: -16px; top: -16px; border-right-width: 6px; border-top-width: 6px; }
+.card .c3 { left: -16px; bottom: -16px; border-left-width: 6px; border-bottom-width: 6px; }
+.card .c4 { right: -16px; bottom: -16px; border-right-width: 6px; border-bottom-width: 6px; }
+.card .cap { position: absolute; left: -6px; bottom: -58px; font: 600 20px/1 "InterText"; letter-spacing: 0.2em; color: var(--sec); white-space: nowrap; }
+
+/* Rótulos de waypoint (projetados do palco para a tela, tamanho constante) */
+.wp { position: absolute; padding: 10px 14px; font: 700 30px/1 "InterDisplay"; letter-spacing: 0.06em; white-space: nowrap; }
+.wp .s { display: block; font: 600 20px/1 "InterText"; letter-spacing: 0.2em; color: var(--sec); margin-bottom: 8px; }
+
+/* Dossiê lateral (dentro do palco, câmera em z = 1) */
+.dos { position: absolute; width: 888px; }
+.monitor { position: absolute; border: 2px solid rgba(245, 245, 245, 0.85); overflow: hidden; background: #000; }
+.monitor img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.monitor .rot { position: absolute; left: 18px; bottom: 18px; padding: 10px 14px; background: var(--scrim); font: 600 22px/1 "InterText"; letter-spacing: 0.2em; }
+.monitor .cn { position: absolute; width: 26px; height: 26px; border: 0 solid var(--ill); }
+.carimbo { display: inline-block; border: 3px solid var(--fg); padding: 16px 26px 18px; font: 900 64px/1 "InterDisplay"; letter-spacing: 0.04em; white-space: nowrap; }
+.rotulo { font: 600 22px/1 "InterText"; letter-spacing: 0.2em; color: var(--sec); margin-bottom: 16px; }
+
+.painel { position: absolute; width: 888px; padding: 30px 34px 34px 46px; background: rgba(245, 245, 245, 0.04); border: 1.5px solid rgba(245, 245, 245, 0.22); }
+.painel .barra { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--ill); }
+.painel .n { font: 900 84px/1 "InterDisplay"; letter-spacing: -0.01em; white-space: nowrap; }
+.painel .n .num { color: var(--sec); font-weight: 700; }
+.painel .t { font: 700 40px/1.15 "InterDisplay"; margin-top: 26px; white-space: nowrap; }
+.painel .s { font: 600 24px/1 "InterText"; letter-spacing: 0.18em; color: var(--sec); margin-top: 18px; white-space: nowrap; }
+
+/* Lockup final */
+#lock { position: absolute; inset: 0; }
+#lock .carimbo { font-size: 34px; letter-spacing: 0.18em; border-width: 2px; padding: 14px 20px; }
+#lock .dados { font: 700 36px/1 "InterDisplay"; letter-spacing: 0.06em; white-space: nowrap; }
+#lock .cta { font: 600 34px/1.25 "InterText"; color: var(--fg); white-space: nowrap; }
+.rodape { position: absolute; left: 72px; width: 888px; }
+.rodape .rule { height: 2px; background: rgba(245, 245, 245, 0.55); }
+.rodape .lb { margin-top: 16px; font: 600 20px/1 "InterText"; letter-spacing: 0.2em; color: var(--sec); white-space: nowrap; }

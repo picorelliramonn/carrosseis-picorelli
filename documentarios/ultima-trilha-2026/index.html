@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Última Trilha 2026 — reel documentário</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+  <!-- 1. Mídia real (abertura falada, inserto da baía, panorâmica) -->
+  <div id="midia"><img id="quadro" alt=""><div id="veu"></div></div>
+
+  <!-- 2. Palco cartográfico 3600x4800 (câmera virtual) -->
+  <div id="palco">
+    <svg id="mapa" width="3600" height="4800" viewBox="0 0 3600 4800"></svg>
+
+    <!-- Dossiê lateral (x 2432–3320) -->
+    <div class="dos" id="dossie" style="left:2432px; top:1782px;">
+      <div class="monitor" id="monitor" style="left:0; top:0; width:888px; height:640px;">
+        <img id="broll" alt="">
+        <i class="cn" style="left:10px;top:10px;border-left-width:5px;border-top-width:5px"></i>
+        <i class="cn" style="right:10px;top:10px;border-right-width:5px;border-top-width:5px"></i>
+        <i class="cn" style="left:10px;bottom:10px;border-left-width:5px;border-bottom-width:5px"></i>
+        <i class="cn" style="right:10px;bottom:10px;border-right-width:5px;border-bottom-width:5px"></i>
+        <div class="rot" id="rotBroll">BORDA DA FALÉSIA</div>
+      </div>
+      <div class="abs" id="stGuerrilha" style="left:0; top:700px;">
+        <div class="rotulo">ÚLTIMA TRILHA REALIZADA</div>
+        <div class="carimbo">ETAPA GUERRILHA</div>
+      </div>
+      <div class="abs" id="stCategorias" style="left:0; top:880px;">
+        <div class="rotulo">DESTA VEZ</div>
+        <div class="carimbo" style="border-color:var(--ill)">2 CATEGORIAS · 13/12</div>
+      </div>
+    </div>
+
+    <!-- Painéis comparativos -->
+    <div class="painel" id="pAlpha" style="left:2432px; top:3082px;">
+      <i class="barra"></i>
+      <div class="n"><span class="num">01 · </span><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">ALPHA</span></span></div>
+      <div class="t">REALIZA O PERCURSO CORRENDO</div>
+      <div class="s">RITMO FORTE · DESAFIO COMPLETO</div>
+    </div>
+    <div class="painel" id="pBravo" style="left:2432px; top:3502px;">
+      <i class="barra"></i>
+      <div class="n"><span class="num">02 · </span><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">BRAVO</span></span></div>
+      <div class="t">CAMINHADA</div>
+      <div class="s">NO SEU RITMO · EXPERIÊNCIA GUIADA</div>
+    </div>
+  </div>
+
+  <!-- 3. UI fixa na tela -->
+  <div id="ui">
+    <div class="abs tag scrim" id="tagTopo" style="left:72px; top:262px;">— PICORELLI ADVENTURE <span class="s">· 13/12</span></div>
+
+    <div class="abs titulo scrim" id="gancho" style="left:72px; top:336px; padding:22px 26px 26px;">
+      <span class="ln">A ÚLTIMA TRILHA</span>
+      <span class="ln">DO <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">ANO.</span></span></span>
+    </div>
+
+    <div class="abs tele scrim" id="tele" style="left:72px; top:262px;">
+      <div class="k">CIRCUITO DAS FALÉSIAS</div>
+      <div class="v"><span id="teleV">3,2 KM · +76 M</span></div>
+      <div class="v2" id="teleV2">1,8 M → 52,4 M</div>
+    </div>
+
+    <div class="card" id="cardFalesias" style="left:90px; top:640px; width:330px; height:520px;">
+      <img src="02-midias-reais/fotos/foto-falesias.jpg" style="object-position:70% 60%" alt="">
+      <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+      <div class="cap">FALÉSIAS · CONDE-PB</div>
+    </div>
+    <div class="card" id="cardBaia" style="left:90px; top:300px; width:330px; height:500px;">
+      <img src="02-midias-reais/fotos/foto-baia-coqueirinho.jpg" style="object-position:60% 70%" alt="">
+      <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+      <div class="cap">ENSEADA DE COQUEIRINHO</div>
+    </div>
+    <div class="card" id="cardPlaca" style="left:90px; top:300px; width:330px; height:500px;">
+      <img src="02-midias-reais/fotos/foto-placa-dedo-de-deus.jpg" style="object-position:40% 40%" alt="">
+      <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+      <div class="cap">MIRANTE DEDO DE DEUS</div>
+    </div>
+
+    <div id="rotulos"></div>
+    <div id="legenda" class="scrim"></div>
+
+    <div id="lock">
+      <div class="abs" id="lkCarimbo" style="left:72px; top:470px;"><div class="carimbo">ESCOLHA SUA CATEGORIA</div></div>
+      <div class="abs titulo" id="lkTitulo" style="left:72px; top:600px;">
+        <span class="ln">A ÚLTIMA TRILHA</span>
+        <span class="ln">DO <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">ANO.</span></span></span>
+      </div>
+      <div class="abs dados" id="lkDados" style="left:72px; top:880px;">DOMINGO · 13/12 · ALPHA OU BRAVO</div>
+      <div class="abs cta" id="lkCta" style="left:72px; top:960px;">Comenta ALPHA ou BRAVO ou chama no Direct →</div>
+      <div class="rodape" id="lkRodape" style="top:1440px;"><div class="rule"></div><div class="lb">PICORELLI ADVENTURE · PICORELLI ASSESSORIA ESPORTIVA</div></div>
+    </div>
+  </div>
+
+  <script src="../../motion-reels/prova-dos-guerreiros/_base/engine.js"></script>
+  <script src="../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+  <script src="03-mapa/rota.js"></script>
+  <script src="cues.js"></script>
+  <script src="doc.js"></script>
+</body>
+</html>

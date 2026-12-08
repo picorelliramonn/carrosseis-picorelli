@@ -1,0 +1,83 @@
+{
+ "abertura": [
+  {
+   "fonte_de": 0.5,
+   "fonte_ate": 2.105,
+   "video_de": 0.0,
+   "video_ate": 1.605
+  },
+  {
+   "fonte_de": 2.675,
+   "fonte_ate": 9.11,
+   "video_de": 1.605,
+   "video_ate": 8.04
+  }
+ ],
+ "narracao": [
+  {
+   "fonte_de": 3.34,
+   "fonte_ate": 7.475,
+   "video_de": 8.333,
+   "video_ate": 12.468
+  },
+  {
+   "fonte_de": 7.725,
+   "fonte_ate": 10.965,
+   "video_de": 12.468,
+   "video_ate": 15.708
+  },
+  {
+   "fonte_de": 11.215,
+   "fonte_ate": 13.42,
+   "video_de": 15.708,
+   "video_ate": 17.913
+  },
+  {
+   "fonte_de": 13.82,
+   "fonte_ate": 17.075,
+   "video_de": 17.913,
+   "video_ate": 21.168
+  },
+  {
+   "fonte_de": 17.325,
+   "fonte_ate": 21.34,
+   "video_de": 21.168,
+   "video_ate": 25.183
+  },
+  {
+   "fonte_de": 21.64,
+   "fonte_ate": 25.43,
+   "video_de": 25.183,
+   "video_ate": 28.973
+  },
+  {
+   "fonte_de": 25.73,
+   "fonte_ate": 28.635,
+   "video_de": 28.973,
+   "video_ate": 31.878
+  },
+  {
+   "fonte_de": 28.885,
+   "fonte_ate": 29.78,
+   "video_de": 31.878,
+   "video_ate": 32.773
+  },
+  {
+   "fonte_de": 30.18,
+   "fonte_ate": 37.385,
+   "video_de": 32.773,
+   "video_ate": 39.978
+  },
+  {
+   "fonte_de": 37.635,
+   "fonte_ate": 38.44,
+   "video_de": 39.978,
+   "video_ate": 40.783
+  }
+ ],
+ "voz_fim": 40.783,
+ "duracao_abertura": 8.04,
+ "narracao_inicio": 8.3333,
+ "fala_narracao_bruta_s": 35.1,
+ "fala_narracao_editada_s": 32.45
+}
