@@ -69,7 +69,7 @@ def main(pasta):
     # viradas grandes: sub + whoosh; waypoints: pulso
     eventos = [("sub", M["mergulho"]), ("whoosh", M["mergulho"]), ("sub", M["bloco2"]), ("whoosh", M["bloco2"]),
                ("sub", M["alfa"]), ("pulso", M["bravo"]), ("sub", M["panoramica"]), ("whoosh", M["panoramica"]), ("sub", M["lockup"]),
-               ("pulso", M["coqueirinho"]), ("pulso", M["dedo"]), ("pulso", M["mirante"]), ("pulso", M["guerrilha"])]
+               ("pulso", M["duas_categorias"]), ("pulso", M["coqueirinho"]), ("pulso", M["dedo"]), ("pulso", M["mirante"]), ("pulso", M["guerrilha"])]
     ganho = {"sub": 0.30, "whoosh": 0.10, "pulso": 0.16}
     for k, (tipo, t0) in enumerate(eventos):
         s = impacto(tipo, k) * ganho[tipo]
@@ -80,7 +80,7 @@ def main(pasta):
     bruto = w / "mix-bruto.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", str(bruto)], input=mix.tobytes(), check=True)
 
-    saida = pasta / "ultima-trilha-2026-doc.mp4"
+    saida = pasta / (sys.argv[2] if len(sys.argv) > 2 else "ultima-trilha-2026-doc.mp4")
     lim = 0.80
     for _ in range(6):
         filt = lambda g: f"volume={g:.2f}dB,alimiter=limit={lim:.3f}:level=false:attack=1:release=50"

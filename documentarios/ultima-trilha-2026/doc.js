@@ -20,8 +20,7 @@
     [M.guerrilha - 0.05, M.duas_categorias, "guerrilha", 9.3, 11.0, 60, 804], // puxada da caminhonete
     [M.duas_categorias, M.alfa, "guerrilha", 11.2, 13.35, 60, 804],          // rede de escalada
     [M.alfa, M.bravo, "drone", 0.0, 4.3, 30, 131],                          // drone: fila correndo (ALPHA)
-    [M.bravo, (M.bravo + M.panoramica) / 2, "brollfull", 2.3, 4.4, 30, 746], // borda da falésia (BRAVO)
-    [(M.bravo + M.panoramica) / 2, M.panoramica, "brollfull", 13.0, 15.2, 30, 746], // subida pela trilha
+    [M.bravo, M.panoramica, "bravo", 0.0, 3.55, 30, 108],                   // caminhada na trilha da falésia (BRAVO), ~0,83x
     [M.panoramica, D, "pano", 7.6, 11.6, 60, 246, 7.5],                     // só a paisagem limpa (sem o Ramon)
   ];
 
