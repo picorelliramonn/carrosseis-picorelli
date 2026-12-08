@@ -1,9 +1,19 @@
-# Picorelli Adventure — A Última Trilha do Ano (2026)
+# Picorelli Adventure: A Última Trilha do Ano (2026)
 
-Minidocumentário em plano contínuo (Reels 9:16 · 1080×1920 · 30 fps).
+Minidocumentário em plano contínuo (Reels 9:16 · 1080×1920 · 30 fps · 53,97 s).
 
-- `01-narracao/` — áudio da narração (.m4a/.mp3/.wav). **Pendente.**
-- `02-fotos-reais/` — fotos reais + rota (.gpx ou print do mapa). Fotos atuais vieram dos Stories 02 e 04 (branch `claude/kind-darwin-rnn1ua`). **Rota pendente.**
-- `03-referencias-de-estilo/` — referências visuais (opcional).
+- `01-narracao/`: `narracao.m4a` (52,46 s) e `transcricao.json` (faster-whisper medium, tempo por palavra).
+- `02-fotos-reais/`: fotos originais. `midia/`: fotos tratadas (dessaturação ~20%, contraste leve).
+- `PLANO.md`: plano do filme (Portão 1, aprovado).
+- `cues.json`: gestos ancorados em palavras (2 quadros de antecipação) e blocos de legenda. `cues.js` é gerado dele.
+- `index.html` + `doc.css` + `doc.js`: palco cartográfico 4200×5200 e câmera 2D; `window.seek(t)` determinístico.
+  Motor reaproveitado por referência (só leitura): `motion-reels/prova-dos-guerreiros/_base/engine.js` e `efeitos.js`.
+- `captura.js`: Playwright, página nova a cada quadro. `render.py`: mídia, cues, previews, render e mixagem (-14 LUFS).
 
-Status: Portão 1 (plano do filme) aguardando narração e rota.
+```bash
+python3 documentarios/ultima-trilha-2026/render.py --midia --cues   # só se mudar fotos ou narração
+python3 documentarios/ultima-trilha-2026/render.py --previews
+python3 documentarios/ultima-trilha-2026/render.py --final          # → ultima-trilha-2026.mp4
+```
+
+Status: Portão 2 (quadros parados) aguardando aprovação visual.

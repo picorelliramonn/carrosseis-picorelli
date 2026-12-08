@@ -1,0 +1,94 @@
+/* Picorelli Adventure: A Última Trilha do Ano. Palco cartográfico tático (Reels 1080x1920). */
+@font-face { font-family: "InterDisplay"; font-weight: 900; src: url("../../fonts/InterDisplay-Black.otf") format("opentype"); }
+@font-face { font-family: "InterDisplay"; font-weight: 700; src: url("../../fonts/InterDisplay-Bold.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 500; src: url("../../fonts/Inter-Medium.otf") format("opentype"); }
+@font-face { font-family: "InterText"; font-weight: 600; src: url("../../fonts/Inter-SemiBold.otf") format("opentype"); }
+
+:root {
+  --bg: #0B0D0A;        /* preto/grafite */
+  --sup: #202D11;       /* superfície oliva militar escura */
+  --ol: #4F5E34;        /* destaque e traçado ativo */
+  --fg: #E8E9DF;        /* off-white: textos e linhas de leitura */
+  --mut: #A3A699;       /* texto secundário */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { position: relative; color: var(--fg); -webkit-font-smoothing: antialiased; font-family: "InterText", sans-serif; font-variant-numeric: tabular-nums; }
+body.mapa, body.mapa html { width: 1050px; height: 1300px; }
+
+/* ── Câmera: um único wrapper translate + scale (sem translate3d, sem will-change) ── */
+#cam { position: absolute; left: 0; top: 0; width: 4200px; height: 5200px; transform-origin: 0 0; }
+#cam svg { position: absolute; left: 0; top: 0; overflow: visible; }
+#cam .abs { position: absolute; }
+
+/* Registros fotográficos */
+.reg { position: absolute; transform-origin: 50% 50%; }
+.reg .fr { position: absolute; inset: 0; border: 6px solid var(--fg); background: #141712; overflow: hidden; }
+.reg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reg .cap { position: absolute; left: -2px; top: calc(100% + 18px); font: 600 22px/1 "InterText"; letter-spacing: 0.16em; color: var(--fg); white-space: nowrap; }
+.reg .cap em { font-style: normal; color: var(--mut); }
+.reg .cn { position: absolute; width: 46px; height: 46px; border: 0 solid var(--ol); }
+.reg .cn.tl { left: -22px; top: -22px; border-left-width: 7px; border-top-width: 7px; }
+.reg .cn.tr { right: -22px; top: -22px; border-right-width: 7px; border-top-width: 7px; }
+.reg .cn.bl { left: -22px; bottom: -22px; border-left-width: 7px; border-bottom-width: 7px; }
+.reg .cn.br { right: -22px; bottom: -22px; border-right-width: 7px; border-bottom-width: 7px; }
+
+/* Faixa verde-oliva com hastes atrás de palavras-chave */
+.hl { position: absolute; display: inline-block; padding: 0.1em 0.3em 0.06em; font: 900 52px/1 "InterDisplay"; letter-spacing: 0.02em; color: var(--fg); white-space: nowrap; text-transform: uppercase; }
+.hl .bd, .hi .bd { position: absolute; inset: 0; z-index: 0; }
+.bd i { position: absolute; display: block; background: var(--ol); }
+.bd i.b { left: 10px; right: 10px; top: 0; bottom: 0; }
+.bd i.h { width: 5px; top: -0.16em; bottom: -0.16em; }
+.bd i.l { left: 0; } .bd i.r { right: 0; }
+.hl span, .hi span { position: relative; z-index: 1; }
+.hi { position: relative; display: inline-block; padding: 0.04em 0.26em 0; }
+
+/* Rótulos do mapa */
+.mtag { position: absolute; font: 600 22px/1 "InterText"; letter-spacing: 0.2em; color: var(--mut); text-transform: uppercase; white-space: nowrap; }
+.wl { position: absolute; white-space: nowrap; }
+.wl b { display: block; font: 600 20px/1 "InterText"; letter-spacing: 0.22em; color: var(--mut); margin-bottom: 8px; }
+.wl span { display: block; font: 900 40px/1 "InterDisplay"; letter-spacing: 0.03em; color: var(--fg); }
+.wl.esq { text-align: right; transform: translateX(-100%); }
+
+/* Abertura / carimbo */
+.aTag { display: flex; align-items: center; gap: 16px; font: 600 24px/1 "InterText"; letter-spacing: 0.22em; color: var(--mut); }
+.aTag i { display: block; width: 40px; height: 2px; background: var(--mut); }
+.aTit { font: 900 150px/0.94 "InterDisplay"; letter-spacing: -0.02em; color: var(--fg); }
+.aCoord { font: 600 40px/1.25 "InterText"; letter-spacing: 0.04em; color: var(--fg); }
+.aCoord small { display: block; font: 600 20px/1 "InterText"; letter-spacing: 0.22em; color: var(--mut); margin-bottom: 14px; }
+
+/* Dossiê técnico */
+.dos { position: absolute; width: 760px; height: 1060px; background: var(--sup); border: 2px solid var(--ol); padding: 44px 46px; transform-origin: 50% 50%; }
+.dos .pin { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--fg); top: 18px; }
+.dos .dtag { font: 600 22px/1 "InterText"; letter-spacing: 0.22em; color: var(--mut); }
+.dos .dtit { font: 900 62px/1 "InterDisplay"; letter-spacing: -0.01em; margin: 18px 0 26px; }
+.dos hr { border: 0; height: 2px; background: var(--ol); margin-bottom: 12px; }
+.drow { padding: 16px 0 14px; border-bottom: 1px solid rgba(232, 233, 223, 0.14); }
+.drow b { display: block; font: 600 19px/1 "InterText"; letter-spacing: 0.22em; color: var(--mut); margin-bottom: 10px; }
+.drow p { font: 700 40px/1.12 "InterDisplay"; letter-spacing: 0.01em; }
+.drow p.m { font: 600 30px/1.2 "InterText"; letter-spacing: 0.02em; }
+.carimbo { position: absolute; border: 4px solid var(--fg); padding: 14px 22px 12px; font: 900 34px/1.05 "InterDisplay"; letter-spacing: 0.06em; color: var(--fg); text-align: center; background: rgba(11, 13, 10, 0.55); transform-origin: 50% 50%; }
+.carimbo::before { content: ""; position: absolute; inset: 6px; border: 1.5px solid var(--fg); }
+.carimbo small { display: block; font: 600 18px/1 "InterText"; letter-spacing: 0.24em; color: var(--mut); margin-top: 8px; }
+
+/* ── HUD (espaço da tela) ── */
+#veil { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
+#hud { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#hud > * { position: absolute; }
+.leg { left: 72px; bottom: 380px; max-width: 888px; padding: 16px 26px 14px 24px; background: rgba(11, 13, 10, 0.84); border-left: 6px solid var(--ol);
+  font: 600 46px/1.15 "InterText"; letter-spacing: 0.005em; color: var(--fg); white-space: nowrap; }
+.alti { left: 72px; top: 270px; width: 888px; height: 178px; padding: 18px 22px; background: rgba(11, 13, 10, 0.82); border: 1px solid rgba(232, 233, 223, 0.16); }
+.alti .t { font: 600 19px/1 "InterText"; letter-spacing: 0.22em; color: var(--mut); display: flex; justify-content: space-between; }
+.alti svg { position: absolute; left: 22px; top: 52px; overflow: visible; }
+.lk { left: 72px; width: 888px; }
+.lkTag { top: 300px; display: flex; align-items: center; gap: 16px; font: 600 24px/1 "InterText"; letter-spacing: 0.22em; color: var(--mut); }
+.lkTag i { display: block; width: 40px; height: 2px; background: var(--mut); }
+.lkTit { top: 380px; font: 900 136px/0.95 "InterDisplay"; letter-spacing: -0.02em; color: var(--fg); }
+.lkTit .ln { display: block; white-space: nowrap; }
+.lkCta { top: 830px; }
+.lkCta .hl { position: relative; font-size: 64px; }
+.lkDm { top: 950px; font: 900 56px/1.05 "InterDisplay"; letter-spacing: 0.01em; }
+.lkDm small { display: block; font: 600 30px/1.2 "InterText"; letter-spacing: 0.04em; color: var(--mut); margin-top: 10px; }
+.lkSig { top: 1150px; }
+.lkSig i { display: block; width: 888px; height: 2px; background: rgba(232, 233, 223, 0.45); margin-bottom: 18px; }
+.lkSig p { font: 600 22px/1.3 "InterText"; letter-spacing: 0.2em; color: var(--fg); }
