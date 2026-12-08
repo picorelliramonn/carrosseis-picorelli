@@ -101,8 +101,7 @@ def gpx():
     for a, b in zip(xy, xy[1:]):
         dist.append(dist[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
     ele = np.array([p[2] for p in pts])
-    eles = np.convolve(np.pad(ele, 3, mode="edge"), np.ones(7) / 7, mode="valid")      # ganho sem ruído de GPS
-    ganho = float(np.clip(np.diff(eles), 0, None).sum())
+    ganho = float(np.clip(np.diff(ele), 0, None).sum())                                # soma direta, como o Wikiloc (+76 m)
     dx, dy = (DEDO[1] - pts[0][1]) * kx, -(DEDO[0] - pts[0][0]) * ky
     i_dedo = int(np.argmin([math.hypot(x - dx, y - dy) for x, y in xy]))
     i_alto = int(np.argmax(ele))

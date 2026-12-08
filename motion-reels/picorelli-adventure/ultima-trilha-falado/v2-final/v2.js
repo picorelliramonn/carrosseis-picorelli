@@ -68,8 +68,8 @@
     bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   }
   const centro = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2];
-  const kFit = Math.min(800 / Math.max(bb[2] - bb[0], 1), 500 / Math.max(bb[3] - bb[1], 1));
-  const FOCO = [516, 735];                           // onde o foco da câmera cai na tela (entre o selo e a altimetria)
+  const kFit = Math.min(760 / Math.max(bb[2] - bb[0], 1), 440 / Math.max(bb[3] - bb[1], 1));
+  const FOCO = [516, 725];                           // onde o foco da câmera cai na tela (entre o selo e a altimetria)
   const sDedo = R ? R.dist[R.i_dedo] : 0;
 
   // distância desenhada no tempo t: 0 em "Falésias", Dedo de Deus na palavra "Dedo", loop fechado em "Mirante"
@@ -88,7 +88,7 @@
   };
   function camera(t) {
     const t0 = G.mapa, tc = G.circuito - A, tf = G.falesias - A, tm = G.mirante - A;
-    const kPerto = kFit * 2.3;
+    const kPerto = kFit * 1.7;
     if (t < t0 + 1.0) return [centro, kFit * (0.55 + 0.45 * E.ease.outCubic(E.prog(t, t0, 1.0)))];        // zoom-in de entrada
     if (t < tc) return [centro, kFit * (1 + 0.04 * E.prog(t, t0 + 1.0, tc - t0 - 1.0))];
     const ini = pontoEm(0);
@@ -138,6 +138,9 @@
   function mapa(t) {
     const ativo = t >= G.mapa - 0.15 && t < G.acao;
     mostra($("mapa"), ativo); mostra($("mapa-ui"), ativo && t >= G.mapa);
+    ["mask-topo", "mask-base"].forEach((id) => {
+      if (mostra($(id), ativo && t >= G.mapa + 0.2)) $(id).style.opacity = E.prog(t, G.mapa + 0.2, 0.5).toFixed(3);
+    });
     // flash da grade cartográfica atravessando o corte
     const fl = t < G.mapa ? E.prog(t, G.mapa - 0.15, 0.15) : 1 - E.prog(t, G.mapa, 0.45);
     const fx = E.ease.outCubic(Math.max(0, Math.min(1, fl)));
@@ -160,17 +163,19 @@
     const WPS = [["wp1", 0, G.falesias, G.dedo - 0.25], ["wp2", sDedo, G.dedo, G.mirante - 0.2], ["wp3", L, G.mirante, G.mirante + 1.4]];
     WPS.forEach(([id, sw, tw, tfim]) => {
       const el = $(id), t0 = tw - A;
-      if (!mostra(el, t >= t0)) return;
+      const fimWp = id === "wp1" ? G.mirante - A : 1e9;          // o loop fecha no mesmo ponto: a entrada dá lugar ao Mirante
+      if (!mostra(el, t >= t0 && t < fimWp)) return;
       const [x, y] = tela(pontoEm(sw));
+      el.style.visibility = y > 440 && y < 1000 ? "" : "hidden"; // só dentro da faixa do mapa (entre o selo e a altimetria)
       el.classList.toggle("esq", x > 560);
       tr(el, x, y);
       const alvo = el.querySelector(".alvo");
       tr(alvo, 0, 0, FX.zoomPunch(t, t0, 0.22, 1.6), "center center");
       FX.clipReveal(el.querySelector(".rot"), t, t0 + 0.06, 0.25);
       const ft = el.querySelector(".foto");
-      ft.style.top = y > 720 ? "-300px" : "34px";                  // card sobe quando o ponto está perto da altimetria
+      const topo = Math.max(470, Math.min(990 - 260, y > 700 ? y - 300 : y + 34));   // card sempre dentro da faixa 470–990
+      ft.style.top = (topo - y).toFixed(1) + "px";
       if (mostra(ft, t < tfim)) FX.clipReveal(ft, t, t0 + 0.12, 0.3);
-      el.style.opacity = id === "wp1" && t > G.mirante - A ? "0.55" : "1";
     });
     // pulso concêntrico do radar no Dedo de Deus
     const rd = $("radar"), t0 = G.dedo - A;

@@ -88,3 +88,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0B0
 #lockup .cta b { font-weight: 600; border-bottom: 3px solid #73874D; }
 #rodape { position: absolute; left: 72px; top: 1490px; font-size: 20px; color: #B8BBC2; letter-spacing: 0.14em; }
 #rodape .fio { width: 300px; height: 1.5px; background: rgba(245,245,245,0.5); margin-bottom: 14px; }
+#mask-topo, #mask-base { position: absolute; left: 0; width: 1080px; }
+#mask-topo { top: 0; height: 470px; background: linear-gradient(to bottom, rgba(11,11,12,0.96) 0%, rgba(11,11,12,0.96) 82%, rgba(11,11,12,0) 100%); }
+#mask-base { top: 990px; height: 930px; background: linear-gradient(to bottom, rgba(11,11,12,0) 0%, rgba(11,11,12,0.94) 5%, rgba(11,11,12,0.94) 100%); }
