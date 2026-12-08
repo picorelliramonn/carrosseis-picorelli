@@ -1,2 +1,3 @@
 .quadros/
 .tmp/
+__pycache__/
