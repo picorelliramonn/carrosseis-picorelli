@@ -325,16 +325,20 @@ def final():
     tmp = PASTA / ".tmp"
     tmp.mkdir(exist_ok=True)
     video = tmp / "video.mp4"
-    print(f"Capturando {round(d * FPS)} quadros…")
-    cap = subprocess.Popen(["node", str(PASTA / "captura.js"), str(PASTA / "index.html"), "stream", str(d)], stdout=subprocess.PIPE)
-    enc = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "png", "-i", "-",
-                          "-vf", "noise=c0s=5:c0f=t+u:all_seed=17,vignette=angle=0.38:mode=forward",   # grão fino de filme, determinístico
-                          "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-tune", "film", "-pix_fmt", "yuv420p",
-                          "-profile:v", "high", "-level", "4.1", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-                          "-r", str(FPS), str(video)], stdin=cap.stdout)
-    cap.wait()
-    if cap.returncode or enc.returncode:
-        raise SystemExit("Falha na captura/encode.")
+    quadros = tmp / "quadros"
+    N = round(d * FPS)
+    print(f"Capturando {N} quadros…")
+    for _ in range(4):                     # retoma de onde parou se o processo cair
+        r = subprocess.run(["node", str(PASTA / "captura.js"), str(PASTA / "index.html"), "quadros", str(d), str(quadros)])
+        if r.returncode == 0 and len(list(quadros.glob("*.png"))) >= N:
+            break
+    else:
+        raise SystemExit("Falha na captura (os quadros já feitos ficam em .tmp/quadros; rode --final de novo para continuar).")
+    run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(quadros / "%05d.png"),
+         "-vf", "noise=c0s=5:c0f=t+u:all_seed=17,vignette=angle=0.38:mode=forward",   # grão fino de filme, determinístico
+         "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-tune", "film", "-pix_fmt", "yuv420p",
+         "-profile:v", "high", "-level", "4.1", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+         "-r", str(FPS), str(video)])
     mixar(video, tmp)
 
 
@@ -349,9 +353,8 @@ def mixar(video, tmp):
     i, tp = validar_audio(saida)
     if tp > -1.0:
         print("  ATENÇÃO: true peak acima de -1 dBTP")
-    for p in tmp.iterdir():
-        p.unlink()
-    tmp.rmdir()
+    import shutil
+    shutil.rmtree(tmp)
     print(f"Pronto: {saida.name}")
 
 
