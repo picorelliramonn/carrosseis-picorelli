@@ -15,7 +15,7 @@ FALA = [
     ("abertura", 2.80, 4.32, "DOMINGO,|DIA 13,", True),
     ("abertura", 4.62, 6.20, "É DIA DA|ÚLTIMA TRILHA|DO ANO", True),
     ("abertura", 6.46, 7.90, "E ESCOLHEMOS|UMA DAS PAISAGENS", True),
-    ("abertura", 7.90, 8.96, "MAIS BONITAS|DO BRASIL.", False),
+    ("abertura", 7.90, 9.76, "MAIS BONITAS|DO BRASIL.", False),
     ("narracao", 3.40, 7.44, "MAIS DE TRÊS|QUILÔMETROS|PELO CIRCUITO|DAS FALÉSIAS,", True),
     ("narracao", 7.76, 8.88, "CHEGANDO EM|COQUEIRINHO,", True),
     ("narracao", 9.12, 10.92, "PASSANDO PELO|DEDO DE DEUS,", True),
@@ -28,7 +28,7 @@ FALA = [
     ("narracao", 33.90, 38.34, "ESCOLHA SUA|CATEGORIA|E FECHE O ANO|COM O PICORELLI|ADVENTURE.", False),
 ]
 # Palavra(s) que ganham a faixa verde-oliva com hastes na legenda
-DESTAQUE = {"13,", "ANO", "FALÉSIAS,", "COQUEIRINHO,", "DEDO", "DEUS,", "TARTARUGAS.", "GUERRILHA,", "ALFA,", "BRAVO,", "CATEGORIA"}
+DESTAQUE = {"DOMINGO,", "13,", "ÚLTIMA", "TRILHA", "BRASIL.", "ANO", "FALÉSIAS,", "COQUEIRINHO,", "DEDO", "DEUS,", "TARTARUGAS.", "GUERRILHA,", "ALFA,", "BRAVO,", "CATEGORIA"}
 
 
 def para_video(tempos, fonte, t):
@@ -57,7 +57,10 @@ def main(pasta):
             de = va + (vb - va) * acc / tot
             acc += w
             ate = va + (vb - va) * acc / tot
-            blocos.append({"de": round(de, 3), "ate": round(ate, 3), "texto": p,
+            ws = p.split(); lw = [len(x) + 1 for x in ws]; tw, aw, pal = sum(lw), 0, []
+            for x, l in zip(ws, lw):
+                pal.append(round(de + (ate - de) * aw / tw, 3)); aw += l
+            blocos.append({"de": round(de, 3), "ate": round(ate, 3), "texto": p, "palavras_de": pal,
                            "destaque": [x for x in p.split() if x in DESTAQUE]})
     # segura cada bloco até o próximo (legenda nunca pisca vazia dentro de uma frase)
     for i in range(len(blocos) - 1):
@@ -68,8 +71,12 @@ def main(pasta):
         return para_video(tempos, fonte, t)
 
     marcos = {
-        "inserto_baia": n("abertura", 7.90) - 0.05,
-        "mergulho": round(tempos["duracao_abertura"] - 0.05, 3),
+        "inserto_baia": n("abertura", 8.50),         # cut-away curto: a voz da abertura continua por baixo
+        "mergulho": round(tempos["duracao_abertura"] - 0.15, 3),
+        "domingo": n("abertura", 2.80),
+        "ultima_trilha": n("abertura", 5.15),         # estimado dentro de 4,62–6,20
+        "do_brasil": n("abertura", 8.90),             # estimado
+        "voz_abertura_fim": n("abertura", 9.76),
         "narr_inicio": n("narracao", 3.40),
         "coqueirinho": n("narracao", 7.76),
         "dedo": n("narracao", 9.12),
@@ -86,12 +93,13 @@ def main(pasta):
     dur = round((tempos["voz_fim"] + 0.7) * 2) / 2      # fecha na batida seguinte com ~0,7 s de respiro
     marcos["lockup"] = round(dur - 3.0, 3)
     marcos["panoramica"] = round(marcos["bloco3"] - 0.10, 3)
+    marcos["mirante_fim"] = n("narracao", 12.74)
     marcos = {k: round(v, 3) for k, v in marcos.items()}
     cues = {"_metodo": "Tempos de fala medidos na fonte por envelope RMS (20 ms, highpass 85 Hz) + silencedetect/volumedetect; "
                        "sem transcrição automática. Blocos de legenda distribuídos dentro de cada frase por nº de letras (estimado). "
                        "medido=false: início/fim da frase estimado.",
             "fps": 30, "bpm": 120, "duracao": dur, "marcos": marcos, "frases": frases, "legenda": blocos,
-            "impactos": [marcos[k] for k in ("mergulho", "coqueirinho", "dedo", "mirante", "guerrilha", "alfa", "bravo", "panoramica", "lockup")]}
+            "impactos": [marcos[k] for k in ("mergulho", "coqueirinho", "dedo", "mirante", "bloco2", "guerrilha", "alfa", "bravo", "panoramica", "lockup")]}
     (pasta / "cues.json").write_text(json.dumps(cues, indent=1, ensure_ascii=False))
     (pasta / "cues.js").write_text("window.CUES = " + json.dumps(cues, ensure_ascii=False) + ";\n")
     print("duração", dur, json.dumps(marcos))

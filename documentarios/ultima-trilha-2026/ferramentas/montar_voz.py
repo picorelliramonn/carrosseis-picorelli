@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Monta a faixa de VOZ do reel (sem música, sem beat) e o mapa de tempos.
 
-1. Abertura: fala do 01-abertura-falada.mov de 0,50 s a 9,11 s, com a pausa 1,98–2,80 encurtada
+1. Abertura: fala do 01-abertura-falada.mov de 0,50 s a 9,95 s (fim de 'do Brasil'), com a pausa 1,98–2,80 encurtada
    (o vídeo leva o MESMO corte: jump cut em 1,60 s).
 2. Narração: corta 100% do silêncio morto do início/fim (fala 3,40–38,34 s) e encurta pausas internas
-   > 0,30 s para 0,25 s (0,40 s entre blocos), tirando o trecho do MEIO da pausa — as bordas das palavras
+   medidas a -40 dB para 0,20–0,30 s, tirando o trecho do MEIO da pausa — as bordas das palavras
    ficam intactas. Sem aceleração, sem mudança de tom.
 3. Tratamento igual nas duas vozes: highpass 85 Hz, compressão suave, cada uma nivelada a -16 LUFS antes de juntar.
 
@@ -24,14 +24,12 @@ GAP_ABERTURA_NARR = 0.30          # respiro entre a última palavra da abertura 
 FILTRO_VOZ = "highpass=f=85,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=2"
 
 # Trechos mantidos (tempo na FONTE). Medidos por envelope RMS/silencedetect — ver cues.json.
-ABERTURA = [(0.50, 2.105), (2.675, 9.11)]
+ABERTURA = [(0.50, 2.105), (2.675, 9.95)]   # vai até o fim de "…do Brasil" (última fala 9,46–9,76 s)
 NARR_FALA = (3.34, 38.44)          # fala 3,40–38,34 + 60/100 ms de folga
-# pausas internas medidas (limiar -34 dB, ≥ 0,30 s) → alvo
-NARR_PAUSAS = [
-    (7.44, 7.76, 0.25), (10.92, 11.26, 0.25), (12.74, 14.50, 0.40),   # fim do bloco 1
-    (16.92, 17.48, 0.25), (21.18, 21.80, 0.30), (25.28, 25.88, 0.30),
-    (28.50, 29.02, 0.25), (29.68, 30.28, 0.40),                       # fim do bloco 2
-    (37.36, 37.66, 0.25),
+NARR_PAUSAS = [   # limiar -40 dB (conservador: abaixo disso não há sílaba fraca nem respiração)
+    (7.46, 7.76, 0.25),
+    (12.76, 14.38, 0.20),     # após "Mirante das Tartarugas": só 0,20 s de respiro
+    (25.36, 25.88, 0.30),
 ]
 
 
@@ -54,9 +52,8 @@ def trechos_narr():
         L = b - a
         if L <= alvo:
             continue
-        meio = (a + b) / 2
-        keep.append((ini, meio - alvo / 2))
-        ini = meio + alvo / 2
+        keep.append((ini, a + alvo / 2))      # fica alvo/2 de cada lado da pausa; sai o miolo
+        ini = b - alvo / 2
     keep.append((ini, NARR_FALA[1]))
     return keep
 

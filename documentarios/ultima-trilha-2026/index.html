@@ -13,49 +13,49 @@
   <div id="palco">
     <svg id="mapa" width="3600" height="4800" viewBox="0 0 3600 4800"></svg>
 
-    <!-- Dossiê lateral (x 2432–3320) -->
-    <div class="dos" id="dossie" style="left:2432px; top:1782px;">
-      <div class="monitor" id="monitor" style="left:0; top:0; width:888px; height:640px;">
-        <img id="broll" alt="">
-        <i class="cn" style="left:10px;top:10px;border-left-width:5px;border-top-width:5px"></i>
-        <i class="cn" style="right:10px;top:10px;border-right-width:5px;border-top-width:5px"></i>
-        <i class="cn" style="left:10px;bottom:10px;border-left-width:5px;border-bottom-width:5px"></i>
-        <i class="cn" style="right:10px;bottom:10px;border-right-width:5px;border-bottom-width:5px"></i>
-        <div class="rot" id="rotBroll">BORDA DA FALÉSIA</div>
-      </div>
-      <div class="abs" id="stGuerrilha" style="left:0; top:700px;">
-        <div class="rotulo">ÚLTIMA TRILHA REALIZADA</div>
-        <div class="carimbo">ETAPA GUERRILHA</div>
-      </div>
-      <div class="abs" id="stCategorias" style="left:0; top:880px;">
-        <div class="rotulo">DESTA VEZ</div>
-        <div class="carimbo" style="border-color:var(--ill)">2 CATEGORIAS · 13/12</div>
-      </div>
-    </div>
+  </div>
 
-    <!-- Painéis comparativos -->
-    <div class="painel" id="pAlpha" style="left:2432px; top:3082px;">
+  <!-- 3. UI fixa na tela -->
+  <div id="ui">
+    <!-- Abertura: grafismos táticos -->
+    <svg id="miras" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+      <g fill="none" stroke="rgba(245,245,245,0.75)" stroke-width="3">
+        <path d="M72 300 V250 H122"/><path d="M910 250 H960 V300"/><path d="M72 1490 V1540 H122"/><path d="M910 1540 H960 V1490"/>
+      </g>
+      <g id="regua" stroke="rgba(245,245,245,0.45)" stroke-width="2"></g>
+      <line id="reguaMarca" x1="72" x2="104" stroke="#73874D" stroke-width="4"/>
+    </svg>
+    <div class="abs tag scrim" id="tagTopo" style="left:72px; top:262px;">— PICORELLI ADVENTURE <span class="s">· 13/12</span></div>
+    <div class="abs tag scrim badge" id="badge" style="left:72px; top:318px;"><i class="ponto"></i>CONDE · PB · LITORAL SUL</div>
+
+    <div class="abs titulo scrim" id="gancho" style="left:72px; top:384px; padding:22px 26px 26px;">
+      <span class="ln">A ÚLTIMA TRILHA</span>
+      <span class="ln">DO <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">ANO.</span></span></span>
+    </div>
+    <div class="abs chip scrim" id="chipDomingo" style="left:72px; top:640px;">DOMINGO · <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">13</span></span></div>
+    <div class="abs kin scrim" id="kinTrilha" style="left:72px; top:384px;">ÚLTIMA <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">TRILHA</span></span></div>
+    <div class="abs kin scrim" id="kinBrasil" style="left:72px; top:384px;">DO <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">BRASIL</span></span></div>
+    <div class="abs chip scrim" id="chipKm" style="left:72px; top:540px;"><span class="k">PERCURSO</span> <span id="chipKmV">3,2 KM · +76 M</span></div>
+
+    <!-- Guerrilha / categorias (sobre vídeo, scrim localizado) -->
+    <div class="abs" id="stGuerrilha" style="left:72px; top:290px;">
+      <div class="selo scrim">ÚLTIMA TRILHA REALIZADA</div>
+      <div class="carimbo scrim" id="stGuerrilhaT">ETAPA GUERRILHA</div>
+    </div>
+    <div class="abs" id="stCategorias" style="left:72px; top:520px;"><div class="carimbo scrim" style="border-color:var(--ill)">2 CATEGORIAS · 13/12</div></div>
+    <div class="painel" id="pAlpha" style="left:72px; top:1010px;">
       <i class="barra"></i>
       <div class="n"><span class="num">01 · </span><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">ALPHA</span></span></div>
       <div class="t">REALIZA O PERCURSO CORRENDO</div>
       <div class="s">RITMO FORTE · DESAFIO COMPLETO</div>
     </div>
-    <div class="painel" id="pBravo" style="left:2432px; top:3502px;">
+    <div class="painel" id="pBravo" style="left:72px; top:290px;">
       <i class="barra"></i>
       <div class="n"><span class="num">02 · </span><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">BRAVO</span></span></div>
       <div class="t">CAMINHADA</div>
       <div class="s">NO SEU RITMO · EXPERIÊNCIA GUIADA</div>
     </div>
-  </div>
-
-  <!-- 3. UI fixa na tela -->
-  <div id="ui">
-    <div class="abs tag scrim" id="tagTopo" style="left:72px; top:262px;">— PICORELLI ADVENTURE <span class="s">· 13/12</span></div>
-
-    <div class="abs titulo scrim" id="gancho" style="left:72px; top:336px; padding:22px 26px 26px;">
-      <span class="ln">A ÚLTIMA TRILHA</span>
-      <span class="ln">DO <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">ANO.</span></span></span>
-    </div>
+    <div class="abs" id="wipe" style="top:0; width:6px; height:1920px; background:var(--ill);"></div>
 
     <div class="abs tele scrim" id="tele" style="left:72px; top:262px;">
       <div class="k">CIRCUITO DAS FALÉSIAS</div>
@@ -80,7 +80,7 @@
     </div>
 
     <div id="rotulos"></div>
-    <div id="legenda" class="scrim"></div>
+    <div id="legenda"><div class="pilula" id="pilula"></div></div>
 
     <div id="lock">
       <div class="abs" id="lkCarimbo" style="left:72px; top:470px;"><div class="carimbo">ESCOLHA SUA CATEGORIA</div></div>

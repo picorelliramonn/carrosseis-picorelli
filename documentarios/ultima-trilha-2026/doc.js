@@ -12,9 +12,18 @@
 
   // Cortes da abertura — os MESMOS de ferramentas/montar_voz.py (jump cut na pausa 1,98–2,80 s)
   const AB = [[0.0, 0.5], [1.605, 2.675]];            // [tempo do vídeo, tempo da fonte]
-  // B-roll mudo no monitor do dossiê: [início no vídeo, início na fonte, rótulo]
-  const BROLL = [[18.2, 2.3, "BORDA DA FALÉSIA"], [20.4, 12.9, "SUBIDA ÍNGREME"], [22.9, 17.3, "PAREDÃO"]];
-  const PANO = { de: 5.5, ate: 11.6, offset: 5.4, fps: 60, n: 372 };   // quadros extraídos a partir de 5,4 s, 60 fps
+
+  // Mídia em tela cheia por cena: [vt0, vt1, pasta, src0, src1, fps, nQuadros]  (100% muda; áudio só no mix)
+  const W = M.bloco2 - 0.3;                           // início da cortina (wipe) mapa → Guerrilha
+  const CLIPES = [
+    [W, M.guerrilha - 0.05, "guerrilha", 0.3, 3.5, 60, 804],               // travessia na ponte flutuante
+    [M.guerrilha - 0.05, M.duas_categorias, "guerrilha", 9.3, 11.0, 60, 804], // puxada da caminhonete
+    [M.duas_categorias, M.alfa, "guerrilha", 11.2, 13.35, 60, 804],          // rede de escalada
+    [M.alfa, M.bravo, "drone", 0.0, 4.3, 30, 131],                          // drone: fila correndo (ALPHA)
+    [M.bravo, (M.bravo + M.panoramica) / 2, "brollfull", 2.3, 4.4, 30, 746], // borda da falésia (BRAVO)
+    [(M.bravo + M.panoramica) / 2, M.panoramica, "brollfull", 13.0, 15.2, 30, 746], // subida pela trilha
+    [M.panoramica, D, "pano", 7.6, 11.6, 60, 246, 7.5],                     // só a paisagem limpa (sem o Ramon)
+  ];
 
   // ── Câmera virtual (centro no palco + zoom). Interpolação inOutCubic, zoom geométrico. ──
   const CAM = [
@@ -26,14 +35,8 @@
     [M.dedo + 0.25, 1450, 3550, 0.62],
     [M.mirante - 0.3, 1460, 3530, 0.63],
     [M.mirante + 0.25, 1450, 2300, 0.62],
-    [17.0, 1450, 2290, 0.635],
-    [17.6, 1400, 2950, 0.30],
-    [M.bloco2 - 0.4, 1400, 2950, 0.305],
-    [M.bloco2 + 0.3, 2900, 2400, 1.0],
-    [M.alfa - 0.55, 2900, 2412, 1.0],
-    [M.alfa - 0.05, 2900, 3700, 1.0],
-    [M.panoramica - 0.3, 2900, 3712, 1.0],
-    [M.panoramica, 2900, 3712, 0.82],
+    [W, 1480, 2290, 0.66],
+    [M.bloco2, 1560, 2260, 1.15],                     // zoom cartográfico rápido junto com a cortina
   ];
   function camera(t) {
     if (t <= CAM[0][0]) return { cx: CAM[0][1], cy: CAM[0][2], z: CAM[0][3] };
@@ -121,7 +124,7 @@
     ["coq", "COQUEIRINHO →", "ENSEADA", 2330, 2330, "r", 0, -112, M.coqueirinho, M.dedo - 0.2],
     ["plato", "PLATÔ DAS FALÉSIAS · 52 M", "PONTO MAIS ALTO · KM 1,2", WP.plato.x, WP.plato.y, "l", -20, 40, M.dedo, M.mirante - 0.05],
     ["dedo", "DEDO DE DEUS · 40 M", "MIRANTE · KM 1,5", WP.dedo.x, WP.dedo.y, "r", 20, -128, M.dedo + 0.25, M.mirante - 0.05],
-    ["tart", "MIRANTE DAS TARTARUGAS · 49 M", "KM 2,4", WP.tartarugas.x, WP.tartarugas.y, "r", -30, -128, M.mirante, 17.3],
+    ["tart", "MIRANTE DAS TARTARUGAS · 49 M", "KM 2,4", WP.tartarugas.x, WP.tartarugas.y, "r", -30, -128, M.mirante, W],
   ];
   function montarRotulos() {
     const box = $("#rotulos");
@@ -133,39 +136,51 @@
       return d;
     });
   }
-
-  // ── Legenda ──
-  const LEG = CU.legenda;
-  function legendaHTML(b) {
-    return b.texto.split(" ").map((w) => (b.destaque.includes(w)
-      ? `<span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="w">${w}</span></span>` : w)).join(" ");
+  // Régua tática da abertura (marcas a cada 48 px na borda esquerda da área útil)
+  function montarRegua() {
+    const g = $("#regua");
+    for (let y = 360; y <= 1440; y += 48) mk(g, "line", { x1: 72, x2: y % 192 === 0 ? 96 : 86, y1: y, y2: y });
   }
 
-  // ── utilidades de visibilidade ──
+  // ── Legenda: pílula centralizada, palavra ativa acesa ──
+  const LEG = CU.legenda;
+  function legendaHTML(b, t) {
+    const ws = b.texto.split(" ");
+    let ativa = 0;
+    b.palavras_de.forEach((p, i) => { if (t >= p) ativa = i; });
+    return ws.map((w, i) => `<span class="p${i === ativa ? " on" : ""}${b.destaque.includes(w) ? " kw" : ""}">${w}</span>`).join(" ");
+  }
+
+  // ── utilidades ──
   const show = (el, on) => { el.style.display = on ? "" : "none"; };
   const janela = (t, a, b) => t >= a && t < b;
-  function entra(el, t, t0, dur = 0.32) {        // clipReveal + pouso 0,96 → 1 (pousa, sem escalar do zero)
-    const lt = t - t0;
-    FX.clipReveal(el, lt, 0, dur);
-    return lt;
-  }
-  function sai(el, t, t1, dur = 0.2) {           // saída 30–50% mais curta que a entrada
-    el.style.opacity = f(1 - E.ease.outCubic(prog(t, t1 - dur, dur)), 4);
+  function entra(el, t, t0, dur = 0.32) { FX.clipReveal(el, t - t0, 0, dur); }
+  function sai(el, t, t1, dur = 0.2) { el.style.opacity = f(1 - E.ease.outCubic(prog(t, t1 - dur, dur)), 4); }
+  function pop(el, t, t0) {                        // pouso 0,95 → 1 com leve ultrapassagem (outBack), na batida
+    const u = E.outBack(prog(t, t0, 0.4), 1.6);
+    el.style.transform = `scale(${f(0.95 + 0.05 * u, 4)})`;
+    el.style.opacity = f(clamp((t - t0) / 0.1), 4);
   }
   function card(el, t, t0, t1) {
     show(el, janela(t, t0, t1));
     if (!janela(t, t0, t1)) return;
     entra(el, t, t0, 0.34);
-    const u = E.ease.outCubic(prog(t, t0, 0.4));
-    el.style.transform = `scale(${f(0.96 + 0.04 * u, 4)})`;
+    el.style.transform = `scale(${f(0.96 + 0.04 * E.ease.outCubic(prog(t, t0, 0.4)), 4)})`;
     el.style.transformOrigin = "0 0";
     sai(el, t, t1);
   }
 
-  const imgQ = $("#quadro"), imgB = $("#broll");
+  const imgQ = $("#quadro");
   const pend = [];
-  function src(img, s) {
-    if (img.getAttribute("src") !== s) { img.setAttribute("src", s); pend.push(img); }
+  function src(img, s) { if (img.getAttribute("src") !== s) { img.setAttribute("src", s); pend.push(img); } }
+
+  function midiaClipe(t) {
+    for (const c of CLIPES) if (t >= c[0] && t < c[1]) {
+      const s = c[3] + (t - c[0]) * ((c[4] - c[3]) / (c[1] - c[0]));
+      const off = c[7] || 0;
+      return { arq: `.work/frames/${c[2]}/${pad(clamp(Math.round((s - off) * c[5]), 0, c[6] - 1))}.jpg`, t0: c[0] };
+    }
+    return null;
   }
 
   // ── seek ──
@@ -173,105 +188,94 @@
     t = Math.round(t * 30) / 30;
     const c = camera(t);
 
-    // 1. Mídia real
+    // 1. Mídia real (tela cheia, cor natural)
     const midia = $("#midia");
-    const naMidia = t < M.mergulho + 0.4 || t >= M.panoramica;
+    const clipe = midiaClipe(t);
+    const naMidia = t < M.mergulho + 0.4 || !!clipe;
     show(midia, naMidia);
-    imgQ.style.opacity = "1";
-    imgQ.style.transform = "";
+    imgQ.style.opacity = "1"; imgQ.style.transform = "";
+    midia.style.zIndex = t >= W ? "2" : "";
+    midia.style.clipPath = "";
     if (t < M.inserto_baia) {
       const seg = t < AB[1][0] ? AB[0] : AB[1];
-      const s = seg[1] + (t - seg[0]);
-      src(imgQ, `.work/frames/abertura/${pad(Math.min(300, Math.round(s * 30)))}.jpg`);
+      src(imgQ, `.work/frames/abertura/${pad(Math.min(300, Math.round((seg[1] + (t - seg[0])) * 30)))}.jpg`);
     } else if (t < M.mergulho + 0.4) {
       src(imgQ, "02-midias-reais/fotos/foto-baia-coqueirinho.jpg");
       const amb = 1 + 0.06 * E.ease.inOutSine(prog(t, M.inserto_baia, M.mergulho - M.inserto_baia));
-      const punch = FX.zoomPunch(t - M.inserto_baia);
-      const mergulho = prog(t, M.mergulho, 0.4);
-      imgQ.style.transform = `scale(${f(amb * punch * (1 + 0.6 * Math.pow(mergulho, 3)), 4)})`;
-      imgQ.style.opacity = f(1 - E.ease.inOutCubic(mergulho), 4);
-    } else if (t >= M.panoramica) {
-      const s = PANO.de + (t - M.panoramica) * ((PANO.ate - PANO.de) / (D - M.panoramica));
-      src(imgQ, `.work/frames/pano/${pad(clamp(Math.round((s - PANO.offset) * PANO.fps), 0, PANO.n - 1))}.jpg`);
-      imgQ.style.transform = `scale(${f(FX.zoomPunch(t - M.panoramica), 4)})`;
+      const mg = prog(t, M.mergulho, 0.4);
+      imgQ.style.transform = `scale(${f(amb * FX.zoomPunch(t - M.inserto_baia) * (1 + 0.6 * Math.pow(mg, 3)), 4)})`;
+      imgQ.style.opacity = f(1 - E.ease.inOutCubic(mg), 4);
+    } else if (clipe) {
+      src(imgQ, clipe.arq);
+      imgQ.style.transform = `scale(${f(FX.zoomPunch(t - clipe.t0), 4)})`;
+      if (t < M.bloco2) {                              // cortina cartográfica esq. → dir. com fio oliva
+        const u = E.ease.inOutCubic(prog(t, W, 0.3));
+        midia.style.clipPath = `inset(0 ${f(100 * (1 - u), 2)}% 0 0)`;
+      }
     }
-    // Escurecimento progressivo do lockup (uniforme, até 0,58)
+    const wipe = $("#wipe");
+    show(wipe, janela(t, W, M.bloco2));
+    wipe.style.left = f(1080 * E.ease.inOutCubic(prog(t, W, 0.3)) - 3, 1) + "px";
     $("#veu").style.opacity = f(0.58 * E.ease.inOutSine(prog(t, M.lockup, 0.8)), 4);
 
-    // 2. Palco
+    // 2. Palco cartográfico
     const palco = $("#palco");
-    const noPalco = t >= M.mergulho && t < M.panoramica;
+    const noPalco = t >= M.mergulho && t < M.bloco2;
     show(palco, noPalco);
     if (noPalco) {
       palco.style.transform = `translate(${f(540 - c.cx * c.z, 2)}px, ${f(900 - c.cy * c.z, 2)}px) scale(${f(c.z, 5)})`;
-      palco.style.opacity = f(E.ease.inOutCubic(prog(t, M.mergulho, 0.4)) * (1 - E.ease.inOutCubic(prog(t, M.panoramica - 0.3, 0.3))), 4);
-      // traçado ao vivo
+      palco.style.opacity = f(E.ease.inOutCubic(prog(t, M.mergulho, 0.4)), 4);
       const u = FX.drawPath(els.rota, t - M.narr_inicio, 0, 3.6);
       const L = els.rota._L, p = els.rota.getPointAtLength(L * u);
       els.cabeca.setAttribute("cx", f(p.x, 1)); els.cabeca.setAttribute("cy", f(p.y, 1));
       els.cabeca.style.display = u > 0 && u < 1 ? "" : "none";
-      // seta para a enseada
       els.seta.style.display = t >= M.coqueirinho - 0.1 ? "" : "none";
       FX.drawPath(els.setaL, t - M.coqueirinho, -0.1, 0.5);
-      // waypoints: acendem e pulsam por 2 batidas
       const ativo = { entrada: M.narr_inicio, plato: M.dedo, dedo: M.dedo + 0.25, tartarugas: M.mirante };
       for (const id in els.wp) {
-        const w = els.wp[id], ta = ativo[id];
+        const w = els.wp[id], ta = ativo[id], fase = t - ta;
         w.g.style.opacity = t >= ta ? "1" : "0.35";
-        const fase = t - ta;
         if (fase >= 0 && fase < 1.0) {
           const k = (fase % 0.5) / 0.5;
           w.anel.setAttribute("r", f(22 + 46 * E.ease.outCubic(k), 2));
           w.anel.style.opacity = f(1 - k, 3);
         } else { w.anel.setAttribute("r", "22"); w.anel.style.opacity = t >= ta ? "1" : "0"; }
       }
-      els.perfil.style.opacity = f(E.ease.inOutSine(prog(t, 16.9, 0.6)), 3);
-      show($("#dossie"), t >= M.bloco2 - 0.5 && t < M.alfa + 0.1);
-      // monitor do dossiê (B-roll mudo)
-      let bi = 0;
-      for (let i = 0; i < BROLL.length; i++) if (t >= BROLL[i][0]) bi = i;
-      const sB = BROLL[bi][1] + Math.max(0, t - BROLL[bi][0]);
-      src(imgB, `.work/frames/broll/${pad(clamp(Math.round(sB * 30), 0, 745))}.jpg`);
-      const rot = $("#rotBroll");
-      if (rot.dataset.orig !== undefined && rot.dataset.orig !== BROLL[bi][2]) { rot.dataset.orig = BROLL[bi][2]; }
-      if (rot.dataset.orig === undefined) rot.dataset.orig = BROLL[bi][2];
-      rot.dataset.orig = BROLL[bi][2];
-      rot.innerHTML = BROLL[bi][2];
-      FX.telemetryDecode(rot, t - BROLL[bi][0], 0.05, 0.25);
-      // carimbos
-      const sg = $("#stGuerrilha"), sc = $("#stCategorias");
-      show(sg, t >= M.guerrilha); entra(sg, t, M.guerrilha);
-      sg.style.opacity = f(1 - 0.55 * prog(t, M.duas_categorias, 0.3), 3);
-      show(sc, t >= M.duas_categorias); entra(sc, t, M.duas_categorias);
-      // painéis comparativos
-      for (const [sel, t0] of [["#pAlpha", M.alfa], ["#pBravo", M.bravo]]) {
-        const p = $(sel);
-        show(p, t >= t0); entra(p, t, t0, 0.34);
-        p.querySelector(".barra").style.transform = `scaleY(${f(E.ease.outCubic(prog(t, t0, 0.4)), 4)})`;
-        p.querySelector(".barra").style.transformOrigin = "50% 0";
-      }
+      els.perfil.style.opacity = "0";
     }
 
-    // 3. UI
-    const tag = $("#tagTopo");
-    show(tag, t < M.mergulho);
+    // 3. UI — abertura
+    const naAbertura = t < M.mergulho;
+    show($("#miras"), naAbertura);
+    if (naAbertura) {
+      const y = 360 + ((Math.floor(t / E.BEAT) * 48) % 1104);          // marca da régua avança 1 casa por batida
+      $("#reguaMarca").setAttribute("y1", y); $("#reguaMarca").setAttribute("y2", y);
+    }
+    show($("#tagTopo"), naAbertura);
+    const bd = $("#badge"); show(bd, naAbertura); entra(bd, t, 0.45, 0.32);
     const g = $("#gancho");
     show(g, t < 3.0);
     g.style.opacity = f(1 - prog(t, 2.8, 0.2), 4);
-    const kk = E.kick(t, 0.5, 0.8, -10, 0.03);                 // peso na batida 1, depois repouso
+    const kk = E.kick(t, 0.5, 0.8, -10, 0.03);
     g.querySelectorAll(".ln")[1].style.transform = `translate(0px, ${f(kk.y, 2)}px) scale(${f(kk.sx, 4)}, ${f(kk.sy, 4)})`;
+    const chD = $("#chipDomingo"); show(chD, janela(t, M.domingo - 0.05, 3.2)); entra(chD, t, M.domingo - 0.05); sai(chD, t, 3.2, 0.15);
+    const kT = $("#kinTrilha"); show(kT, janela(t, M.ultima_trilha - 0.05, M.do_brasil - 0.05)); pop(kT, t, M.ultima_trilha - 0.05);
+    const kB = $("#kinBrasil"); show(kB, janela(t, M.do_brasil - 0.05, M.mergulho + 0.15)); pop(kB, t, M.do_brasil - 0.05);
+    if (t >= M.mergulho) kB.style.opacity = f(1 - prog(t, M.mergulho, 0.15), 3);
+    const chK = $("#chipKm"); show(chK, janela(t, 4.5, M.mergulho)); entra(chK, t, 4.5, 0.32);
+    FX.telemetryDecode($("#chipKmV"), t - 4.5, 0.1, 0.4);
+    if (t >= M.do_brasil - 0.05) chK.style.top = "560px";
 
+    // UI — mapa
     const tele = $("#tele");
     show(tele, janela(t, M.narr_inicio, M.coqueirinho - 0.1));
     entra(tele, t, M.narr_inicio);
     FX.telemetryDecode($("#teleV"), t - M.narr_inicio, 0.25, 0.5);
     FX.telemetryDecode($("#teleV2"), t - M.narr_inicio, 0.5, 0.35);
     sai(tele, t, M.coqueirinho - 0.1);
-
     card($("#cardFalesias"), t, M.narr_inicio + 1.0, M.coqueirinho - 0.1);
     card($("#cardBaia"), t, M.coqueirinho + 0.05, M.dedo - 0.05);
     card($("#cardPlaca"), t, M.dedo + 0.1, M.mirante - 0.05);
-
     els.rot.forEach((d, i) => {
       const r = ROT[i], on = noPalco && janela(t, r[8], r[9]);
       show(d, on);
@@ -284,21 +288,39 @@
       sai(d, t, r[9]);
     });
 
-    const leg = $("#legenda");
+    // UI — Guerrilha e categorias
+    const sg = $("#stGuerrilha");
+    show(sg, janela(t, M.bloco2 + 0.2, M.alfa));
+    entra(sg.querySelector(".selo"), t, M.bloco2 + 0.2);
+    const sgt = $("#stGuerrilhaT"); sgt.style.visibility = t >= M.guerrilha ? "visible" : "hidden"; entra(sgt, t, M.guerrilha);
+    const sc = $("#stCategorias"); show(sc, janela(t, M.duas_categorias, M.alfa)); entra(sc, t, M.duas_categorias);
+    for (const [sel, t0, t1] of [["#pAlpha", M.alfa, M.bravo], ["#pBravo", M.bravo, M.panoramica]]) {
+      const p = $(sel);
+      show(p, janela(t, t0, t1)); entra(p, t, t0, 0.34);
+      p.querySelector(".barra").style.transform = `scaleY(${f(E.ease.outCubic(prog(t, t0, 0.4)), 4)})`;
+      p.querySelector(".barra").style.transformOrigin = "50% 0";
+    }
+
+    // Legenda
+    const leg = $("#legenda"), pil = $("#pilula");
     const b = t < M.lockup ? LEG.find((x) => t >= x.de && t < x.ate) : null;
     show(leg, !!b);
     if (b) {
-      const h = legendaHTML(b);
-      if (leg.innerHTML !== h) leg.innerHTML = h;
-      leg.style.opacity = f(E.ease.outCubic(prog(t, b.de, 0.1)), 4);
+      const h = legendaHTML(b, t);
+      if (pil.innerHTML !== h) pil.innerHTML = h;
+      const u = E.ease.outCubic(prog(t, b.de, 0.15));
+      pil.style.opacity = f(u, 4);
+      pil.style.transform = `translate(0px, ${f(12 * (1 - u), 2)}px)`;
     }
 
+    // Lockup final
     const lk = $("#lock");
     show(lk, t >= M.lockup);
     if (t >= M.lockup) {
       const T = M.lockup;
-      const it = [["#lkCarimbo", T + 0.0], ["#lkTitulo", T + 0.5], ["#lkDados", T + 1.5], ["#lkCta", T + 2.0], ["#lkRodape", T + 2.0]];
-      for (const [s, t0] of it) { const e = $(s); e.style.visibility = t >= t0 ? "visible" : "hidden"; entra(e, t, t0); }
+      for (const [s, t0] of [["#lkCarimbo", T], ["#lkTitulo", T + 0.5], ["#lkDados", T + 1.5], ["#lkCta", T + 2.0], ["#lkRodape", T + 2.0]]) {
+        const e = $(s); e.style.visibility = t >= t0 ? "visible" : "hidden"; entra(e, t, t0);
+      }
       const lns = $("#lkTitulo").querySelectorAll(".ln");
       lns[1].style.visibility = t >= T + 1.0 ? "visible" : "hidden";
       FX.clipReveal(lns[1], t - (T + 1.0), 0, 0.32);
@@ -308,25 +330,9 @@
     return Promise.all(ps);
   }
 
-  // Preview do palco inteiro (3600x4800 → 1080x1440)
-  function seekPalco() {
-    seek(24.0);
-    show($("#midia"), false); show($("#ui"), false);
-    const p = $("#palco");
-    show(p, true); p.style.opacity = "1";
-    p.style.transform = "translate(0px, 240px) scale(0.3)";
-    FX.drawPath(els.rota, 99, 0, 1); els.cabeca.style.display = "none";
-    els.seta.style.display = ""; FX.drawPath(els.setaL, 99, 0, 1);
-    for (const id in els.wp) { els.wp[id].g.style.opacity = "1"; els.wp[id].anel.style.opacity = "1"; els.wp[id].anel.setAttribute("r", "22"); }
-    els.lblPalco.setAttribute("display", "inline"); els.perfil.style.opacity = "1"; show($("#dossie"), true);
-    ["#stGuerrilha", "#stCategorias", "#pAlpha", "#pBravo"].forEach((s) => { show($(s), true); $(s).style.clipPath = ""; $(s).style.opacity = "1"; });
-    const ps = pend.splice(0).map((im) => im.decode().catch(() => {}));
-    return Promise.all(ps);
-  }
-
   montarPalco();
   montarRotulos();
+  montarRegua();
   window.seek = seek;
-  window.seekPalco = seekPalco;
   window.ready = document.fonts.ready.then(() => Promise.all(Array.from(document.images).filter((i) => i.getAttribute("src")).map((i) => i.decode().catch(() => {}))));
 })();
