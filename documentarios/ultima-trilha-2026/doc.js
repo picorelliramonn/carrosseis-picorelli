@@ -226,7 +226,7 @@
         } else { w.anel.setAttribute("r", "22"); w.anel.style.opacity = t >= ta ? "1" : "0"; }
       }
       els.perfil.style.opacity = f(E.ease.inOutSine(prog(t, 16.9, 0.6)), 3);
-      show($("#dossie"), t >= M.bloco2 - 0.5);
+      show($("#dossie"), t >= M.bloco2 - 0.5 && t < M.alfa + 0.1);
       // monitor do dossiê (B-roll mudo)
       let bi = 0;
       for (let i = 0; i < BROLL.length; i++) if (t >= BROLL[i][0]) bi = i;
@@ -278,7 +278,7 @@
       if (!on) return;
       const [x, y] = proj(c, r[3], r[4]);
       const w = d.offsetWidth;
-      d.style.left = f(r[5] === "l" ? x + r[6] : x + r[6] - w, 1) + "px";
+      d.style.left = f(clamp(r[5] === "l" ? x + r[6] : x + r[6] - w, 72, 960 - w), 1) + "px";
       d.style.top = f(y + r[7], 1) + "px";
       entra(d, t, r[8], 0.3);
       sai(d, t, r[9]);
