@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estabilidade do Joelho · Dossiê Biomecânico</title>
+<link rel="stylesheet" href="dossie.css">
+</head>
+<body>
+<div id="tela">
+  <svg id="palco" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div id="texto"></div>
+  <div id="arquivo" class="mono">ARQUIVO TÉCNICO · ESTABILIDADE DO JOELHO</div>
+  <div id="rodape" class="mono"><div class="fio"></div>PICORELLI ASSESSORIA ESPORTIVA</div>
+  <svg id="grao" width="1080" height="1920"><filter id="f-grao" x="0" y="0" width="100%" height="100%">
+    <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="1" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="1080" height="1920" filter="url(#f-grao)"/></svg>
+</div>
+<script src="../../prova-dos-guerreiros/_base/engine.js"></script>
+<script src="../../prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="cues.js"></script>
+<script src="figuras.js"></script>
+<script src="dossie.js"></script>
+</body>
+</html>
