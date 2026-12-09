@@ -23,10 +23,10 @@ const r1 = (x) => Math.round(x * 10) / 10;
 // ── beats (narração de 35 s; retemporizar pelas palavras do .m4a) ───────────────────────────────
 const BEATS = [
   { id: "b1", t0: 0.0, t1: 5.5, fala: "Seu joelho entra pra dentro no agachamento ou no salto? O problema não é só o joelho." },
-  { id: "b2", t0: 5.5, t1: 13.5, fala: "Isso é valgo dinâmico: falha de estabilização. Ligamento segura a estrutura; quem controla o movimento é o músculo." },
+  { id: "b2", t0: 5.5, t1: 13.5, fala: "Isso é valgo dinâmico: falha de estabilização. Ligamento segura a estrutura; quem controla o movimento é o músculo. Glúteo e posterior fracos, quadríceps dominante." },
   { id: "b3", t0: 13.5, t1: 20.0, fala: "Avalie antes de prescrever: step down unipodal e apoio em uma perna. Olhe a descida, o quadril e o tronco." },
-  { id: "b4", t0: 20.0, t1: 28.5, fala: "Priorize o posterior: slide leg, flexão na bola e elevação pélvica no TRX." },
-  { id: "b5", t0: 28.5, t1: 35.0, fala: "Três ajustes: foco externo, controle excêntrico e posterior equilibrado antes da carga." },
+  { id: "b4", t0: 20.0, t1: 28.5, fala: "Priorize o posterior: slide leg, flexão na bola e elevação pélvica no TRX. Bônus: terra unipodal e saltos multidirecionais." },
+  { id: "b5", t0: 28.5, t1: 35.0, fala: "Três ajustes: foco externo, controle excêntrico e posterior equilibrado antes da carga. Salva pra aplicar no próximo treino." },
 ];
 window.BEATS = BEATS;
 
