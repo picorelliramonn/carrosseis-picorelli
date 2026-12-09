@@ -15,7 +15,7 @@ estúdio escuro. A cor final é aplicada no tratamento (película e grão); peç
 
 **Narração:** se for voz sintética, um narrador masculino brasileiro genérico, firme, ritmo de treinador
 (nunca imitando a voz de alguém), texto exato da tabela de narração do `ROTEIRO.md`. Se você gravar, eu uso a sua gravação.
-**Trilha:** instrumental documental, piano e cordas sustentados, tom menor, sem bateria, 40 s (30 s + 10 s de folga).
+**Trilha:** instrumental documental, piano e cordas sustentados, tom menor, sem bateria, 45 s (35 s + 10 s de folga).
 
 O que fica em código (sem gerar): vetores anatômicos, ângulos, setas, linhas de alinhamento, tarjas, selos, ficha e CTA.
 
