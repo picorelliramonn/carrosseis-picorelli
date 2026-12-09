@@ -55,3 +55,14 @@ o texto completo fica na legenda do post.
 Cama de piano/cordas sustentados em tom menor, sem bateria, ~20 LU abaixo da voz. Efeitos presos ao molde:
 boom nas viradas de beat (3), thump em cada rótulo/selo, clique em cada palavra solta, estalo no corte do CTA.
 Mix -14 LUFS, true peak -1 dBTP. Entregas: MP4 final + faixa de voz separada (WAV) + MP4 sem voz para regravar.
+
+## Acabamento 3D (vista explodida) — pasta `3d/`
+- Motor: three.js 0.170 empacotado localmente em `3d/cena3d.js` (fonte `3d/cena3d.src.js`, `3d/build.sh`); sem CDN.
+- Determinístico: a cena inteira é montada para o `t` pedido em `window.seek(t)`; WebGL com `preserveDrawingBuffer: true`,
+  sombras PCF suaves, brilho especular (clearcoat), luz de recorte oliva, desfoque de profundidade (BokehPass), MSAA 4×.
+- 5 beats: B1 drop jump + eixo de colapso em valgo · B2 vista explodida (órbita 0°→45°, aparelho extensor em camadas,
+  meniscos/cartilagem/LCA/LCM/LCL em oliva, vetores de cisalhamento e valgo em #C83E3B) · B3 step down com retícula
+  quadril–joelho–tornozelo e ângulo frontal · B4 slide leg com cadeia posterior em oliva + selos 1º/2º/3º + bônus ·
+  B5 joelho montado + ficha de 3 ajustes + CTA.
+- Legenda em pílula escura centralizada (x 72–960, y 1392); retemporizar pela gravação real.
+- Cards de aprovação: `3d/cards3d/card3d-01..05.png`.
