@@ -1,0 +1,28 @@
+{
+  "_como_usar": [
+    "Cada item de 'pontos' vira um marcador no mapa e no perfil da Ficha da Trilha. Depois de salvar, é só recarregar a página (não precisa rodar o build_map.py de novo).",
+    "trilha: id da trilha (nome do arquivo .gpx sem extensão, em minúsculas e com hífens) ou '*' para aparecer em todas.",
+    "categoria: 'maravilha' (mirantes, praias, cachoeiras...) ou 'apoio' (água, resgate, sombra, abrigo...).",
+    "tipo: mirante | praia | cachoeira | marco | agua | resgate | sombra | abrigo.",
+    "Posição: use 'km' (distância desde o início da trilha, o ponto é encaixado no traçado) OU 'lat' e 'lon' (graus decimais, como no Google Maps).",
+    "Exemplo de ponto de água: { \"trilha\": \"ultima-do-ano-mirante-das-tartarugas\", \"categoria\": \"apoio\", \"tipo\": \"agua\", \"nome\": \"Bica da agrovila\", \"lat\": -7.3185, \"lon\": -34.8017, \"nota\": \"Água não tratada: levar pastilha.\" }"
+  ],
+  "pontos": [
+    {
+      "trilha": "ultima-do-ano-mirante-das-tartarugas",
+      "categoria": "maravilha",
+      "tipo": "mirante",
+      "nome": "Mirante das Tartarugas",
+      "km": 1.8,
+      "nota": "Posição pela descrição do Wikiloc (km 1,8). Ajuste com lat/lon se quiser o ponto exato."
+    },
+    {
+      "trilha": "ultima-do-ano-mirante-das-tartarugas",
+      "categoria": "apoio",
+      "tipo": "resgate",
+      "nome": "Agrovila Dona Antônia (largada)",
+      "km": 0,
+      "nota": "Início e fim do circuito, com acesso de veículo: ponto de encontro em caso de resgate."
+    }
+  ]
+}

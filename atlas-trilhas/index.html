@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas de Trilhas · Picorelli</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+<div id="map" aria-label="Mapa das trilhas"></div>
+
+<!-- barra superior -->
+<header class="hud-top">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 9v14L16 30 4 23V9z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 21l5-7 4 4 3-5 4 8" fill="none" stroke="#73874D" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <div>
+      <div class="brand-title">Atlas de Trilhas</div>
+      <div class="brand-sub" id="resumo">carregando…</div>
+    </div>
+  </div>
+
+  <nav class="lenses" role="tablist" aria-label="Lentes">
+    <span class="lens-label">Lente</span>
+    <button class="lens" data-lens="dplus" role="tab"><span class="lens-ico">▲</span>Ganho D+</button>
+    <button class="lens" data-lens="dificuldade" role="tab"><span class="lens-ico">◆</span>Dificuldade</button>
+    <button class="lens" data-lens="distancia" role="tab"><span class="lens-ico">↔</span>Distância</button>
+  </nav>
+
+  <div class="top-actions">
+    <button class="chip" id="toggle-hex" aria-pressed="true">⬡ Setores</button>
+    <button class="chip" id="toggle-base" aria-pressed="false">◐ Satélite</button>
+    <button class="btn-almanac" id="open-almanac">Almanaque</button>
+  </div>
+</header>
+
+<!-- lista de trilhas -->
+<aside class="hud-list" aria-label="Trilhas">
+  <div class="panel-head">Trilhas</div>
+  <ol id="lista"></ol>
+</aside>
+
+<!-- legenda da lente -->
+<section class="hud-legend" aria-live="polite">
+  <div class="panel-head" id="legend-title"></div>
+  <ul id="legend"></ul>
+  <div class="legend-sep"></div>
+  <div class="panel-head small">Terreno dos setores</div>
+  <ul id="legend-terrain" class="terrain-legend"></ul>
+</section>
+
+<!-- ficha da trilha -->
+<aside class="ficha" id="ficha" aria-hidden="true">
+  <button class="ficha-close" id="ficha-close" aria-label="Fechar ficha">✕</button>
+  <div class="ficha-banner">
+    <div class="ficha-kicker" id="f-kicker"></div>
+    <h2 id="f-nome"></h2>
+    <div class="selos" id="f-selos"></div>
+  </div>
+  <div class="ficha-body">
+    <div class="yields" id="f-yields"></div>
+    <div class="block">
+      <div class="block-head"><span>Perfil de elevação</span><span class="muted" id="f-elev-range"></span></div>
+      <div id="chart" class="chart"></div>
+    </div>
+    <div class="block">
+      <div class="block-head"><span>Terreno</span></div>
+      <div id="f-terreno"></div>
+    </div>
+    <div class="block">
+      <div class="block-head"><span>Dificuldade</span><span class="muted" id="f-dif-label"></span></div>
+      <ul class="motivos" id="f-motivos"></ul>
+    </div>
+    <div class="block">
+      <div class="block-head"><span>Maravilhas</span></div>
+      <ul class="pois" id="f-maravilhas"></ul>
+    </div>
+    <div class="block">
+      <div class="block-head"><span>Apoio</span></div>
+      <ul class="pois" id="f-apoio"></ul>
+    </div>
+    <p class="fonte" id="f-fonte"></p>
+  </div>
+</aside>
+
+<!-- almanaque -->
+<div class="modal" id="almanac" role="dialog" aria-modal="true" aria-labelledby="alm-title" hidden>
+  <div class="modal-card">
+    <button class="ficha-close" id="almanac-close" aria-label="Fechar almanaque">✕</button>
+    <h2 id="alm-title">Almanaque</h2>
+    <div class="alm-tabs" role="tablist">
+      <button class="alm-tab is-on" data-tab="criterios">Critérios</button>
+      <button class="alm-tab" data-tab="fontes">Fontes GPX</button>
+      <button class="alm-tab" data-tab="seguranca">Segurança</button>
+    </div>
+    <div class="alm-page" data-page="criterios" id="alm-criterios"></div>
+    <div class="alm-page" data-page="fontes" id="alm-fontes" hidden></div>
+    <div class="alm-page" data-page="seguranca" hidden>
+      <ul class="safety">
+        <li><b>Avise alguém</b> do percurso, horário de saída e de retorno. Leve o celular carregado e uma bateria extra; baixe a trilha antes (área costeira costuma ter sinal fraco).</li>
+        <li><b>Tábua de marés:</b> trechos de praia e pé de falésia só com maré baixa e vazante. Nunca contorne costão com maré subindo.</li>
+        <li><b>Hidratação:</b> ~500 ml por hora no calor do litoral, mais sais minerais acima de 2 h. Não conte com água no caminho que não esteja marcada como Apoio.</li>
+        <li><b>Falésia e rocha:</b> mantenha distância da borda (erosão solapa por baixo), não suba barreiras molhadas e use calçado com solado de borracha aderente.</li>
+        <li><b>Sol e horário:</b> saia cedo, use protetor e boné, e planeje voltar com pelo menos 1 h de luz. O tempo estimado não inclui paradas.</li>
+        <li><b>Grupo:</b> o ritmo é o do mais lento; ninguém fica sozinho para trás. Combine ponto de reagrupamento nos cruzamentos.</li>
+        <li><b>Emergência:</b> SAMU <b>192</b> · Bombeiros <b>193</b> · Polícia <b>190</b>. Envie a localização (lat/lon) pelo app de mensagens; os pontos de <i>Apoio/Resgate</i> no mapa são os acessos mais próximos de veículo.</li>
+        <li>Fauna: em praias de desova de tartaruga não use lanterna branca à noite e não se aproxime dos ninhos.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="hud-foot">Picorelli Assessoria Esportiva</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/atlas.js"></script>
+</body>
+</html>
