@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Template — Conteúdo / Regra (carrossel-NN/slide-0X)</title>
+<!--
+  TEMPLATE DE CONTEÚDO — quadro 0 (estático). HTML/CSS puros, sem JavaScript.
+  COMO USAR: copie para carrossel-NN/slides/slide-0X.html e:
+    1. Mantenha o link para ../../slides/base.css (o CSS compartilhado do repo).
+    2. Troque os textos entre [COLCHETES] pelo copy aprovado no BRIEF.
+    3. Escolha UM dispositivo por slide (ver references/metodo-carrossel.md §2e):
+       este template traz o dispositivo "3 cards + card do treinador", no padrão
+       de slides/slide-02.html. Para outro dispositivo, troque só o miolo
+       (título, corpo e cards) e mantenha marcador, malha e rodapé.
+    4. Para animar: carregue engine.js e scene.js (em ../../slides/) e
+       acrescente o bloco de seek com window.seek(t)
+       (S.layers + S.mapSeek + S.photo + S.titleLines + S.bands + S.footer),
+       no padrão de slides/slide-02.html. O vivo só começa depois do estático
+       aprovado.
+    5. Render: node render.js carrossel-NN/slides/slide-0X.html carrossel-NN/slide-0X.mp4 6
+       (4 s só para slides de uma frase; 8 s para capa e fechamento).
+  REGRAS: margem de 72px; cantos superior direito e inferior direito livres;
+  sem numeração de slide na arte; sem @ na arte; uma palavra gigante por slide;
+  30 a 45 palavras por slide interno (listicle: 6 a 13).
+-->
+<link rel="stylesheet" href="../../slides/base.css">
+<style>
+  .map { left: 0; top: 0; opacity: 0.9; }
+  .title { top: 196px; font-size: 86px; }
+  #txt { top: 516px; width: 920px; font-size: 35px; }
+  .ill-card { top: 650px; width: 296px; height: 278px; background: rgba(11, 11, 12, 0.35); }
+  .ill-card svg { left: -1px; top: -1px; }
+  .ill-card .cap { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; }
+  #c1 { left: 72px; } #c2 { left: 392px; } #c3 { left: 712px; }
+  #tip { left: 72px; top: 958px; width: 936px; height: 168px; background: rgba(11, 11, 12, 0.35); }
+  #tip svg { left: 34px; top: 22px; }
+  #tip .p { left: 168px; top: 37px; width: 720px; font-size: 34px; color: var(--fg2); }
+</style>
+</head>
+<body>
+  <!-- Malha de ruas inclinada a -14° + rota pontilhada oliva (estática). -->
+  <svg class="map" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true">
+    <g transform="rotate(-14 540 675)" stroke="rgba(184,187,194,0.07)" stroke-width="1">
+      <line x1="140" y1="-400" x2="140" y2="1750"/><line x1="280" y1="-400" x2="280" y2="1750"/>
+      <line x1="420" y1="-400" x2="420" y2="1750"/><line x1="560" y1="-400" x2="560" y2="1750"/>
+      <line x1="700" y1="-400" x2="700" y2="1750"/><line x1="840" y1="-400" x2="840" y2="1750"/>
+      <line x1="980" y1="-400" x2="980" y2="1750"/>
+      <line x1="-400" y1="240" x2="1480" y2="240"/><line x1="-400" y1="480" x2="1480" y2="480"/>
+      <line x1="-400" y1="720" x2="1480" y2="720"/><line x1="-400" y1="960" x2="1480" y2="960"/>
+      <line x1="-400" y1="1200" x2="1480" y2="1200"/>
+    </g>
+    <path d="M-20 150 C 220 112, 420 178, 640 142 S 900 104, 1100 132" fill="none" stroke="#73874D" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11" opacity="0.6"/>
+    <path d="M-20 968 C 300 950, 620 930, 1100 896" fill="none" stroke="rgba(245,245,245,0.13)" stroke-width="1.5"/>
+  </svg>
+
+  <!-- FOTO (opcional): foto de fundo com película rgba(11,11,12,0.72).
+       Sem foto, apague este comentário e fica o fundo preto fosco #0B0B0C. -->
+
+  <p class="kicker"><span class="tick"></span>[REGRA 1 · NOME DA PARTE]</p>
+
+  <h1 class="title">
+    <span class="line">[Primeira linha</span>
+    <span class="line">do título em</span>
+    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">[destaque.]</span></span></span>
+  </h1>
+
+  <p class="p" id="txt">[Princípio em uma frase.] [Consequência em uma frase, com o número quando houver.]</p>
+
+  <!-- Card 1: SVG minimalista, traço fino branco + detalhe oliva. Troque o desenho pelo tema. -->
+  <div class="card ill-card" id="c1">
+    <svg width="296" height="210" viewBox="0 0 296 210" aria-hidden="true">
+      <circle class="s" cx="148" cy="105" r="52"/>
+      <circle class="s acc" cx="148" cy="105" r="30"/>
+      <line class="s" x1="148" y1="105" x2="148" y2="62"/>
+      <line class="s" x1="148" y1="105" x2="182" y2="122"/>
+    </svg>
+    <div class="cap">[RÓTULO 1]</div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card ill-card" id="c2">
+    <svg width="296" height="210" viewBox="0 0 296 210" aria-hidden="true">
+      <path class="s" d="M60 160 H236 L210 70 H86 Z"/>
+      <line class="s acc" x1="86" y1="115" x2="210" y2="115"/>
+      <line class="s dim thin" x1="96" y1="140" x2="200" y2="140"/>
+    </svg>
+    <div class="cap">[RÓTULO 2]</div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="card ill-card" id="c3">
+    <svg width="296" height="210" viewBox="0 0 296 210" aria-hidden="true">
+      <path class="s" d="M70 150 L148 60 L226 150 Z"/>
+      <line class="s acc" x1="148" y1="60" x2="148" y2="150"/>
+      <circle class="fa" cx="148" cy="105" r="7"/>
+    </svg>
+    <div class="cap">[RÓTULO 3]</div>
+  </div>
+
+  <!-- Card do treinador: fecho aforístico, até 12 palavras. -->
+  <div class="card" id="tip">
+    <svg width="100" height="124" viewBox="0 0 100 124" aria-hidden="true">
+      <rect class="s" x="16" y="16" width="68" height="96" rx="4"/>
+      <rect class="s acc" x="34" y="8" width="32" height="15" rx="3"/>
+      <line class="s dim thin" x1="30" y1="42" x2="70" y2="42"/>
+      <line class="s dim thin" x1="30" y1="54" x2="60" y2="54"/>
+      <path class="s" style="stroke-width:4" d="M33 82 L44 93 L67 68"/>
+    </svg>
+    <p class="p"><b>[Fecho em negrito.]</b> [O resto da frase, curta e direta.]</p>
+  </div>
+
+  <div class="footer">
+    <div class="rule"></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+</body>
+</html>

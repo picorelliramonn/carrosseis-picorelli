@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Template — Capa (carrossel-NN/slide-01)</title>
+<!--
+  TEMPLATE DE CAPA — quadro 0 (estático). HTML/CSS puros, sem JavaScript.
+  COMO USAR: copie para carrossel-NN/slides/slide-01.html e:
+    1. Mantenha o link para ../../slides/base.css (o CSS compartilhado do repo).
+    2. Troque os textos entre [COLCHETES] pelo copy aprovado no BRIEF.
+    3. Para a foto: troque o comentário <!-- FOTO --> por <div class="photo">…
+       (ver slides/slide-02.html) ou deixe sem foto — o fundo fica #0B0B0C.
+    4. Para animar: carregue engine.js e scene.js (em ../../slides/) e
+       acrescente o bloco de seek com window.seek(t) (S.layers + S.mapSeek
+       + S.photo + S.bands + S.footer), no padrão de slides/slide-02.html.
+    5. Render: node render.js carrossel-NN/slides/slide-01.html carrossel-NN/slide-01.mp4 8
+  REGRAS: margem de 72px; cantos superior direito e inferior direito livres;
+  sem numeração de slide na arte; sem @ na arte; uma palavra gigante por slide.
+-->
+<link rel="stylesheet" href="../../slides/base.css">
+<style>
+  /* Malha de ruas estática (o S.layers desenha a mesma malha no vivo). */
+  .map { left: 0; top: 0; opacity: 0.9; }
+  .kicker { top: 112px; }
+  .title { top: 300px; font-size: 132px; }
+  .title .sub { display: block; margin-top: 28px; font: 600 34px/1.3 "InterText", sans-serif; letter-spacing: -0.01em; text-transform: none; color: var(--fg2); }
+  .recibo { position: absolute; left: var(--safe); top: 1008px; font: 600 26px/1 "InterText", sans-serif; letter-spacing: 0.14em; color: var(--fg2); text-transform: uppercase; }
+  .recibo b { color: var(--fg); font-weight: 600; }
+  .recibo .sep { color: var(--ill); margin: 0 14px; }
+</style>
+</head>
+<body>
+  <!-- Malha de ruas inclinada a -14° + rota pontilhada oliva (estática). -->
+  <svg class="map" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true">
+    <g transform="rotate(-14 540 675)" stroke="rgba(184,187,194,0.07)" stroke-width="1">
+      <line x1="140" y1="-400" x2="140" y2="1750"/><line x1="280" y1="-400" x2="280" y2="1750"/>
+      <line x1="420" y1="-400" x2="420" y2="1750"/><line x1="560" y1="-400" x2="560" y2="1750"/>
+      <line x1="700" y1="-400" x2="700" y2="1750"/><line x1="840" y1="-400" x2="840" y2="1750"/>
+      <line x1="980" y1="-400" x2="980" y2="1750"/>
+      <line x1="-400" y1="240" x2="1480" y2="240"/><line x1="-400" y1="480" x2="1480" y2="480"/>
+      <line x1="-400" y1="720" x2="1480" y2="720"/><line x1="-400" y1="960" x2="1480" y2="960"/>
+      <line x1="-400" y1="1200" x2="1480" y2="1200"/>
+    </g>
+    <path d="M-20 150 C 220 112, 420 178, 640 142 S 900 104, 1100 132" fill="none" stroke="#73874D" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11" opacity="0.6"/>
+    <path d="M-20 968 C 300 950, 620 930, 1100 896" fill="none" stroke="rgba(245,245,245,0.13)" stroke-width="1.5"/>
+  </svg>
+
+  <!-- FOTO (opcional): foto de fundo do treino/prova, com película rgba(11,11,12,0.72).
+       Sem foto, apague este comentário e fica o fundo preto fosco #0B0B0C. -->
+
+  <p class="kicker"><span class="tick"></span>[MARCADOR · EX.: CORRIDA DE RUA]</p>
+
+  <h1 class="title">
+    <span class="line">[PALAVRA</span>
+    <span class="line"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">GIGANTE]</span></span></span>
+    <span class="sub">[Uma linha de apoio, no máximo 12 palavras, que paga a promessa da capa.]</span>
+  </h1>
+
+  <!-- Recibo: quantidade · unidade · prova. Um número real, quando existir um. -->
+  <p class="recibo"><b>[6] [REGRAS]</b><span class="sep">·</span>[UM QUADRO]<span class="sep">·</span>[34 ATLETAS NO TRT]</p>
+
+  <div class="footer">
+    <div class="rule"></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+</body>
+</html>
