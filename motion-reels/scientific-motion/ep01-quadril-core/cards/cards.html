@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quadril e core · cards estáticos para aprovação</title>
+<!--
+  Cards ESTÁTICOS (portão de aprovação). Nada se move aqui: cada card é o momento-chave de um ato.
+  Abrir com ?card=1 … ?card=6. Captura: node captura-cards.js
+  Fontes locais: Inter / Inter Display (OFL) e Anton (OFL, fonts/Anton-OFL.txt).
+-->
+<style>
+  @font-face { font-family: "InterDisplay"; font-weight: 900; src: url("../../../../fonts/InterDisplay-Black.otf") format("opentype"); }
+  @font-face { font-family: "InterDisplay"; font-weight: 700; src: url("../../../../fonts/InterDisplay-Bold.otf") format("opentype"); }
+  @font-face { font-family: "InterText"; font-weight: 500; src: url("../../../../fonts/Inter-Medium.otf") format("opentype"); }
+  @font-face { font-family: "InterText"; font-weight: 600; src: url("../../../../fonts/Inter-SemiBold.otf") format("opentype"); }
+  @font-face { font-family: "Anton"; font-weight: 400; src: url("../../../../fonts/Anton-Regular-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2212; }
+  @font-face { font-family: "Anton"; font-weight: 400; src: url("../../../../fonts/Anton-Regular-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+
+  :root {
+    --bg: #0B0B0C; --fg: #F5F5F5; --sec: #B8BBC2; --dim: rgba(245, 245, 245, 0.34);
+    --olive: #4F5E34;   /* faixa com hastes — exclusivo */
+    --ill: #73874D;     /* detalhes de ilustração / dados */
+    --left: 72px; --w: 888px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { position: relative; color: var(--fg); -webkit-font-smoothing: antialiased; font-family: "InterText", sans-serif; }
+  svg { position: absolute; overflow: visible; }
+
+  .card { position: absolute; inset: 0; display: none; }
+  .card.on { display: block; }
+  .card > * { position: absolute; left: var(--left); }
+
+  /* Fundo: foto real tratada (quase P&B) + película uniforme — nunca degradê */
+  .card > .foto { left: 0; top: 0; width: 1080px; height: 1920px; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .foto i { position: absolute; inset: 0; background: rgba(11, 11, 12, 0.74); }
+
+  /* Malha técnica discreta */
+  .card > .malha { left: 0; top: 0; }
+
+  /* Tag superior */
+  .tag { top: 290px; display: flex; align-items: center; gap: 16px; font: 600 24px/1.3 "InterText", sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sec); width: var(--w); }
+  .tag i { flex: none; display: block; width: 34px; height: 2px; background: var(--ill); }
+
+  /* Manchete: Anton */
+  .manchete { font: 400 150px/0.98 "Anton", sans-serif; text-transform: uppercase; color: var(--fg); letter-spacing: 0.005em; }
+  .manchete .l { display: block; white-space: nowrap; }
+  .manchete .l + .l { margin-top: 0.06em; }
+
+  /* Faixa verde-oliva com hastes (atrás de palavra-chave branca) */
+  .hl { position: relative; display: inline-block; padding: 0 0.16em; }
+  .hl .word { position: relative; z-index: 2; }
+  .hl .band { position: absolute; left: 10px; right: 10px; top: 0.02em; bottom: 0.0em; background: var(--olive); z-index: 1; }
+  .hl .haste { position: absolute; width: 5px; top: -0.08em; bottom: -0.1em; background: var(--olive); z-index: 1; }
+  .hl .haste.l { left: 0; } .hl .haste.r { right: 0; }
+
+  /* Números: Inter Display Black */
+  .num { font: 900 128px/0.9 "InterDisplay", sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .rot { font: 600 26px/1.3 "InterText", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sec); }
+  .rot b { color: var(--fg); font-weight: 600; }
+  .fino { font: 500 21px/1.45 "InterText", sans-serif; color: var(--sec); letter-spacing: 0.02em; width: var(--w); }
+
+  /* Legenda dinâmica: palavra falada em branco, a seguir em cinza; palavra-chave na faixa */
+  .leg { top: 1286px; width: var(--w); font: 600 44px/1.28 "InterText", sans-serif; letter-spacing: -0.005em; display: flex; gap: 22px; }
+  .leg > i { flex: none; width: 4px; background: var(--ill); }
+  .leg .f { color: var(--fg); } .leg .p { color: var(--dim); }
+  .leg .hl { padding: 0 0.2em; } .leg .hl .band { left: 7px; right: 7px; top: 0.12em; bottom: 0.06em; }
+  .leg .hl .haste { width: 4px; top: 0.02em; bottom: -0.02em; }
+
+  /* Rodapé discreto */
+  .rodape { top: 1480px; }
+  .rodape .rule { width: 420px; height: 1px; background: rgba(184, 187, 194, 0.45); margin-bottom: 16px; }
+  .rodape .label { font: 600 20px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--sec); }
+
+  /* SVG */
+  .t { fill: none; stroke: var(--fg); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .t.f { stroke-width: 1.5; stroke: rgba(245, 245, 245, 0.55); }
+  .t.o { stroke: var(--ill); }
+  .lab { font: 600 22px "InterText", sans-serif; letter-spacing: 0.16em; fill: var(--sec); }
+  .lab.w { fill: var(--fg); }
+
+  /* ── Card 1 ── */
+  #k1 .manchete { top: 360px; font-size: 168px; }
+  #k1 #esq1 { top: 960px; }
+  /* ── Card 2 ── */
+  #k2 .num { top: 350px; font-size: 250px; }
+  #k2 .sub { top: 400px; left: 560px; font: 900 50px/1.04 "InterDisplay", sans-serif; text-transform: uppercase; letter-spacing: -0.005em; }
+  #k2 .sub span { display: block; color: var(--sec); font: 600 24px/1.4 "InterText", sans-serif; letter-spacing: 0.16em; margin-top: 18px; }
+  #k2 #pontos { top: 660px; }
+  #k2 .fino { top: 1166px; }
+  /* ── Card 3 ── */
+  #k3 .linha { width: var(--w); }
+  #k3 #r1 { top: 350px; } #k3 #r2 { top: 670px; } #k3 #r3 { top: 930px; }
+  #k3 .linha .num { font-size: 104px; }
+  #k3 .linha .rot { margin-top: 14px; }
+  #k3 .fino { top: 1186px; }
+  /* ── Card 4 ── */
+  #k4 .manchete { top: 360px; font-size: 140px; }
+  #k4 #carro { top: 690px; }
+  /* ── Card 5 ── */
+  #k5 .manchete { top: 360px; font-size: 120px; }
+  #k5 #anat { top: 640px; }
+  /* ── Card 6 ── */
+  #k6 .manchete { top: 360px; font-size: 116px; }
+  #k6 .pilares { top: 1000px; display: grid; gap: 18px; }
+  #k6 .pilar { display: flex; align-items: center; gap: 20px; font: 900 40px/1 "InterDisplay", sans-serif; text-transform: uppercase; letter-spacing: 0.01em; }
+  #k6 .pilar i { display: block; width: 16px; height: 16px; background: var(--ill); }
+</style>
+</head>
+<body>
+
+<!-- ═════════ 1 · GANCHO · 0:00–0:10 ═════════ -->
+<section class="card" id="k1">
+  <div class="foto"><img src="../midia/abertura.jpg" alt=""><i></i></div>
+  <div class="tag"><i></i><span>Tênis novo · planilha · + quilometragem</span></div>
+  <h1 class="manchete">
+    <span class="l">Seu corpo</span>
+    <span class="l">está</span>
+    <span class="l"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">preparado?</span></span></span>
+  </h1>
+  <!-- Esquema ilustrativo (sem números): a carga sobe, o preparo fica em aberto -->
+  <svg id="esq1" width="888" height="250" viewBox="0 0 888 250">
+    <line class="t f" x1="0" y1="230" x2="888" y2="230"/>
+    <path class="t" d="M0 214 L148 200 L296 176 L444 146 L592 108 L740 64 L860 20"/>
+    <path class="t" d="M842 12 L862 19 L854 38"/>
+    <path class="t o" d="M0 214 H520" stroke-dasharray="2 14" stroke-width="5"/>
+    <text class="lab w" x="560" y="140" text-anchor="end">QUILOMETRAGEM</text>
+    <text class="lab" x="540" y="222" fill="#73874D" style="fill:#73874D">PREPARO DO CORPO ?</text>
+  </svg>
+  <div class="leg"><i></i><div><span class="f">Mas será que preparou seu corpo para suportar</span> <span class="p">tudo isso?</span></div></div>
+  <div class="rodape"><div class="rule"></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+</section>
+
+<!-- ═════════ 2 · O ESTUDO · 0:10–0:24 ═════════ -->
+<section class="card" id="k2">
+  <svg class="malha" width="1080" height="1920"><g stroke="rgba(245,245,245,0.07)" stroke-width="1" id="malha2"></g></svg>
+  <div class="tag"><i></i><span>Run RCT · Br J Sports Med · 2024</span></div>
+  <div class="num">325</div>
+  <div class="sub">Corredores<br>iniciantes<span>24 semanas de<br>acompanhamento</span></div>
+  <svg id="pontos" width="888" height="500" viewBox="0 0 888 500"></svg>
+  <div class="fino">Ensaio clínico randomizado, 3 grupos. Exercícios feitos antes da corrida, 2× por semana, com fisioterapeuta.<br>Leppänen et al., 2024 · doi:10.1136/bjsports-2023-107926</div>
+  <div class="leg"><i></i><div><span class="f">A diferença estava no que faziam</span> <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">antes</span></span> <span class="p">de correr.</span></div></div>
+  <div class="rodape"><div class="rule"></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+</section>
+
+<!-- ═════════ 3 · RESULTADOS · 0:24–0:36 ═════════ -->
+<section class="card" id="k3">
+  <svg class="malha" width="1080" height="1920"><g stroke="rgba(245,245,245,0.07)" stroke-width="1" class="mg"></g></svg>
+  <div class="tag"><i></i><span>Quadril e core × controle (alongamento)</span></div>
+
+  <div class="linha" id="r1">
+    <div class="num">0,66</div>
+    <div class="rot"><b>Hazard ratio</b> · lesões de membros inferiores</div>
+    <svg width="888" height="120" viewBox="0 0 888 120" style="top:170px;left:0">
+      <!-- eixo 0,25 → 1,25 : x = (v − 0.25) / 1.0 × 888 -->
+      <line class="t f" x1="0" y1="70" x2="888" y2="70"/>
+      <line class="t f" x1="222" y1="62" x2="222" y2="78"/><text class="lab" x="222" y="112" text-anchor="middle">0,5</text>
+      <line class="t" x1="666" y1="18" x2="666" y2="96" stroke-dasharray="6 8"/><text class="lab w" x="666" y="112" text-anchor="middle">1,0 = CONTROLE</text>
+      <line class="t" x1="178" y1="46" x2="639" y2="46"/>
+      <line class="t" x1="178" y1="36" x2="178" y2="56"/><line class="t" x1="639" y1="36" x2="639" y2="56"/>
+      <rect x="352" y="34" width="24" height="24" fill="#73874D"/>
+      <text class="lab" x="178" y="22" text-anchor="middle">0,45</text><text class="lab" x="639" y="22" text-anchor="middle">0,97</text>
+    </svg>
+  </div>
+
+  <div class="linha" id="r2">
+    <div class="num">−39%</div>
+    <div class="rot">Prevalência semanal de <b>lesões por sobrecarga</b></div>
+    <svg width="888" height="70" viewBox="0 0 888 70" style="top:170px;left:0">
+      <rect x="0" y="0" width="888" height="30" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="1.5"/><text class="lab" x="876" y="23" text-anchor="end">CONTROLE · 1,00</text>
+      <rect x="0" y="42" width="542" height="30" fill="#73874D"/>
+      
+      <text class="lab w" x="562" y="65">QUADRIL E CORE · 0,61</text>
+    </svg>
+  </div>
+
+  <div class="linha" id="r3">
+    <div class="num">−52%</div>
+    <div class="rot"><b>Lesões substanciais</b> por sobrecarga</div>
+    <svg width="888" height="70" viewBox="0 0 888 70" style="top:170px;left:0">
+      <rect x="0" y="0" width="888" height="30" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="1.5"/><text class="lab" x="876" y="23" text-anchor="end">CONTROLE · 1,00</text>
+      <rect x="0" y="42" width="426" height="30" fill="#73874D"/>
+      <text class="lab w" x="446" y="65">QUADRIL E CORE · 0,48</text>
+    </svg>
+  </div>
+
+  <div class="fino">IC 95%: HR 0,45–0,97 · razões de prevalência 0,39–0,96 e 0,27–0,90. Resultado deste estudo, com corredores iniciantes adultos; não garante ausência de lesão.</div>
+  <div class="leg"><i></i><div><span class="f">…resultados importantes na redução de lesões por</span> <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">sobrecarga.</span></span></div></div>
+  <div class="rodape"><div class="rule"></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+</section>
+
+<!-- ═════════ 4 · METÁFORA DO CARRO · 0:36–0:46 ═════════ -->
+<section class="card" id="k4">
+  <svg class="malha" width="1080" height="1920"><g stroke="rgba(245,245,245,0.07)" stroke-width="1" class="mg"></g></svg>
+  <div class="tag"><i></i><span>Imagine seu corpo como um carro</span></div>
+  <h1 class="manchete">
+    <span class="l">Não é só</span>
+    <span class="l">o pneu.</span>
+  </h1>
+  <svg id="carro" width="888" height="560" viewBox="0 0 888 560">
+    <!-- carroceria em linha, vista lateral -->
+    <path class="t" d="M40 230 L70 170 Q90 150 130 146 L270 140 L360 78 Q380 66 410 66 L600 66 Q640 66 660 90 L730 146 L820 160 Q850 166 852 196 L852 230"/>
+    <path class="t" d="M40 230 H118 M274 230 H612 M768 230 H852"/>
+    <path class="t f" d="M378 140 L418 92 H540 V140 Z M556 140 V92 H630 Q646 92 656 106 L680 140 Z"/>
+    <!-- pneus -->
+    <circle class="t" cx="196" cy="236" r="70"/><circle class="t f" cx="196" cy="236" r="34"/>
+    <circle class="t" cx="690" cy="236" r="70"/><circle class="t f" cx="690" cy="236" r="34"/>
+    <!-- suspensão (mola) no eixo traseiro -->
+    <path class="t o" d="M196 202 V178 l-14 -6 l28 -8 l-28 -8 l28 -8 l-28 -8 l14 -6 V120"/>
+    <!-- direção (volante) -->
+    <circle class="t o" cx="500" cy="116" r="22"/><path class="t o" d="M500 116 L470 150"/>
+    <!-- chamadas -->
+    <path class="t f" d="M690 306 V350"/><circle cx="690" cy="306" r="6" fill="#73874D"/>
+    <path class="t f" d="M196 120 V40 H110"/><circle cx="196" cy="120" r="6" fill="#73874D"/>
+    <path class="t f" d="M500 94 V20"/><circle cx="500" cy="94" r="6" fill="#73874D"/>
+    <text class="lab w" x="0" y="46">SUSPENSÃO</text>
+    <text class="lab w" x="500" y="10" text-anchor="middle">DIREÇÃO</text>
+    <text class="lab w" x="690" y="378" text-anchor="middle">PNEUS</text>
+    <!-- correspondência -->
+    <g transform="translate(0,430)">
+      <line class="t f" x1="0" y1="0" x2="888" y2="0"/>
+      <text class="lab" x="0" y="48">PNEUS</text><path class="t o" d="M250 40 H420" stroke-dasharray="2 12" stroke-width="4"/><text class="lab w" x="440" y="48">PÉ E TORNOZELO</text>
+      <text class="lab" x="0" y="92">SUSPENSÃO</text><path class="t o" d="M250 84 H420" stroke-dasharray="2 12" stroke-width="4"/><text class="lab w" x="440" y="92">QUADRIL</text>
+      <text class="lab" x="0" y="136">DIREÇÃO</text><path class="t o" d="M250 128 H420" stroke-dasharray="2 12" stroke-width="4"/><text class="lab w" x="440" y="136">CORE · CONTROLE DO TRONCO</text>
+    </g>
+  </svg>
+  <div class="leg"><i></i><div><span class="f">Não adianta cuidar apenas dos pneus e esquecer a</span> <span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">direção</span></span> <span class="p">e a suspensão.</span></div></div>
+  <div class="rodape"><div class="rule"></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+</section>
+
+<!-- ═════════ 5 · ANATOMIA + CADEIA CINÉTICA · 0:46–0:56 ═════════ -->
+<section class="card" id="k5">
+  <svg class="malha" width="1080" height="1920"><g stroke="rgba(245,245,245,0.07)" stroke-width="1" class="mg"></g></svg>
+  <div class="tag"><i></i><span>Cadeia cinética · vista anterior</span></div>
+  <h1 class="manchete">
+    <span class="l">Um sistema</span>
+    <span class="l"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">integrado.</span></span></span>
+  </h1>
+  <svg id="anat" width="888" height="660" viewBox="0 0 888 660">
+    <defs>
+      <pattern id="hach" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="#73874D" stroke-width="2.4"/>
+      </pattern>
+    </defs>
+    <g transform="translate(60,0) scale(0.78)">
+      <!-- core: faixa lombopélvica -->
+      <rect x="150" y="-6" width="360" height="150" rx="40" fill="none" stroke="#73874D" stroke-width="2.5" stroke-dasharray="10 10"/>
+      <!-- coluna lombar -->
+      <g class="t f"><rect x="300" y="4" width="60" height="30" rx="8"/><rect x="298" y="42" width="64" height="32" rx="8"/><rect x="296" y="82" width="68" height="32" rx="8"/></g>
+      <!-- glúteo médio (hachura oliva) -->
+      <path d="M118 132 Q96 186 120 236 L168 300 L198 262 Q178 196 196 136 Z" fill="url(#hach)" stroke="#73874D" stroke-width="2"/>
+      <path d="M542 132 Q564 186 540 236 L492 300 L462 262 Q482 196 464 136 Z" fill="url(#hach)" stroke="#73874D" stroke-width="2"/>
+      <!-- ílios -->
+      <path class="t" d="M292 128 Q232 112 180 118 Q124 126 108 170 Q100 214 136 248 Q170 276 196 300"/>
+      <path class="t" d="M368 128 Q428 112 480 118 Q536 126 552 170 Q560 214 524 248 Q490 276 464 300"/>
+      <path class="t f" d="M150 160 Q190 150 236 170 M144 196 Q190 186 240 206 M156 232 Q196 224 236 240"/>
+      <path class="t f" d="M510 160 Q470 150 424 170 M516 196 Q470 186 420 206 M504 232 Q464 224 424 240"/>
+      <!-- sacro -->
+      <path class="t" d="M294 128 H366 L352 236 Q330 252 308 236 Z"/>
+      <path class="t f" d="M306 154 H354 M310 180 H350 M314 206 H346"/>
+      <!-- púbis e forames -->
+      <path class="t" d="M196 300 Q220 336 260 346 Q300 356 324 340 M464 300 Q440 336 400 346 Q360 356 336 340"/>
+      <line class="t" x1="330" y1="322" x2="330" y2="358"/>
+      <ellipse class="t f" cx="258" cy="322" rx="30" ry="20"/><ellipse class="t f" cx="402" cy="322" rx="30" ry="20"/>
+      <!-- cabeças do fêmur e fêmures -->
+      <circle class="t" cx="200" cy="292" r="26"/><circle class="t" cx="460" cy="292" r="26"/>
+      <path class="t" d="M200 292 L160 318 Q148 330 160 344 L176 352 L232 600"/>
+      <path class="t" d="M200 292 L222 330 L262 600"/>
+      <path class="t" d="M460 292 L500 318 Q512 330 500 344 L484 352 L428 600"/>
+      <path class="t" d="M460 292 L438 330 L398 600"/>
+      <!-- joelhos -->
+      <rect class="t" x="222" y="604" width="52" height="34" rx="14"/><rect class="t" x="386" y="604" width="52" height="34" rx="14"/>
+      <path class="t" d="M240 638 L244 748 M262 638 L256 748 M398 638 L404 748 M420 638 L416 748"/><path class="t" d="M236 756 H200 M424 756 H460"/>
+      <!-- cadeia cinética: chão → tornozelo → joelho → quadril → tronco -->
+      <path class="t o" d="M248 760 L248 621 L200 292 L330 60 L460 292 L412 621 L412 760" stroke-dasharray="2 14" stroke-width="5"/>
+      <circle cx="248" cy="621" r="8" fill="#73874D"/><circle cx="412" cy="621" r="8" fill="#73874D"/>
+      <circle cx="200" cy="292" r="8" fill="#73874D"/><circle cx="460" cy="292" r="8" fill="#73874D"/>
+      <circle cx="330" cy="60" r="8" fill="#73874D"/>
+      <circle cx="248" cy="760" r="8" fill="#F5F5F5"/><circle cx="412" cy="760" r="8" fill="#F5F5F5"/>
+    </g>
+    <!-- rótulos (fora da coluna dos ícones à direita) -->
+    <g>
+      <path class="t f" d="M462 47 H640"/><text class="lab w" x="652" y="55">CORE</text>
+      <path class="t f" d="M484 156 H640"/><text class="lab w" x="652" y="150">GLÚTEO</text><text class="lab w" x="652" y="176">MÉDIO</text>
+      <path class="t f" d="M446 228 H640"/><text class="lab" x="652" y="236">QUADRIL</text>
+      <path class="t f" d="M408 484 H640"/><text class="lab" x="652" y="492">JOELHO</text>
+      <path class="t f" d="M428 593 H640"/><text class="lab" x="652" y="601">PÉ · SOLO</text>
+    </g>
+  </svg>
+  <div class="leg"><i></i><div><span class="f">Seu corpo funciona como um sistema</span> <span class="p">integrado.</span></div></div>
+  <div class="rodape"><div class="rule"></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+</section>
+
+<!-- ═════════ 6 · MÉTODO + FECHO · 0:56–1:08 ═════════ -->
+<section class="card" id="k6">
+  <div class="foto"><img src="../midia/fecho.jpg" alt=""><i style="background: rgba(11,11,12,0.76)"></i></div>
+  <div class="tag"><i></i><span>Continuar correndo</span></div>
+  <h1 class="manchete">
+    <span class="l">Performance</span>
+    <span class="l">não se improvisa.</span>
+    <span class="l"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">Se constrói.</span></span></span>
+  </h1>
+  <div class="pilares">
+    <div class="pilar"><i></i>Força</div>
+    <div class="pilar"><i></i>Estabilidade</div>
+    <div class="pilar"><i></i>Controle do movimento</div>
+  </div>
+  <div class="rodape"><div class="rule"></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+</section>
+
+<script>
+  // Montagem estática (sem tempo): malha e matriz de 325 pontos.
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (p, tag, a = {}) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n; };
+  document.querySelectorAll(".malha g").forEach((g) => {
+    for (let x = 72; x <= 1080; x += 96) mk(g, "line", { x1: x, x2: x, y1: 0, y2: 1920 });
+    for (let y = 250; y <= 1920; y += 96) mk(g, "line", { x1: 0, x2: 1080, y1: y, y2: y });
+  });
+  // 325 corredores: 108 quadril e core · 111 pé e tornozelo · 106 controle (alongamento estático).
+  const pts = document.getElementById("pontos");
+  const grupos = [
+    { n: 108, nome: ["QUADRIL", "E CORE"], cor: "#73874D", txt: "#F5F5F5" },
+    { n: 111, nome: ["PÉ E", "TORNOZELO"], cor: "rgba(245,245,245,0.75)", txt: "#B8BBC2" },
+    { n: 106, nome: ["ALONGAMENTO", "ESTÁTICO"], cor: "rgba(245,245,245,0.75)", txt: "#B8BBC2" },
+  ];
+  const COL = 12, PASSO = 22, LARG = (COL - 1) * PASSO, GAP = (888 - 3 * LARG) / 2;
+  grupos.forEach((gr, gi) => {
+    const x0 = gi * (LARG + GAP);
+    for (let i = 0; i < gr.n; i++) {
+      const cx = x0 + (i % COL) * PASSO, cy = 12 + Math.floor(i / COL) * PASSO;
+      if (gi === 0) mk(pts, "rect", { x: cx - 6, y: cy - 6, width: 12, height: 12, fill: gr.cor });
+      else mk(pts, "circle", { cx, cy, r: 5, fill: "none", stroke: gr.cor, "stroke-width": 1.6 });
+    }
+    const n = mk(pts, "text", { x: x0, y: 270, class: "lab", style: `fill:${gr.txt}` }); n.textContent = gr.nome[0];
+    const n2 = mk(pts, "text", { x: x0, y: 300, class: "lab", style: `fill:${gr.txt}` }); n2.textContent = gr.nome[1];
+    const c = mk(pts, "text", { x: x0, y: 342, class: "lab", style: "fill:#B8BBC2" }); c.textContent = `n = ${gr.n}`;
+  });
+  // Mesmo programa de corrida para todos: uma pista que atravessa os três grupos.
+  mk(pts, "path", { d: "M0 400 H888", class: "t", "stroke-width": 2.5 });
+  mk(pts, "path", { d: "M0 400 H888", class: "t o", "stroke-dasharray": "2 14", "stroke-width": 5, transform: "translate(0,16)" });
+  const pr = mk(pts, "text", { x: 0, y: 470, class: "lab w" }); pr.textContent = "MESMO PROGRAMA DE CORRIDA PARA TODOS";
+
+  const n = new URLSearchParams(location.search).get("card") || "1";
+  document.getElementById("k" + n).classList.add("on");
+  window.ready = document.fonts.ready.then(() => true);
+</script>
+</body>
+</html>
