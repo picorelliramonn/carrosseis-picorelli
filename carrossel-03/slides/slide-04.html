@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 03 · Slide 04 — Resultado principal</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="c3.css">
+<style>
+  .big { position: absolute; left: 66px; top: 170px; font: 900 260px/0.9 "InterDisplay", sans-serif; letter-spacing: -0.05em; color: var(--acc); }
+  .h { top: 430px; font-size: 64px; }
+  #p1 { top: 600px; }
+  #ci { left: 72px; top: 760px; }
+  #seal { left: 72px; top: 1060px; }
+</style>
+</head>
+<body>
+  <div class="tag"><i></i>Desfecho principal</div>
+  <div class="big">34%</div>
+  <h1 class="h"><span class="line">menos risco de uma primeira</span><span class="line">lesão na perna.</span></h1>
+  <p class="p" id="p1">Quadril e core, <b>comparado com alongamento</b>.</p>
+  <svg id="ci" class="nomap" width="936" height="230" viewBox="0 0 936 230">
+    <line class="t m" x1="0" y1="120" x2="936" y2="120"/>
+    <!-- escala 0,30 → 1,20 : x = (v-0,3)/0,9*936 -->
+    <line class="t" x1="728" y1="40" x2="728" y2="170" stroke-dasharray="4 8"/>
+    <text class="lab" x="728" y="200" text-anchor="middle">1,0 = SEM DIFERENÇA</text>
+    <line class="t o" x1="156" y1="120" x2="697" y2="120" style="stroke-width:6"/>
+    <line class="t o" x1="156" y1="100" x2="156" y2="140" style="stroke-width:4"/>
+    <line class="t o" x1="697" y1="100" x2="697" y2="140" style="stroke-width:4"/>
+    <rect x="364" y="104" width="32" height="32" fill="#E8E9DF" transform="rotate(45 380 120)"/>
+    <text class="lab w" x="380" y="72" text-anchor="middle">HR 0,66</text>
+    <text class="lab" x="156" y="200" text-anchor="middle">0,45</text>
+    <text class="lab" x="697" y="72" text-anchor="middle">0,97</text>
+    <text class="lab" x="0" y="20">IC 95%</text>
+  </svg>
+  <div class="seal" id="seal"><i></i>Dado · HR 0,66 · IC95% 0,45–0,97</div>
+  <p class="cite"><b>Leppänen et al., 2024</b> — Br J Sports Med</p>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers();
+
+  // Estático para aprovação: só o fluxo discreto das linhas e do rodapé. A animação entra depois do OK.
+  function seek(t) {
+    C3.mapSeek(t, 6);
+    S.footer(t, 1.0, 3.6);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>

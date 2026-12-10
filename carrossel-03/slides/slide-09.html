@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 03 · Slide 09 — Fechamento</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="c3.css">
+<style>
+  .pre { position: absolute; left: 72px; top: 330px; font: 600 30px/1 "InterText", sans-serif; letter-spacing: 0.2em; color: var(--fg2); text-transform: uppercase; }
+  .h.save { top: 380px; font-size: 270px; line-height: 0.9; letter-spacing: -0.045em; color: var(--acc); }
+  #p1 { top: 660px; font-size: 40px; color: var(--fg); }
+  .src { position: absolute; left: 72px; top: 940px; width: 936px; font: 500 22px/1.45 "InterText", sans-serif; color: var(--fg2); }
+  .src b { color: var(--fg); font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1 class="h save"><span class="line">SALVA</span></h1>
+  <p class="p" id="p1">e mostra para quem começou<br>a correr este ano.</p>
+  <p class="src nomap"><b>Fonte:</b> Leppänen et al., 2024 — Br J Sports Med<br>DOI 10.1136/bjsports-2023-107926</p>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers();
+
+  // Estático para aprovação: só o fluxo discreto das linhas e do rodapé. A animação entra depois do OK.
+  function seek(t) {
+    C3.mapSeek(t, 4);
+    S.footer(t, 1.0, 3.0);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>

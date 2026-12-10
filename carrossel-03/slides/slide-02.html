@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 03 · Slide 02 — O que está em jogo</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="c3.css">
+<style>
+  .h { top: 190px; }
+  #p1 { top: 430px; }
+  #q { top: 720px; }
+  #seal { left: 72px; top: 1060px; }
+</style>
+</head>
+<body>
+  <div class="tag"><i></i>O estudo</div>
+  <h1 class="h"><span class="line">Quem começa a correr</span><span class="line">costuma <span class="a">só correr.</span></span></h1>
+  <p class="p" id="p1">Um estudo finlandês testou o que fazer <b>antes</b>.<br>Mesmo plano de corrida para todos.<br>Três preparações diferentes, de <b>20 a 35 min</b> antes do treino.</p>
+  <p class="quote" id="q"><i></i>A diferença apareceu na<br>contagem de lesões.</p>
+  <div class="seal" id="seal"><i></i>Dado · Leppänen et al., 2024 — Br J Sports Med</div>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers();
+
+  // Estático para aprovação: só o fluxo discreto das linhas e do rodapé. A animação entra depois do OK.
+  function seek(t) {
+    C3.mapSeek(t, 6);
+    S.footer(t, 1.0, 3.6);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>

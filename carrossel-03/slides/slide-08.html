@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 03 · Slide 08 — Virada</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="c3.css">
+<style>
+  html, body { background: #202D11; }
+  .h { top: 470px; font-size: 104px; line-height: 1.0; }
+  .h .line + .line { margin-top: 18px; }
+</style>
+</head>
+<body>
+  <h1 class="h"><span class="line">Correr faz parte.</span><span class="line">Preparar o corpo</span><span class="line"><span class="a" style="color:#E8E9DF;background:#76823F;padding:0 18px;margin-left:-18px">também.</span></span></h1>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers({ map: 0.6 });
+
+  // Estático para aprovação: só o fluxo discreto das linhas e do rodapé. A animação entra depois do OK.
+  function seek(t) {
+    C3.mapSeek(t, 4);
+    S.footer(t, 1.0, 3.0);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>

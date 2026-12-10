@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 03 · Slide 07 — O que o estudo não diz</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="c3.css">
+<style>
+  .h { top: 190px; }
+  ul.lims { position: absolute; left: 72px; top: 430px; width: 936px; list-style: none; }
+  ul.lims li { position: relative; padding: 0 0 0 44px; margin-bottom: 34px; font: 600 36px/1.25 "InterText", sans-serif; color: var(--fg); letter-spacing: -0.01em; }
+  ul.lims li i { position: absolute; left: 0; top: 22px; width: 22px; height: 3px; background: var(--acc); }
+  #seal { left: 72px; top: 1066px; }
+</style>
+</head>
+<body>
+  <div class="tag"><i></i>Letras miúdas</div>
+  <h1 class="h"><span class="line">O que o estudo</span><span class="line"><span class="a">não diz.</span></span></h1>
+  <ul class="lims nomap">
+    <li><i></i>Não testou corredor experiente.</li>
+    <li><i></i>No joelho, sem diferença.</li>
+    <li><i></i>Não era treino sozinho em casa.</li>
+    <li><i></i>Tornozelo e pé, nesse grupo, não reduziu lesões.</li>
+    <li><i></i>Queixas relatadas pelos próprios corredores.</li>
+  </ul>
+  <div class="seal" id="seal"><i></i>Qualitativo · limites declarados</div>
+  <p class="cite"><b>Leppänen et al., 2024</b> — Br J Sports Med</p>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers();
+
+  // Estático para aprovação: só o fluxo discreto das linhas e do rodapé. A animação entra depois do OK.
+  function seek(t) {
+    C3.mapSeek(t, 6);
+    S.footer(t, 1.0, 3.6);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>

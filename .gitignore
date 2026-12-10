@@ -1,3 +1,7 @@
 node_modules/
 .frames/
 *.wav
+
+# Carrossel 03: fotos do acervo do Studio ficam fora do repositório público
+carrossel-03/fotos/
+carrossel-03/preview/

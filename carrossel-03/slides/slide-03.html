@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 03 · Slide 03 — Os três grupos</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="c3.css">
+<style>
+  .h { top: 190px; }
+  #groups { left: 72px; top: 390px; }
+  #p1 { top: 940px; }
+  #seal { left: 72px; top: 1086px; }
+</style>
+</head>
+<body>
+  <div class="tag"><i></i>325 corredores iniciantes · 24 semanas</div>
+  <h1 class="h"><span class="line">Três grupos.</span><span class="line">Uma <span class="a">variável.</span></span></h1>
+  <svg id="groups" class="nomap" width="936" height="480" viewBox="0 0 936 480">
+    <rect x="0" y="0" width="936" height="140" fill="#202D11"/>
+    <rect x="0" y="0" width="6" height="140" fill="#76823F"/>
+    <text class="lab w" x="40" y="52">PREPARAÇÃO</text>
+    <text class="num" x="40" y="108">Quadril e core</text>
+    <text class="num o" x="896" y="108" text-anchor="end">108</text>
+    <rect class="t m" x="0.75" y="170.75" width="934.5" height="138.5"/>
+    <text class="lab" x="40" y="222">PREPARAÇÃO</text>
+    <text class="num" x="40" y="278">Tornozelo e pé</text>
+    <text class="num" x="896" y="278" text-anchor="end">111</text>
+    <rect class="t m" x="0.75" y="340.75" width="934.5" height="138.5"/>
+    <text class="lab" x="40" y="392">CONTROLE</text>
+    <text class="num" x="40" y="448">Alongamento estático</text>
+    <text class="num" x="896" y="448" text-anchor="end">106</text>
+  </svg>
+  <p class="p" id="p1">Fisioterapeuta junto, <b>2x por semana</b>, com bandas elásticas.</p>
+  <div class="seal" id="seal"><i></i>Dado · n por grupo</div>
+  <p class="cite"><b>Leppänen et al., 2024</b> — Br J Sports Med</p>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers();
+
+  // Estático para aprovação: só o fluxo discreto das linhas e do rodapé. A animação entra depois do OK.
+  function seek(t) {
+    C3.mapSeek(t, 6);
+    S.footer(t, 1.0, 3.6);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>
