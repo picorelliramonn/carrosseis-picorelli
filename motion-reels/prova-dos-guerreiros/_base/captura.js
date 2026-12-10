@@ -9,8 +9,8 @@ const { chromium } = require(path.join(__dirname, "../../../node_modules/playwri
 (async () => {
   const [, , html, modo, arg, prefixo] = process.argv;
   const browser = await chromium.launch({ args: ["--run-all-compositor-stages-before-draw", "--disable-partial-raster", "--disable-lcd-text", "--force-color-profile=srgb"] });
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  const url = "file://" + path.resolve(html);
+  const page = await browser.newPage({ viewport: { width: 1080, height: Number(process.env.CAPTURA_ALTURA || 1920) }, deviceScaleFactor: 1 });
+  const url = /^https?:\/\//.test(html) ? html : "file://" + path.resolve(html);
   const shot = async (t) => {
     await page.goto(url);
     await page.evaluate(() => window.ready);
