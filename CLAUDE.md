@@ -2,6 +2,15 @@
 
 Vídeos curtos para carrossel do Instagram feitos **sem Remotion**: HTML/JS puro → Playwright (Chromium) captura quadro a quadro → FFmpeg codifica.
 
+## Integração com o Picorelli Digital Studio (padrão permanente)
+Este repositório é **público** e é um módulo de produção de carrosséis subordinado ao **Picorelli Digital Studio**, repositório **privado** `picorelli-digital-studio` do mesmo dono, branch oficial `main`.
+- **Toda sessão, antes de qualquer produção:** anexar o `picorelli-digital-studio` à sessão pelos recursos autorizados, trazer a versão mais recente da `main` (clone novo ou `fetch` + `checkout` de `origin/main`) e ler o `AGENTS.md`, o `CLAUDE.md`, o `01-governanca/BRAND_SYSTEM.md` e o `06-protocolos/PROTOCOLO-INTEGRACAO-INSTAGRAM-V3.md`. Nunca trabalhar de memória nem de uma cópia antiga. Sem acesso ao Studio, avisar e não produzir.
+- **Hierarquia:** as regras do Digital Studio prevalecem. Este arquivo só acrescenta as regras técnicas do motor de carrosséis daqui; em caso de conflito, vale o Studio.
+- **Fluxo do Studio, na ordem:** (1) fundamentação no Science Lab + protocolo de verificação científica, que bloqueia afirmação sem ficha; (2) seleção de mídia real **autorizada** no catálogo do Media Lab, buscando os originais no Google Drive do Studio pelo conector; (3) componentes biomecânicos; (4) identidade visual; (5) Creative Lab e skills; (6) QC; (7) aprovação do dono antes de publicar.
+- **Skill Instagram V3:** externa e independente, entra depois dos passos 1 e 2. Cuida de estratégia, gancho, roteiro, retenção, legenda, humanização e viralização. Não decide identidade, ciência, mídia nem motor, não executa serviço pago, não pede credencial no chat e não publica. O tom de voz (`voz.md`) é privado e vem do Studio.
+- **Nada privado entra aqui:** este repositório é público. Proibido commitar documentos ou fichas do Science Lab, o catálogo do Media Lab, links ou IDs do Google Drive, fotos e vídeos do acervo sem autorização de publicação, o `voz.md`, dados pessoais ou de alunos, tokens e credenciais. Referenciar o Studio só pelo nome do arquivo ou da pasta.
+- Não publicar, não gastar e não alterar este repositório ou o Studio sem aprovação do dono. Mudanças vão em branch com pull request para revisão, sem merge.
+
 ## Formato
 - 1080x1350 (4:5), 30 fps.
 - 1 arquivo MP4 por slide (`slide-01.mp4`, `slide-02.mp4`, ...), salvo na pasta principal.
@@ -15,14 +24,18 @@ Vídeos curtos para carrossel do Instagram feitos **sem Remotion**: HTML/JS puro
 - Nenhum movimento nos últimos 0,8s (o loop volta ao repouso antes disso).
 
 ## Área segura do Instagram
-- Margem de 72px em todas as bordas.
+- Margem de 72px em todas as bordas (regra do carrossel 4:5; Reels 9:16 seguem as áreas seguras do Digital Studio).
 - Nada nos cantos superior direito e inferior direito (ícones/indicadores do app).
 
 ## Movimento e áudio
 - Movimento com suavidade (easing), peso (squash & stretch sutil) e batidas sincronizadas a 120 BPM (a cada 0,5s).
 - Áudio próprio, sutil e grave, mixado em -14 LUFS (true peak ≤ -1 dBTP), em loop junto com o vídeo.
 
-## Visual limpo e tático
+## Identidade visual
+- **Principal (produção nova):** Picorelli Scientific Motion, look Oliva Fosco, conforme o `BRAND_SYSTEM.md` do Digital Studio (paleta, tipografia e selos de dados). Consultar sempre a versão da `main`.
+- **Alternativa, só quando o dono pedir:** a variação editorial abaixo ("Visual limpo e tático"). É a paleta do Carrossel 1 e do `carrossel-02/`, que não são re-renderizados só por mudança de identidade. O motor compartilhado (`slides/base.css`, `scene.js`) continua com ela; carrossel novo em Oliva Fosco aplica a paleta no seu próprio CSS em `carrossel-NN/slides/`, sem editar o motor.
+
+## Visual limpo e tático (variação editorial)
 - Fundo preto fosco `#0B0B0C`.
 - Texto principal branco `#F5F5F5`; secundário `#B8BBC2`.
 - Destaque verde-oliva `#4F5E34` usado **apenas** como faixa retangular com hastes verticais nas pontas, atrás de palavras-chave brancas.
