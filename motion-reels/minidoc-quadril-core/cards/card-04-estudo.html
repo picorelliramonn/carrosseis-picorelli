@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="doc.css"><script src="doc.js"></script><title>Card 04 · O estudo</title><style>
+.tag{position:absolute;left:72px;top:280px}
+.titulo{position:absolute;left:72px;top:330px;font-size:92px}
+.grupos{position:absolute;left:72px;top:690px;width:888px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.g{border:1.5px solid rgba(245,245,245,0.38);padding:26px 22px 24px;min-height:330px;background:rgba(11,11,12,0.55)}
+.g.on{border-color:#73874D;border-width:3px;background:rgba(79,94,52,0.28)}
+.g .k{font:600 18px/1 "InterText";letter-spacing:.18em;color:#9A9D96}
+.g .n{font:900 30px/1.08 "InterDisplay";text-transform:uppercase;color:#F5F5F5;margin:18px 0 14px;min-height:66px}
+.g .q{font:900 62px/1 "InterDisplay";color:#F5F5F5;font-variant-numeric:tabular-nums}
+.g .q small{font:600 20px "InterText";color:#B8BBC2;letter-spacing:.1em;margin-left:6px}
+.g .d{font:500 22px/1.3 "InterText";color:#B8BBC2;margin-top:16px}
+.base{position:absolute;left:72px;top:1070px;width:888px;display:grid;gap:12px}
+.base div{display:flex;gap:16px;align-items:center;font:600 24px/1.25 "InterText";color:#F5F5F5}
+.base i{display:block;width:12px;height:12px;background:#73874D;flex:none}
+</style></head><body>
+<div class="foto"><img src="../midia/grupo-corrida.jpg" style="object-position:50% 50%"><i class="veil" style="background:rgba(11,11,12,0.84)"></i></div>
+<div class="tag"><i></i><span>Leppänen et al. · BJSM 2024 · Run RCT</span></div>
+<h1 class="titulo"><span class="line">325 iniciantes.</span><span class="line">24 semanas.</span><span class="line hll"><span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">3 grupos.</span></span></span></h1>
+<div class="grupos">
+  <div class="g on"><div class="k">GRUPO A</div><div class="n">Quadril<br>e core</div><div class="q">108<small>PESSOAS</small></div><div class="d">8 exercícios de força e controle</div></div>
+  <div class="g"><div class="k">GRUPO B</div><div class="n">Tornozelo<br>e pé</div><div class="q">111<small>PESSOAS</small></div><div class="d">8 exercícios de força e controle</div></div>
+  <div class="g"><div class="k">CONTROLE</div><div class="n">Alongamento estático</div><div class="q">106<small>PESSOAS</small></div><div class="d">8 alongamentos estáticos</div></div>
+</div>
+<div class="base">
+  <div><i></i>Mesmo programa de corrida para todos</div>
+  <div><i></i>Exercícios antes de cada treino</div>
+  <div><i></i>Sessões guiadas por fisioterapeutas</div>
+</div>
+<div class="legenda" id="leg"></div>
+<div class="rodape"><div class="rule"></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div></div>
+<script>Doc.legenda(document.getElementById("leg"), "Antes de cada treino: [quadril] e core, tornozelo e pé, ou alongamento estático.", 4);</script>
+</body></html>

@@ -1,0 +1,53 @@
+/* MINIDOC QUADRIL & CORE — cards estáticos (1080x1920).
+   Reaproveita a base visual da série por referência (sem editar _base/) e acrescenta
+   só o que é próprio deste minidoc: Anton nos ganchos, legenda dinâmica e tratamento Oliva Fosco. */
+@import url("../../prova-dos-guerreiros/_base/serie.css");
+@font-face { font-family: "Anton"; font-weight: 400; src: url("../fonts/Anton-Regular.woff2") format("woff2"); }
+
+body { background: var(--bg); }
+.cena { display: block; }
+
+/* Fundo fotográfico tratado (Oliva Fosco já aplicado no JPG) + película uniforme */
+.foto { position: absolute; inset: 0; overflow: hidden; }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.foto .veil { position: absolute; inset: 0; background: rgba(11, 11, 12, 0.72); }
+
+/* Grade fina do quadro tático (versão estática da retícula da série) */
+.grade { position: absolute; inset: 0; opacity: 1; }
+
+/* Gancho em Anton */
+.anton { font: 400 150px/0.94 "Anton", sans-serif; text-transform: uppercase; color: var(--fg); letter-spacing: 0.005em; }
+.anton .line { display: block; white-space: nowrap; }
+.anton .hl { padding: 0 0.12em; }
+.anton .hl .band { top: 0.02em; bottom: 0.02em; left: 10px; right: 10px; }
+.anton .hl .haste { top: -0.06em; bottom: -0.06em; }
+
+/* Título Inter Display Black */
+.titulo { font-size: 96px; }
+
+/* Tag técnica e fonte */
+.tag { font-size: 24px; }
+.fonte { font: 500 20px/1.4 "InterText", sans-serif; color: var(--tag); letter-spacing: 0.04em; width: 888px; }
+.fonte b { color: var(--sup); font-weight: 600; }
+
+/* Legenda dinâmica sincronizada com a narração: palavra falada em branco cheio,
+   já dita em secundário, ainda não dita invisível; palavra-chave com faixa oliva. */
+.legenda { position: absolute; left: 72px; top: 1310px; width: 888px; font: 700 44px/1.22 "InterDisplay", sans-serif; color: var(--fg); }
+.legenda .w { color: var(--sup); }
+.legenda .agora { color: var(--fg); }
+.legenda .futura { opacity: 0; }
+.legenda .kw { position: relative; display: inline-block; padding: 0 0.16em; }
+.legenda .kw::before { content: ""; position: absolute; left: 4px; right: 4px; top: 0.06em; bottom: 0.02em; background: var(--olive); z-index: -1; }
+.legenda .kw::after { content: ""; position: absolute; left: 0; right: 0; top: -0.06em; bottom: -0.08em; border-left: 4px solid var(--olive); border-right: 4px solid var(--olive); z-index: -1; }
+.legenda { isolation: isolate; }
+
+/* Rodapé desta produção (só Picorelli) */
+.rodape { position: absolute; left: 72px; top: 1480px; }
+.rodape .rule { width: 420px; height: 1px; background: rgba(184, 187, 194, 0.45); margin-bottom: 16px; }
+.rodape .label { font: 600 20px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: #B8BBC2; }
+
+/* SVG */
+.lab { font: 600 22px "InterText", sans-serif; letter-spacing: 0.16em; fill: var(--tag); }
+.lab.w { fill: var(--fg); }
+.lab.o { fill: #9BB06F; }
+.num { font: 900 64px "InterDisplay", sans-serif; fill: var(--fg); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
