@@ -1,0 +1,58 @@
+/* Estabilidade do Joelho — híbrido (vídeo real + overlays em código + 3D). 1080x1920.
+   Paleta: #0B0D0A fundo · #202D11 tarja/selo · #76823F traço · #E8E9DF texto · #C83E3B só valgo/cisalhamento.
+   Áreas seguras: conteúdo em y 250–1540, x 72–960 (direita 120 px livre). Vídeo com cores naturais (sem filtro). */
+@font-face { font-family: "Inter Display"; font-weight: 700; src: url("../../fonts/InterDisplay-Bold.otf"); }
+@font-face { font-family: "Inter Display"; font-weight: 900; src: url("../../fonts/InterDisplay-Black.otf"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("../../fonts/Inter-Medium.otf"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../../fonts/Inter-SemiBold.otf"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0D0A; }
+#tela { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0B0D0A; color: #E8E9DF;
+  font-family: "Inter Display", "Inter", sans-serif; font-variant-numeric: tabular-nums; }
+#fundo, #gl, #hud, #grao, #escuro { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#escuro { background: #0B0D0A; opacity: 0; }
+#grao { opacity: 0.06; mix-blend-mode: screen; }
+#texto { position: absolute; inset: 0; }
+.mono { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+#arquivo { position: absolute; left: 72px; top: 262px; font-size: 22px; color: #B9BCAE; background: rgba(11,13,10,0.7); padding: 6px 10px; }
+#arquivo::before { content: ""; display: inline-block; width: 10px; height: 10px; background: #76823F; margin-right: 14px; vertical-align: 2px; }
+#rodape { position: absolute; left: 72px; top: 1505px; font-size: 20px; color: #9EA393; letter-spacing: 0.14em; display: none; }
+#rodape .fio { width: 300px; height: 1.5px; background: rgba(232,233,223,0.45); margin-bottom: 12px; }
+
+.bloco { position: absolute; left: 72px; width: 880px; }
+.scrim { display: inline-block; background: rgba(11,13,10,0.8); padding: 18px 22px 20px; }
+.tit { font-weight: 900; font-size: 70px; line-height: 1.06; letter-spacing: -0.015em; text-transform: uppercase; }
+.tit.g { font-size: 88px; }
+.sub { font-family: "Inter", sans-serif; font-weight: 600; font-size: 38px; line-height: 1.3; color: #E8E9DF; margin-top: 12px; }
+.tag { font-family: "Inter", sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: #B9BCAE; }
+.tarja { position: relative; display: inline-block; background: #202D11; padding: 0 0.16em; margin: 0 0.03em; }
+.tarja::before, .tarja::after { content: ""; position: absolute; top: -0.1em; bottom: -0.1em; width: 5px; background: #76823F; }
+.tarja::before { left: -5px; } .tarja::after { right: -5px; }
+.rot3, .rot { position: absolute; font-family: "Inter", sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase;
+  white-space: nowrap; color: #E8E9DF; background: rgba(11,13,10,0.86); padding: 6px 12px; border-left: 3px solid #76823F; line-height: 1.2; }
+.rot3 { margin-top: 22px; }
+.rot3[style*="right"], .rot.d { border-left: 0; border-right: 3px solid #76823F; }
+.rot3.al, .rot.al { border-color: #C83E3B; }
+.chk { display: flex; gap: 20px; align-items: flex-start; font-family: "Inter", sans-serif; font-weight: 600; font-size: 32px; line-height: 1.28; margin-top: 16px;
+  background: rgba(11,13,10,0.84); padding: 14px 20px; }
+.chk i { flex: none; width: 44px; height: 44px; border: 2px solid #76823F; background: #202D11; }
+.chk small { display: block; font-size: 24px; color: #B9BCAE; letter-spacing: 0.02em; }
+.selo { display: flex; align-items: center; gap: 26px; }
+.selo .n { flex: none; width: 132px; height: 132px; background: #202D11; border: 3px solid #76823F; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 66px; }
+.selo .n sup { font-size: 30px; margin-left: 2px; }
+.selo .nome { font-weight: 900; font-size: 64px; line-height: 1.02; text-transform: uppercase; }
+.selo .nome small { display: block; font-family: "Inter", sans-serif; font-weight: 600; font-size: 30px; text-transform: none; color: #E8E9DF; margin-top: 8px; }
+.ficha { border: 2px solid #76823F; background: #0F120D; }
+.ficha .cab { background: #202D11; padding: 22px 30px; font-weight: 900; font-size: 52px; line-height: 1.08; text-transform: uppercase; border-bottom: 2px solid #76823F; }
+.ficha .lin { display: flex; gap: 26px; align-items: center; padding: 24px 30px; border-top: 1px solid rgba(118,130,63,0.45); font-family: "Inter", sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; }
+.ficha .lin:first-of-type { border-top: 0; }
+.ficha .n { flex: none; width: 66px; height: 66px; border: 2px solid #76823F; display: flex; align-items: center; justify-content: center; font-family: "Inter Display"; font-weight: 900; font-size: 38px; }
+.cta { font-family: "Inter", sans-serif; font-weight: 600; font-size: 44px; line-height: 1.25; }
+.cta b { font-weight: 600; border-bottom: 4px solid #76823F; }
+.bonus { background: rgba(11,13,10,0.88); border: 2px solid #76823F; padding: 30px 34px; }
+.bonus .txt { font-family: "Inter", sans-serif; font-weight: 600; font-size: 44px; line-height: 1.28; margin-top: 18px; }
+#pilula { position: absolute; left: 72px; width: 888px; top: 1392px; display: flex; justify-content: center; }
+#pilula span { display: inline-block; max-width: 888px; text-align: center; background: rgba(11,13,10,0.9); border: 1.5px solid rgba(118,130,63,0.7);
+  border-radius: 999px; padding: 14px 34px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #E8E9DF; }
+#pilula span:empty { display: none; }
