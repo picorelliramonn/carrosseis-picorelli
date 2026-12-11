@@ -47,9 +47,12 @@ drop jump frontal. Para voltar com eles, gravar e catalogar no Media Lab primeir
 - **Foco externo**: efeito pequeno no valgo, mas consistente com aprendizagem motora; mantido como ajuste.
 - Overlays numéricos (ângulos) só se medidos no próprio vídeo; sem câmera frontal adequada, sem número.
 
-**Pendência de governança (Digital Studio, passo 1):** as afirmações acima ainda não têm ficha no Science Lab
-(`08-science-lab/fichas/` não tem fichas de valgo). Pelo protocolo do Studio, ficam bloqueadas para publicação até as
-fichas serem escritas a partir dos textos completos dos estudos. O render final espera por isso.
+**Governança (Digital Studio, passo 1), estado em 2026-12-11:** fichas prontas no Science Lab, lidas no texto
+completo (branch `claude/funny-hamilton-7d1326` do Studio): `alzahrani-2021.md` (força de quadril × valgo: associação
+conflitante → sustenta "não é só fraqueza") e `sahabuddin-2021.md` (influência de quadril/tronco e tornozelo/pé; exercício
+reduziu valgo em 7 de 10 estudos, metade com alto risco de viés). Pendentes (`PENDENTES.md` #9–12): Dix 2019, Sports Med
+2016, meta-análise 2018 e componentes críticos 2016. **Sem ficha:** "técnica de aterrissagem" como fator do valgo
+(B2) e qualquer número de redução de lesão; até a ficha existir, esse trecho fica bloqueado para o render final.
 
 Fontes: [Alzahrani 2021](https://pubmed.ncbi.nlm.nih.gov/34300118/) · [Dix 2019](https://pubmed.ncbi.nlm.nih.gov/29859898/) ·
 [Sports Med 2016](https://link.springer.com/10.1007/s40279-016-0519-8) · [PeerJ 2021 (quadril × tornozelo)](https://peerj.com/articles/11731) ·
