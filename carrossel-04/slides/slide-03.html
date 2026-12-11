@@ -21,22 +21,22 @@
     <path class="t o" style="stroke-width:3;stroke-dasharray:1 12" d="M140 170 H468 M468 170 H796"/>
     <g fill="#E8E9DF"><circle cx="230" cy="170" r="6"/><circle cx="304" cy="170" r="6"/><circle cx="560" cy="170" r="6"/><circle cx="632" cy="170" r="6"/><circle cx="704" cy="170" r="6"/></g>
     <!-- 1 pulmões: dois lobos geométricos -->
-    <g>
+    <g id="st0">
       <circle cx="140" cy="170" r="118" class="fsurf"/>
       <path class="t" d="M140 96 V150 M140 150 C 120 160, 100 150, 92 130 C 70 150, 66 210, 84 236 C 100 254, 128 240, 132 214 Z M140 150 C 160 160, 180 150, 188 130 C 210 150, 214 210, 196 236 C 180 254, 152 240, 148 214 Z"/>
     </g>
     <!-- 2 coração: bomba (formato estilizado, traço fino) -->
-    <g>
+    <g id="st1">
       <circle cx="468" cy="170" r="118" class="fsurf"/>
       <path class="t" style="stroke-width:2.5" d="M468 140 C 444 104, 388 118, 398 168 C 406 206, 452 232, 468 252 C 484 232, 530 206, 538 168 C 548 118, 492 104, 468 140 Z"/>
       <path class="t o" d="M440 170 H458 L466 152 L476 192 L484 170 H500"/>
     </g>
     <!-- 3 músculo: fibra + capilares + mitocôndrias -->
-    <g>
+    <g id="st2">
       <circle cx="796" cy="170" r="118" class="fsurf"/>
       <rect x="722" y="128" width="148" height="84" rx="42" class="t"/>
       <path class="t o" d="M712 112 C 760 100, 820 124, 880 108 M712 230 C 760 242, 820 218, 880 234"/>
-      <g class="t" style="stroke-width:2"><ellipse cx="766" cy="170" rx="18" ry="10"/><ellipse cx="814" cy="160" rx="16" ry="9"/><ellipse cx="826" cy="186" rx="14" ry="8"/></g>
+      <g id="mito" class="t" style="stroke-width:2"><ellipse cx="766" cy="170" rx="18" ry="10"/><ellipse cx="814" cy="160" rx="16" ry="9"/><ellipse cx="826" cy="186" rx="14" ry="8"/></g>
     </g>
     <text class="lab2 o" x="140" y="342" text-anchor="middle">1 · CAPTAR</text>
     <text class="word" x="140" y="392" text-anchor="middle" style="font-size:34px">Pulmão</text>
@@ -45,6 +45,7 @@
     <text class="lab2 o" x="796" y="342" text-anchor="middle">3 · USAR</text>
     <text class="word" x="796" y="392" text-anchor="middle" style="font-size:34px">Músculo</text>
     <text class="lab2" x="796" y="430" text-anchor="middle" style="font-size:17px">CAPILARES · MITOCÔNDRIAS</text>
+    <g id="o2"></g>
   </svg>
   <p class="p" id="p1">O relógio acompanha a parada 2.<br><b>O pace depende das três.</b></p>
   <div class="seal" id="seal"><i></i>Esquemático · caminho do oxigênio</div>
@@ -56,13 +57,34 @@
 <script src="../../slides/engine.js"></script>
 <script src="../../slides/scene.js"></script>
 <script src="../../carrossel-03/slides/c3.js"></script>
+<script src="c4.js"></script>
 <script>
   const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
   C3.layers();
-  // Quadro 0 estático para aprovação visual. Plano de animação no README do episódio.
+  const $ = S.$, D = 8;
+
+  const g = $("o2"), N = 7, T0 = 0.5, TR = 2.0;
+  const dots = Array.from({ length: N }, () => mk(g, "circle", { cx: 140, cy: 170, r: 9, fill: "#E8E9DF", opacity: 0 }));
+  const st = [$("st0"), $("st1"), $("st2")], CX = [140, 468, 796];
+
+  // Tudo é função pura de t; repouso (quadro 0) = estado final; nada se move nos últimos 0,8 s.
   function seek(t) {
     C3.mapSeek(t, 6);
     S.footer(t, 1.0, 3.6);
+
+    let kick = [0, 0, 0], lit = 0;
+    dots.forEach((d, i) => {
+      const t0 = T0 + i * B, u = E.prog(t, t0, TR);
+      const x = 140 + (796 - 140) * E.ease.inOutSine(u);
+      d.setAttribute("cx", f(x, 2));
+      d.setAttribute("opacity", f(E.bump(t, t0, TR), 4));
+      kick[0] += E.bump(t, t0, 0.35); kick[1] += E.bump(t, t0 + TR / 2 - 0.15, 0.35); kick[2] += E.bump(t, t0 + TR - 0.2, 0.4);
+      lit += E.bump(t, t0 + TR - 0.2, 0.5);
+    });
+    st.forEach((n, i) => S.g(n, { sx: 1 + 0.05 * kick[i], sy: 1 + 0.05 * kick[i], ox: CX[i], oy: 170 }));
+    $("mito").style.stroke = C4.mix("#E8E9DF", "#76823F", lit);
+    C4.lines(t, 0, -14);
+
   }
   C3.boot(seek);
 </script>

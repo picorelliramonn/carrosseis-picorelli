@@ -18,11 +18,12 @@
 <body>
   <div class="tag"><i></i>Episódio 03 · Sistema cardiovascular</div>
   <h1 class="h c1"><span class="line">Seu coração</span><span class="line">não corre</span></h1>
-  <div class="imp anton">sozinho.</div>
+  <div class="imp anton" id="imp">sozinho.</div>
   <svg id="ecg" class="nomap" width="1080" height="80" viewBox="0 0 1080 80">
-    <path class="t" style="stroke-width:3" d="M0 40 H300 L322 40 L336 12 L352 70 L366 2 L384 58 L398 40 H560"/>
-    <path class="t o" style="stroke-width:3;stroke-dasharray:1 11" d="M560 40 H1080"/>
-    <circle cx="560" cy="40" r="7" class="facc"/>
+    <path id="ecgL" class="t" style="stroke-width:3" d="M0 40 H300 L322 40 L336 12 L352 70 L366 2 L384 58 L398 40 H560"/>
+    <path id="ecgT" class="t" style="stroke-width:4" d="M0 40 H300 L322 40 L336 12 L352 70 L366 2 L384 58 L398 40 H560"/>
+    <path id="ecgR" class="t o" style="stroke-width:3;stroke-dasharray:1 11" d="M560 40 H1080"/>
+    <circle id="ecgDot" cx="560" cy="40" r="7" class="facc"/>
   </svg>
   <p class="sub">O oxigênio só vira pace<br>quando o <b>músculo</b> consegue usar.</p>
   <div class="footer">
@@ -33,13 +34,31 @@
 <script src="../../slides/engine.js"></script>
 <script src="../../slides/scene.js"></script>
 <script src="../../carrossel-03/slides/c3.js"></script>
+<script src="c4.js"></script>
 <script>
   const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
   C3.layers({ foto: "foto-01.jpg", pos: "center 0%", veil: 0.5, map: 0.4 });
-  // Quadro 0 estático para aprovação visual. Plano de animação no README do episódio.
+  const $ = S.$, D = 8;
+
+  const ecgL = $("ecgL"), ecgT = $("ecgT"), ecgR = $("ecgR");
+
+  // Tudo é função pura de t; repouso (quadro 0) = estado final; nada se move nos últimos 0,8 s.
   function seek(t) {
     C3.mapSeek(t, 6);
     S.footer(t, 1.0, 3.6);
+
+    S.photo(t, 7.0);
+    C4.draw(ecgL, C4.redraw(t, 0.5, 0.7));
+    // 4 pulsos de 1 s, um a cada compasso (1,0 → 5,0 s)
+    let on = 0;
+    for (let k = 0; k < 4; k++) { const t0 = 1.0 + k; if (t >= t0 && t < t0 + 1.0) { S.tracer(ecgT, t, t0, 1.0, 90); on = 1; } }
+    if (!on) ecgT.style.opacity = "0";
+    S.scroll(ecgR, t, 1.0, 4.5, 12, 9);
+    const d = C4.beats(t, 1.0, 5.0, 0.3);
+    $("ecgDot").setAttribute("r", f(7 + 4 * d, 3));
+    C4.lines(t, 0, -14);
+    C4.stamp($("imp"), t, 1.5, -24);
+
   }
   C3.boot(seek);
 </script>

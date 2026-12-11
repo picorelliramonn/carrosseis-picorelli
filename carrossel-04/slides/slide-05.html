@@ -17,32 +17,33 @@
 <body>
   <div class="tag"><i></i>Quebra de crença</div>
   <h1 class="h i1"><span class="line">Mesmo VO₂máx.</span></h1>
-  <div class="imp anton">Pace diferente.</div>
+  <div class="imp anton" id="imp">Pace diferente.</div>
   <svg id="prof" class="nomap" width="936" height="400" viewBox="0 0 936 400">
     <text class="lab2 w" x="0" y="30">CORREDOR A</text>
     <text class="lab2" x="0" y="90" style="font-size:16px">TETO · VO₂MÁX</text>
-    <rect x="0" y="104" width="320" height="40" fill="rgba(232,233,223,0.85)"/>
+    <rect class="bar" data-w="320" data-i="0" x="0" y="104" width="320" height="40" fill="rgba(232,233,223,0.85)"/>
     <rect x="0" y="104" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
     <text class="lab2" x="0" y="202" style="font-size:16px">FRAÇÃO SUSTENTÁVEL</text>
-    <rect x="0" y="216" width="220" height="40" fill="rgba(232,233,223,0.28)"/>
+    <rect class="bar" data-w="220" data-i="1" x="0" y="216" width="220" height="40" fill="rgba(232,233,223,0.28)"/>
     <rect x="0" y="216" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
     <text class="lab2" x="0" y="314" style="font-size:16px">ECONOMIA</text>
-    <rect x="0" y="328" width="200" height="40" fill="rgba(232,233,223,0.28)"/>
+    <rect class="bar" data-w="200" data-i="2" x="0" y="328" width="200" height="40" fill="rgba(232,233,223,0.28)"/>
     <rect x="0" y="328" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
     <text class="lab2 w" x="476" y="30">CORREDOR B</text>
     <text class="lab2" x="476" y="90" style="font-size:16px">TETO · VO₂MÁX</text>
-    <rect x="476" y="104" width="320" height="40" fill="rgba(232,233,223,0.85)"/>
+    <rect class="bar" data-w="320" data-i="0" x="476" y="104" width="320" height="40" fill="rgba(232,233,223,0.85)"/>
     <rect x="476" y="104" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
     <text class="lab2" x="476" y="202" style="font-size:16px">FRAÇÃO SUSTENTÁVEL</text>
-    <rect x="476" y="216" width="320" height="40" fill="#76823F"/>
+    <rect class="bar" data-w="320" data-i="1" x="476" y="216" width="320" height="40" fill="#76823F"/>
     <rect x="476" y="216" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
     <text class="lab2" x="476" y="314" style="font-size:16px">ECONOMIA</text>
-    <rect x="476" y="328" width="312" height="40" fill="#76823F"/>
+    <rect class="bar" data-w="312" data-i="2" x="476" y="328" width="312" height="40" fill="#76823F"/>
     <rect x="476" y="328" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
     <line class="t h" x1="456" y1="0" x2="456" y2="380"/>
   </svg>
   <p class="quote" id="q"><i></i>Teto igual<br>não é pace igual.</p>
   <div class="seal" id="seal"><i></i>Ilustrativo · perfis de exemplo, sem valores</div>
+  <p class="cite"><b>Joyner & Coyle, 2008</b> — J Physiol · <b>Bassett & Howley, 2000</b> — Med Sci Sports Exerc</p>
   <div class="footer">
     <div class="rule"><div class="runner" id="runner"></div></div>
     <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
@@ -51,13 +52,28 @@
 <script src="../../slides/engine.js"></script>
 <script src="../../slides/scene.js"></script>
 <script src="../../carrossel-03/slides/c3.js"></script>
+<script src="c4.js"></script>
 <script>
   const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
   C3.layers();
-  // Quadro 0 estático para aprovação visual. Plano de animação no README do episódio.
+  const $ = S.$, D = 6;
+
+  const bars = S.$$(".bar");
+
+  // Tudo é função pura de t; repouso (quadro 0) = estado final; nada se move nos últimos 0,8 s.
   function seek(t) {
     C3.mapSeek(t, 6);
     S.footer(t, 1.0, 3.6);
+
+    bars.forEach((b) => {
+      const i = Number(b.dataset.i), W = Number(b.dataset.w);
+      const u = C4.redraw(t, 0.5 + i * 0.75, 0.6);
+      b.setAttribute("width", f(W * u, 2));
+    });
+    C4.lines(t, 0, -14);
+    C4.stamp($("imp"), t, 2.5, -22);
+    S.kick($("q"), t, 3.5, 10, { axis: "x", dur: 0.7, squash: 0 });
+
   }
   C3.boot(seek);
 </script>

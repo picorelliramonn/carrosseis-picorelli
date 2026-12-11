@@ -18,7 +18,14 @@
     "c2:04": "node render.js carrossel-02/slides/slide-04.html carrossel-02/slide-04.mp4 6",
     "c2:05": "node render.js carrossel-02/slides/slide-05.html carrossel-02/slide-05.mp4 6",
     "c2:06": "node render.js carrossel-02/slides/slide-06.html carrossel-02/slide-06.mp4 6",
-    "c2:all": "npm run -s c2:01 && npm run -s c2:02 && npm run -s c2:03 && npm run -s c2:04 && npm run -s c2:05 && npm run -s c2:06"
+    "c2:all": "npm run -s c2:01 && npm run -s c2:02 && npm run -s c2:03 && npm run -s c2:04 && npm run -s c2:05 && npm run -s c2:06",
+    "c4:01": "node render.js carrossel-04/slides/slide-01.html carrossel-04/slide-01.mp4 8",
+    "c4:02": "node render.js carrossel-04/slides/slide-02.html carrossel-04/slide-02.mp4 6",
+    "c4:03": "node render.js carrossel-04/slides/slide-03.html carrossel-04/slide-03.mp4 8",
+    "c4:04": "node render.js carrossel-04/slides/slide-04.html carrossel-04/slide-04.mp4 8",
+    "c4:05": "node render.js carrossel-04/slides/slide-05.html carrossel-04/slide-05.mp4 6",
+    "c4:06": "node render.js carrossel-04/slides/slide-06.html carrossel-04/slide-06.mp4 8",
+    "c4:all": "npm run -s c4:01 && npm run -s c4:02 && npm run -s c4:03 && npm run -s c4:04 && npm run -s c4:05 && npm run -s c4:06"
   },
   "dependencies": {
     "playwright": "1.63.0"

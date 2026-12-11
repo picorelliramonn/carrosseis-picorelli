@@ -23,16 +23,16 @@
     <circle cx="220" cy="250" r="205" fill="#11150E" stroke="#76823F" stroke-width="4"/>
     <circle cx="220" cy="250" r="182" class="t h"/>
     <text class="lab2" x="220" y="150" text-anchor="middle">FC</text>
-    <path d="M220 214 C 196 186, 160 206, 172 236 C 182 260, 220 284, 220 296 C 220 284, 258 260, 268 236 C 280 206, 244 186, 220 214 Z" class="facc"/>
-    <path class="t" style="stroke-width:2.5" d="M88 330 H150 L162 330 L170 312 L180 350 L190 300 L200 342 L208 330 H352"/>
+    <path id="heart" d="M220 214 C 196 186, 160 206, 172 236 C 182 260, 220 284, 220 296 C 220 284, 258 260, 268 236 C 280 206, 244 186, 220 214 Z" class="facc"/>
+    <path id="wEcg" class="t" style="stroke-width:2.5" d="M88 330 H150 L162 330 L170 312 L180 350 L190 300 L200 342 L208 330 H352"/>
     <text class="lab2 w" x="220" y="392" text-anchor="middle">CORAÇÃO</text>
     <!-- o que o relógio não mostra -->
     <line class="t m" x1="440" y1="250" x2="520" y2="250" stroke-dasharray="4 8"/>
-    <rect x="540" y="120" width="396" height="260" fill="none" stroke="rgba(232,233,223,0.3)" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <rect id="mBox" x="540" y="120" width="396" height="260" fill="none" stroke="rgba(232,233,223,0.3)" stroke-width="1.5" stroke-dasharray="8 8"/>
     <text class="lab2" x="572" y="172">MÚSCULO</text>
     <text class="word" x="572" y="240">Quanto O₂</text>
     <text class="word" x="572" y="290">ele usa?</text>
-    <text class="lab2 o" x="572" y="346">SEM LEITURA NO PULSO</text>
+    <text id="semL" class="lab2 o" x="572" y="346">SEM LEITURA NO PULSO</text>
   </svg>
   <p class="quote" id="q"><i></i>A frequência fala do coração.<br>Não conta o que o músculo aproveita.</p>
   <div class="seal" id="seal"><i></i>Qualitativo · interface esquemática</div>
@@ -44,13 +44,32 @@
 <script src="../../slides/engine.js"></script>
 <script src="../../slides/scene.js"></script>
 <script src="../../carrossel-03/slides/c3.js"></script>
+<script src="c4.js"></script>
 <script>
   const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
   C3.layers();
-  // Quadro 0 estático para aprovação visual. Plano de animação no README do episódio.
+  const $ = S.$, D = 6;
+
+  const heart = $("heart"), wEcg = $("wEcg"), wT = wEcg.cloneNode();
+  wT.setAttribute("style", "stroke-width:3.5"); wEcg.parentNode.insertBefore(wT, wEcg.nextSibling);
+
+  // Tudo é função pura de t; repouso (quadro 0) = estado final; nada se move nos últimos 0,8 s.
   function seek(t) {
     C3.mapSeek(t, 6);
     S.footer(t, 1.0, 3.6);
+
+    const k = C4.beats(t, 0.5, 4.5, 0.3);
+    S.g(heart, { sx: 1 + 0.08 * k, sy: 1 + 0.08 * k, ox: 220, oy: 250 });
+    let on = 0;
+    for (let j = 0; j < 4; j++) { const t0 = 0.5 + j; if (t >= t0 && t < t0 + 1.0) { S.tracer(wT, t, t0, 1.0, 60); on = 1; } }
+    if (!on) wT.style.opacity = "0";
+    S.scroll($("mBox"), t, 1.0, 3.5, 16, 6);
+    const sk = E.kick(t, 3.0, 0.7, -8, 0.06);
+    S.g($("semL"), { y: sk.y, sx: sk.sx, sy: sk.sy, ox: 572, oy: 346 });
+    $("semL").style.opacity = f(1 - E.bump(t, 2.2, 0.8) * 0.9, 4);
+    C4.lines(t, 0, -14);
+    S.kick($("q"), t, 3.5, 10, { axis: "x", dur: 0.7, squash: 0 });
+
   }
   C3.boot(seek);
 </script>
