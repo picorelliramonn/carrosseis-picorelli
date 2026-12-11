@@ -198,7 +198,7 @@ function joelho(ex, opt = {}) {
   const lcmF = new THREE.Mesh(new THREE.BoxGeometry(0.5, 7.4, 1.6), lig); lcmF.position.set(-3.6, -1.4 - ex * 0.3, 0.25); lcmF.castShadow = true; g.add(lcmF);
   const lcl = membro(V(3.65, 2.1, -0.5), V(3.15, -2.35 - ex * 0.6, -0.8), 0.34, 0.3, lig); g.add(lcl);
   // Aparelho extensor em camadas, descolando para a frente (+z): lig. patelar, patela, tendão quadricipital.
-  const zL = 3.2 * ex, zP = 5.6 * ex, zQ = 8.0 * ex;
+  const fr = opt.frente ?? 1, zL = 3.2 * ex * fr, zP = 5.6 * ex * fr, zQ = 8.0 * ex * fr;
   const patela = elipsoide(V(0, 2.0 + ex * 0.4, 2.9 + zP), 1.6, 1.95, 0.75, osso); g.add(patela);
   g.add(elipsoide(V(0, 2.0 + ex * 0.4, 2.35 + zP), 1.45, 1.75, 0.35, cart)); // face articular
   const ligP = membro(V(0, 0.3 + ex * 0.2, 2.6 + zL), V(0.2, -3.4 - ex * 0.6, 2.2 + zL), 0.72, 0.6, tend); ligP.scale.set(1, 1, 1); g.add(ligP);
@@ -306,42 +306,65 @@ function pilula(fala, lt, dur) {
   return `<div id="pilula"><span>${blocos[Math.max(0, k)]}</span></div>`;
 }
 
-// B2 — vista explodida: órbita 0°→45°; patela e tendões saem para a frente em camadas; LCA/LCM/LCL em oliva;
-// vetores musculares (glúteos + isquiotibiais, oliva) contra o cisalhamento por dominância de quadríceps (vermelho).
+// B2 — vista explodida (ESQUEMÁTICO): órbita 0°→30°; camadas do aparelho extensor saem para a frente; LCA/LCM/LCL
+// em oliva. O valgo dinâmico aparece como RESULTANTE de vários fatores que entram juntos (revisão científica, ver
+// ROTEIRO.md): controle de quadril e tronco (acima), tornozelo/dorsiflexão (abaixo) e técnica de aterrissagem (carga do
+// solo). Sem vetor de "cisalhamento por quadríceps" e sem atribuir a causa a um músculo só. Nada aqui é medição.
 // ev: tempos locais (s) dos pontos-chave da fala, retemporizados pela narração real.
+function arco(y, r, a0, a1, raio, mat) {   // arco horizontal em volta do eixo y, com ponta no fim (a = ângulo a partir de +z)
+  const g = new THREE.Group();
+  if (Math.abs(a1 - a0) < 0.05) return g;
+  const P = (a) => V(r * Math.sin(a), y, r * Math.cos(a)), pts = [];
+  for (let i = 0; i <= 32; i++) pts.push(P(a0 + ((a1 - a0) * i) / 32));
+  const tubo = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, raio, 14, false), mat);
+  const fim = P(a1), tg = P(a1).sub(P(a1 - Math.sign(a1 - a0) * 0.02)).normalize();
+  const pt = new THREE.Mesh(new THREE.ConeGeometry(raio * 2.8, raio * 7, 24), mat);
+  pt.position.copy(fim).addScaledVector(tg, raio * 2.5); pt.quaternion.setFromUnitVectors(V(0, 1, 0), tg);
+  g.add(tubo, pt);
+  return sombra(g);
+}
 function b2(ctx, lt, ev) {
   const { cena, cam } = ctx;
-  const alvo = V(0, 0.4, 2.0);
+  const alvo = V(0, -1.6, 2.0);
   cena.fog = new THREE.Fog(COR.bg, 400, 900);
   luzes(cena, 9, alvo);
-  const ex = io(pr(lt, ev.explode, 2.6));
-  const az = lerp(0, 45, io(pr(lt, 0, 6.4)));
-  const { g, ancoras } = joelho(ex);
+  const ex = 0.55 * io(pr(lt, ev.explode, 2.2));   // explosão contida: o foco do beat são os fatores
+  const az = lerp(0, 24, io(pr(lt, 0, 7.0)));
+  const { g, ancoras } = joelho(ex, { frente: 0.3 });   // aparelho extensor quase no lugar: não disputa com os fatores
   cena.add(g);
   const itens = [];
   const add = (txt, v, t0, alerta = false, lado) => itens.push({ txt, v, t0, alerta, lado });
-  add("PATELA", ancoras.PATELA, ev.explode + 0.9);
-  add("TENDÃO QUADRICIPITAL", ancoras["TENDÃO QUADRICIPITAL"], ev.explode + 1.0);
-  add("LCA", ancoras.LCA, ev.ligamento); add("LCM", ancoras.LCM, ev.ligamento + 0.12); add("LCL", ancoras.LCL, ev.ligamento + 0.24);
-  // músculo controla: glúteos (estabiliza o fêmur contra a adução/rotação interna) e isquiotibiais (seguram a tíbia para trás)
-  const mk = oc(pr(lt, ev.musculo, 0.7)), ol = M.oliva(0.45);
-  if (mk > 0) {
-    g.add(seta(V(4.6, 7.5, -1.4), V(4.6 + 3.4 * mk, 7.5 + 2.2 * mk, -1.4), 0.24, ol));
-    g.add(seta(V(-1.0, -7.4, -2.4), V(-1.0, -7.4 + 2.6 * mk, -2.4 - 3.8 * mk), 0.24, ol));
-    add("GLÚTEOS", V(4.6 + 3.4 * mk, 7.5 + 2.2 * mk, -1.4), ev.musculo + 0.2);
-    add("ISQUIOTIBIAIS", V(-1.0, -7.4 + 2.6 * mk, -2.4 - 3.8 * mk), ev.musculo + 0.35);
+  add("LCA", ancoras.LCA, ev.ligamento, false, "d"); add("LCM", ancoras.LCM, ev.ligamento + 0.12, false, "e");
+  add("LCL", ancoras.LCL, ev.ligamento + 0.24, false, "d");
+  const ol = M.oliva(0.45), fat = [];
+  // 1) quadril e tronco: controle do fêmur (giro em volta da diáfise, de cima)
+  const kq = io(pr(lt, ev.quadril, 0.8));
+  if (kq > 0) { g.add(arco(8.6, 2.6, 1.3, 1.3 - 2.4 * kq, 0.2, ol)); add("QUADRIL E TRONCO", V(-2.4, 8.6, 1.0), ev.quadril + 0.15, false, "e"); fat.push(V(0, 8.6, 2.6)); }
+  // 2) tornozelo: dorsiflexão / giro da tíbia (de baixo)
+  const kt = io(pr(lt, ev.tornozelo, 0.8));
+  if (kt > 0) { g.add(arco(-8.6, 2.4, 1.3, 1.3 - 2.4 * kt, 0.2, ol)); add("TORNOZELO · DORSIFLEXÃO", V(-2.2, -8.6, 1.0), ev.tornozelo + 0.15, false, "e"); fat.push(V(0, -8.6, 2.4)); }
+  // 3) aterrissagem: carga que sobe do solo (técnica)
+  const ka = oc(pr(lt, ev.aterrissagem, 0.7));
+  if (ka > 0) {
+    g.add(seta(V(0.8, -16.0, 0), V(0.8, -16.0 + 4.4 * ka, 0), 0.22, ol));
+    g.add(tracejada(V(-5, -16.1, 0), V(6, -16.1, 0), COR.ol, 0.8, 0.5, 0.35));
+    add("ATERRISSAGEM · TÉCNICA", V(0.8, -13.8, 0), ev.aterrissagem + 0.15, false, "d"); fat.push(V(0.8, -11.8, 0));
   }
-  const vk = oc(pr(lt, ev.quadriceps, 0.7));
+  // resultante: joelho para dentro (valgo dinâmico), único vetor vermelho
+  const vk = oc(pr(lt, ev.valgo, 0.7));
   if (vk > 0) {
-    const al = M.alerta();
-    g.add(seta(V(-1.2, -6.2, 2.2), V(-1.2, -6.2, 2.2 + 5.5 * vk), 0.24, al));
-    g.add(seta(V(6.6, -0.5, 0.3), V(6.6 - 3.2 * vk, -0.5, 0.3), 0.22, al));
-    add("CISALHAMENTO · QUADRÍCEPS", V(-1.2, -6.2, 2.2 + 5.5 * vk), ev.quadriceps + 0.15, true, "e");
-    add("VALGO", V(6.6 - 3.2 * vk, -0.5, 0.3), ev.quadriceps + 0.3, true);
+    g.add(seta(V(10.5, -0.4, 0.6), V(10.5 - 6.0 * vk, -0.4, 0.6), 0.32, M.alerta()));
+    add("VALGO DINÂMICO", V(10.5 - 3.0 * vk, -0.4, 0.6), ev.valgo + 0.1, true, "d");
   }
-  enquadra(cam, alvo, 158, az, 8, 516, 1010);
-  const r = rotulos(itens.map((it) => ({ ...it, p: proj(cam, it.v) })), lt, 680, 1330);
-  return { svg: r.svg, html: r.html, foco: cam.position.distanceTo(V(0, 0, 3.5)), abertura: 0.00018 };
+  enquadra(cam, alvo, 168, az, 6, 516, 960);
+  const r = rotulos(itens.map((it) => ({ ...it, p: proj(cam, it.v) })), lt, 640, 1330);
+  // "entram juntos": fios tracejados de cada fator até o centro do joelho, quando o valgo aparece
+  let svg = "";
+  if (vk > 0) {
+    const c = proj(cam, V(0, 0.4, 0.8));
+    for (const v of fat) { const p = proj(cam, v); svg += `<line x1="${r1(p[0])}" y1="${r1(p[1])}" x2="${r1(c[0])}" y2="${r1(c[1])}" stroke="#76823F" stroke-width="2.5" stroke-dasharray="8 8" opacity="${r1(vk * 85) / 100}"/>`; }
+  }
+  return { svg: svg + r.svg, html: r.html, foco: cam.position.distanceTo(V(0, 0, 3.5)), abertura: 0.00018 };
 }
 
 window.Joelho3D = {

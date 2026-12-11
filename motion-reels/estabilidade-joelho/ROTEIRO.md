@@ -1,16 +1,33 @@
 # Estabilidade do Joelho — Reels híbrido (vídeo real + overlays em código + 3D)
 1080×1920 · 9:16 · 30 fps · 35 s · narração real do autor (sem voz de IA, sem beat sintético) · -14 LUFS, AAC-LC 48 kHz/192k, H.264 yuv420p.
 
-## Narração v2 (texto exato, 35 s) — revisada pela evidência
+## Narração v3 (texto exato, 35 s) — evidência revisada + só exercícios que existem no acervo
 | Beat | Tempo | Fala |
 |---|---|---|
 | B1 Hook | 0–6 s | Seu joelho entra pra dentro no agachamento ou no salto? Isso tem nome, e a causa raramente é uma só. |
 | B2 Diagnóstico | 6–14 s | É o valgo dinâmico. Controle de quadril e tronco, mobilidade de tornozelo e técnica de aterrissagem entram juntos. Não é só fraqueza. |
-| B3 Como avaliar | 14–21 s | Avalie antes de prescrever: step down e apoio em uma perna, de frente. Olhe joelho, pelve e tronco na descida. |
-| B4 Treino | 21–29 s | No plano, força de posterior entra junto com equilíbrio, salto e aterrissagem: slide leg, flexão na bola e TRX. |
+| B3 Como avaliar | 14–21 s | Avalie antes de prescrever: apoio em uma perna, de frente. Olhe joelho, pelve e tronco no movimento. |
+| B4 Treino | 21–29 s | No plano: terra unilateral, agachamento búlgaro, avanço com carga, junto com salto e aterrissagem. |
 | B5 Fechamento | 29–35 s | Três ajustes: foco externo, descida controlada e carga só com técnica estável. Salva pra aplicar no próximo treino. |
 
+v3 × v2: B3 troca "step down" por "apoio em uma perna" e B4 troca "slide leg, flexão na bola e TRX" pelos exercícios
+do acervo; a dica bônus (single leg deadlift + transverse hop) sai, porque o acervo não tem transverse hop.
 (v1, substituída: atribuía o valgo a "glúteo e posterior fracos, quadríceps dominante" e mandava "priorizar o posterior".)
+
+## Compatibilidade do acervo com o roteiro (pelo catálogo do Media Lab; confirmar na folha de contato)
+| PL | O que o catálogo registra | Papel proposto | Situação |
+|---|---|---|---|
+| 0029 | agachamento na caixa, frontal, vertical, 3,4 s | B1 0–3,2 s | apto com ressalva: o catálogo não registra joelho entrando → sem vetor de valgo sobre o atleta |
+| 0095 | salto horizontal parado, lateral, 6,5 s | B1 3,2–6 s | apto com ressalva: lateral não mostra o plano frontal; só ilustra "no salto" |
+| 0042 | terra unilateral com halter + equilíbrio, frontal, 23,7 s | B3 avaliação | apto com ressalva: é apoio unipodal frontal, não step down (narração ajustada) |
+| 0043 | terra unilateral com miniband, lateral, 23,4 s | B4 1º | apto com ressalva: anotação branca no início → entrar depois dela |
+| 0045 | agachamento búlgaro com bola + arremesso, lateral, 16,6 s | B4 2º | apto com ressalva: objeto no canto → enquadrar fora |
+| 0041 | avanço caminhando com bola, lateral, 19,3 s | B4 3º | apto |
+| 0096 | salto horizontal, lateral, 12,6 s | B4 salto | apto com ressalva: atleta sai do quadro → usar o início |
+| 0044 | stiff unilateral + knee drive com miniband | reserva (B3/B4) | não usado na v3 |
+
+Fora do acervo (não aparecem no Reel): slide leg curl, flexão na bola suíça, TRX, single leg step down, transverse hop,
+drop jump frontal. Para voltar com eles, gravar e catalogar no Media Lab primeiro.
 
 ## Revisão científica (o que mudou e por quê)
 - **Valgo dinâmico é multifatorial e depende da tarefa.** A relação entre força de quadril e valgo é conflitante:
@@ -30,24 +47,27 @@
 - **Foco externo**: efeito pequeno no valgo, mas consistente com aprendizagem motora; mantido como ajuste.
 - Overlays numéricos (ângulos) só se medidos no próprio vídeo; sem câmera frontal adequada, sem número.
 
+**Pendência de governança (Digital Studio, passo 1):** as afirmações acima ainda não têm ficha no Science Lab
+(`08-science-lab/fichas/` não tem fichas de valgo). Pelo protocolo do Studio, ficam bloqueadas para publicação até as
+fichas serem escritas a partir dos textos completos dos estudos. O render final espera por isso.
+
 Fontes: [Alzahrani 2021](https://pubmed.ncbi.nlm.nih.gov/34300118/) · [Dix 2019](https://pubmed.ncbi.nlm.nih.gov/29859898/) ·
 [Sports Med 2016](https://link.springer.com/10.1007/s40279-016-0519-8) · [PeerJ 2021 (quadril × tornozelo)](https://peerj.com/articles/11731) ·
 [Meta-análise de meta-análises 2018](https://pubmed.ncbi.nlm.nih.gov/29737024/) · [Componentes críticos do treino neuromuscular 2016](https://pubmed.ncbi.nlm.nih.gov/27251898/)
 
-## Mídia (Drive privado)
-Candidatos do Media Lab: PL-2026-0029, 0041, 0042, 0043, 0044, 0045, 0095, 0096 — ver `midia.json` e
-`PROXIMO-PASSO-MAC.md`. Conteúdo de cada vídeo ainda **não conferido**: o catálogo com esses IDs não foi encontrado
-pelo conector do Drive nem no Notion, e os arquivos do Media Lab não têm o ID no nome.
+## Mídia (Drive privado, catálogo do Digital Studio)
+Os vídeos são localizados no Mac por `tools/media/midia.py`, que lê o catálogo oficial do Media Lab no clone privado
+do picorelli-digital-studio (nome original + ID do Drive / tamanho / SHA-256, com as regras de autorização do Studio).
+Este repositório é público: aqui ficam só os códigos PL e os critérios (`midia.json`). Ver `PROXIMO-PASSO-MAC.md`.
 
 ## Planos
-| Plano | Tempo | Fundo | Overlay em código |
-|---|---|---|---|
-| hook | 0–6 | clipe-01 (mudo, cores naturais) | eixo neutro oliva × colapso medial vermelho; título com scrim localizado |
-| diag | 6–14 | 3D (joelho3d.js) sobre #0B0D0A | vista explodida, LCA/LCM/LCL, glúteos + isquiotibiais (oliva) × cisalhamento/valgo (vermelho) |
-| aval | 14–21 | clipe-02 | retícula quadril–joelho–tornozelo, nível pélvico e de tronco, checklist |
-| ex1/ex2/ex3 | 21–23 / 23–25 / 25–27 | clipe-03/04/05 | selo 1º/2º/3º + setas de cadeia posterior |
-| bonus | 27–29 | clipe-05 (película uniforme 50%) | tarja DICA BÔNUS |
-| ficha | 29–35 | #0B0D0A | 3 ajustes imediatos + CTA + assinatura |
+| Plano | Tempo | Fundo | Selo | Overlay em código |
+|---|---|---|---|---|
+| hook / hook2 | 0–3,2 / 3,2–6 | clipe-01 (0029) / clipe-02 (0095) | ARQUIVO | linha quadril–joelho–pé "o que observar"; tag salto · aterrissagem |
+| diag | 6–14 | 3D (joelho3d.js) | ESQUEMÁTICO | LCA/LCM/LCL; fatores quadril e tronco, tornozelo, aterrissagem (oliva) → valgo resultante (vermelho) |
+| aval | 14–21 | clipe-03 (0042) | ARQUIVO | retícula quadril–joelho–tornozelo, nível pélvico e de tronco, checklist qualitativo |
+| ex1/ex2/ex3/salto | 21–23 / 23–25 / 25–27 / 27–29 | clipe-04/05/06/07 | ARQUIVO | selo 1º/2º/3º/+ com nome do exercício |
+| ficha | 29–35 | #0B0D0A | QUALITATIVO | 3 ajustes imediatos + CTA + assinatura |
 
 ## Ajustes de fato (v1)
 - Step down unipodal: teste de triagem **confiável**, não "padrão ouro" (sem padrão-ouro clínico estabelecido para valgo dinâmico).

@@ -21,7 +21,9 @@
     ctx.strokeStyle = "rgba(118,130,63,0.55)"; ctx.lineWidth = 2; ctx.setLineDash([14, 12]);
     ctx.strokeRect(74, 252, 884, 1286); ctx.setLineDash([]);
     ctx.fillStyle = "rgba(232,233,223,0.32)"; ctx.font = "600 26px Inter"; ctx.textAlign = "center";
-    ctx.fillText(`${p.fonte.toUpperCase()} · VÍDEO REAL PENDENTE`, 516, 900);
+    ctx.fillText(`${p.pl || p.fonte.toUpperCase()} · VÍDEO REAL PENDENTE`, 516, 770);
+    ctx.fillStyle = "rgba(232,233,223,0.22)"; ctx.font = "600 24px Inter";
+    ctx.fillText(`${(p.rotulo || "").toUpperCase()} · CONFERIR NA FOLHA DE CONTATO (MAC)`, 516, 816);
   }
   async function fundo(t, p) {
     ctx.fillStyle = "#0B0D0A"; ctx.fillRect(0, 0, 1080, 1920);
@@ -60,24 +62,21 @@
   const chk = (txt, sub, k, marcado) => `<div class="chk" style="${surge(k.lt, k.t0)}"><i>${marcado ? '<svg width="44" height="44" viewBox="0 0 44 44"><polyline points="10,23 18,31 34,13" fill="none" stroke="#E8E9DF" stroke-width="5" stroke-linecap="square"/></svg>' : ""}</i><span>${txt}${sub ? `<small>${sub}</small>` : ""}</span></div>`;
 
   // ── beats ───────────────────────────────────────────────────────────────────────────────────
-  // B1 — hook sobre o clipe-01: alinhamento neutro (oliva) × colapso medial (vermelho).
-  function hook(lt) {
-    const A = C.ancoras.hook, q = A.quadril, t = A.tornozelo;
-    const k = io(pr(lt, A.colapso, 0.7));
-    const neutro = [q[0] + (t[0] - q[0]) * ((A.joelho[1] - q[1]) / (t[1] - q[1])), A.joelho[1]];
-    const j = [neutro[0] + (A.joelho[0] - neutro[0]) * k, A.joelho[1]];
-    const kn = oc(pr(lt, 0.3, 0.5)), kv = oc(pr(lt, A.colapso, 0.5));
-    let svg = `<g opacity="${kn.toFixed(3)}">${linha([q[0], q[1] - 90], [t[0], t[1] + 60], OL, 4, 'stroke-dasharray="14 10"')}</g>`;
-    if (kv > 0) {
-      svg += `<g opacity="${kv.toFixed(3)}"><polyline points="${r1(q[0])},${r1(q[1])} ${r1(j[0])},${r1(j[1])} ${r1(t[0])},${r1(t[1])}" fill="none" stroke="${AL}" stroke-width="6" stroke-linejoin="round"/>
-        <circle cx="${r1(j[0])}" cy="${r1(j[1])}" r="13" fill="#0B0D0A" stroke="${AL}" stroke-width="5"/></g>`;
-      svg += seta([neutro[0] + 70, j[1] - 70], [j[0] + 26, j[1] - 10], AL, 6, kv);
+  // B1 — hook: agachamento frontal (linha quadril–joelho–pé a observar, sem vetor de valgo sobre o atleta: o catálogo
+  // não registra joelho entrando no vídeo) e depois o salto lateral. O valgo só aparece no 3D esquemático (B2).
+  function hook(t, p) {
+    const A = C.ancoras.hook, q = A.quadril, j = A.joelho, tz = A.tornozelo;
+    let svg = "", extra = "";
+    if (p.id === "hook") {
+      const kn = oc(pr(t, 0.4, 0.5)), kr = oc(pr(t, 0.9, 0.5));
+      svg += `<g opacity="${kn.toFixed(3)}">${linha([q[0], q[1] - 90], [tz[0], tz[1] + 60], OL, 4, 'stroke-dasharray="14 10"')}</g>`;
+      svg += reticula(q, 16, OL, kn) + reticula(j, 20, OL, kr) + reticula(tz, 16, OL, kn);
+      extra = rot("QUADRIL · JOELHO · PÉ", 956, q[1] - 120, kn, "d") + rot("O QUE OBSERVAR", 956, j[1] - 26, kr, "d");
+    } else {
+      extra = rot("SALTO · ATERRISSAGEM", 956, 1240, oc(pr(t, p.t0 + 0.15, 0.4)), "d");
     }
-    svg += reticula(q, 16, OL, kn) + reticula(t, 16, OL, kn);
     const html = `<div class="bloco" style="top:318px"><div class="scrim"><div class="tit">Seu joelho entra<br>para dentro no<br>agachamento ou<br>no salto?</div>
-        <div class="sub" style="${surge(lt, 3.4)}">A causa raramente é uma só.</div></div></div>
-      ${rot("ALINHAMENTO NEUTRO", q[0] + 40, q[1] - 120, kn)}
-      ${rot("VALGO DINÂMICO", j[0] - 40, j[1] + 52, kv, "d al")}`;
+        <div class="sub" style="${surge(t, 3.4)}">A causa raramente é uma só.</div></div></div>${extra}`;
     return { svg, html };
   }
 
@@ -85,7 +84,7 @@
   function diag(lt) {
     const o = window.Joelho3D.render(lt, C.ev2);
     const html = `<div class="bloco" style="top:318px"><div class="tag">Diagnóstico · vista explodida</div>
-      <div class="tit" style="margin-top:12px">${marca(lt < C.ev2.ligamento ? "Valgo dinâmico =<br>falha de [estabilização]" : "Ligamento segura.<br>[Músculo] controla.")}</div></div>`;
+      <div class="tit" style="margin-top:12px">${marca(lt < C.ev2.valgo ? "Valgo dinâmico:<br>[vários fatores]" : "Não é só<br>[fraqueza]")}</div></div>`;
     return { svg: o.svg, html: o.html + html };
   }
 
@@ -111,30 +110,23 @@
       ${rot("QUADRIL", 956, A.quadril[1] - 26, k1, "d")}
       ${rot("JOELHO", 956, A.joelho[1] - 26, k1, "d")}${rot("TORNOZELO", 956, A.tornozelo[1] - 26, k1, "d")}
       <div class="bloco" style="top:590px;width:520px">
-        ${chk("Single leg step down", "triagem confiável do controle do joelho", { lt, t0: 0.8 }, lt >= 2.2)}
-        ${chk("Joelho, pelve e tronco", "o que observar na descida", { lt, t0: 4.6 }, lt >= 5.6)}</div>`;
+        ${chk("Apoio em uma perna, de frente", "observação qualitativa, sem ângulo medido", { lt, t0: 0.8 }, lt >= 2.2)}
+        ${chk("Joelho, pelve e tronco", "o que observar no movimento", { lt, t0: 4.6 }, lt >= 5.6)}</div>`;
     return { svg, html };
   }
 
-  // B4 — top 3 com selos táticos e setas de ativação posterior (relação I:Q).
+  // B4 — exercícios do acervo (só o que os vídeos mostram, conforme o catálogo; conferir na folha de contato).
   const EX = {
-    1: ["Slide leg", "Alta ativação de posterior"],
-    2: ["Fit ball flexion", "Flexão de joelho na bola"],
-    3: ["TRX elevação pélvica", "Glúteos + isquiotibiais"],
+    1: ["1", "Terra unilateral", "Equilíbrio + cadeia posterior"],
+    2: ["2", "Agachamento búlgaro", "Força unilateral"],
+    3: ["3", "Avanço com carga", "Força unilateral em deslocamento"],
+    4: ["+", "Salto e aterrissagem", "Potência e recepção do salto"],
   };
   function exercicio(lt, p) {
-    const [nome, sub] = EX[p.ex], [a, b] = C.ancoras["ex" + p.ex];
-    const k = oc(pr(lt, 0.25, 0.6));
-    const svg = seta(a, b, OL, 8, k) + seta([a[0], a[1] + 60], [b[0], b[1] + 60], OL, 5, oc(pr(lt, 0.4, 0.6)));
-    const html = `<div class="bloco" style="top:318px"><div class="scrim" style="padding:22px"><div class="selo" style="${surge(lt, 0)}">
-        <span class="n">${p.ex}<sup>º</sup></span><span class="nome">${nome}<small>${sub}</small></span></div></div></div>
-      ${rot("CADEIA POSTERIOR", Math.min(a[0], 560), Math.max(a[1], b[1]) + 90, k)}`;
-    return { svg, html };
-  }
-  function bonus(lt) {
-    const html = `<div class="bloco" style="top:700px"><div class="bonus" style="${surge(lt, 0.05)}">
-      <span class="tit" style="font-size:52px"><span class="tarja">DICA BÔNUS</span></span>
-      <div class="txt">Troque single leg squat puro por <b style="font-weight:600;border-bottom:4px solid #76823F">single leg deadlift + transverse hop</b>.</div></div></div>`;
+    const [n, nome, sub] = EX[p.ex];
+    const html = `<div class="bloco" style="top:318px"><div class="tag" style="margin-bottom:14px;${surge(lt, 0)}">Força unilateral + salto</div>
+      <div class="scrim" style="padding:22px"><div class="selo" style="${surge(lt, 0)}">
+        <span class="n">${n}${n === "+" ? "" : "<sup>º</sup>"}</span><span class="nome">${nome}<small>${sub}</small></span></div></div></div>`;
     return { svg: "", html };
   }
 
@@ -156,8 +148,10 @@
     $("gl").style.display = p.tipo === "3d" ? "block" : "none";
     $("fundo").style.display = p.tipo === "3d" ? "none" : "block";
     $("escuro").style.opacity = String(p.escuro || 0);
-    const o = p.id === "hook" ? hook(lt) : p.id === "diag" ? diag(lt) : p.id === "aval" ? aval(lt)
-      : p.ex ? exercicio(lt, p) : p.id === "bonus" ? bonus(lt) : ficha(lt);
+    const o = p.id.startsWith("hook") ? hook(t, p) : p.id === "diag" ? diag(lt) : p.id === "aval" ? aval(lt)
+      : p.ex ? exercicio(lt, p) : ficha(lt);
+    // selo de natureza da informação, sempre visível (regra do Studio)
+    $("arquivo").textContent = p.tipo === "video" ? "ARQUIVO · VÍDEO REAL" : p.tipo === "3d" ? "ESQUEMÁTICO · ILUSTRAÇÃO, NÃO MEDIÇÃO" : "QUALITATIVO · ORIENTAÇÃO GERAL";
     $("hud").innerHTML = o.svg;
     $("texto").innerHTML = o.html;
     const lg = C.legendas.find((l) => t >= l.t0 && t < l.t1);

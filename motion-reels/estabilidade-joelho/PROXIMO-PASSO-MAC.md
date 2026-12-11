@@ -1,13 +1,21 @@
 # Próximo passo (no Mac, Claude Code local)
-Pré-requisito: configuração única de `tools/media/README.md`.
+Pré-requisitos (uma vez): `tools/media/README.md` — Google Drive para computador logado, `brew install ffmpeg node python`,
+este repositório e o **picorelli-digital-studio** (privado) clonados lado a lado, `npm install` neste.
 
-Cole no Claude Code, dentro do repositório, na branch `claude/funny-hamilton-7d1326`:
+```
+~/workspace/carrosseis-picorelli        (branch claude/funny-hamilton-7d1326)
+~/workspace/picorelli-digital-studio    (branch main, git pull)
+```
 
-> Projeto `motion-reels/estabilidade-joelho/`. Rode `python3 tools/media/midia.py verificar` e `folha` neste projeto.
-> Abra cada folha de contato em `midia/_controle/` e descreva, para PL-2026-0029, 0041–0045, 0095 e 0096, só o que
-> se vê: movimento, vista (frontal/lateral), corpo inteiro ou cortado, duração útil. Compare com os critérios de
-> `midia.json → papeis` e preencha `midia/AVALIACAO.md` (apto / apto com ressalva / inapto, com motivo). Não atribua
-> um papel a um vídeo que não mostra o movimento pedido. Depois pare e me mostre a avaliação.
+Cole no Claude Code, dentro de `carrosseis-picorelli`:
 
-Depois da minha aprovação: `vincular`, extrair quadros, medir as âncoras no vídeo real (cues.js), previews 1–5,
-e só então o render com a narração real (-14 LUFS, AAC-LC 48 kHz/192k, H.264 yuv420p).
+> Projeto `motion-reels/estabilidade-joelho/`. Rode `python3 tools/media/midia.py raiz`, depois `verificar` (com `--sha`)
+> e `folha` neste projeto. Abra cada folha em `midia/_controle/` e descreva, para cada PL de `midia.json`, só o que se vê:
+> movimento, vista, corpo inteiro ou cortado, trecho útil (s). Compare com `papeis` (proposto + critério) e preencha
+> `midia/AVALIACAO.md` (apto / apto com ressalva / inapto, com motivo). Não atribua um papel a um vídeo que não mostra o
+> movimento pedido; não grave IDs do Drive, links ou trechos do catálogo em arquivos versionados. Pare e me mostre.
+
+Depois da aprovação do Ramon: preencher `id` + `aprovado: true` em `midia.json`, `vincular`, extrair os quadros dos planos
+(`.quadros/<plano>/NNNN.jpg`, 30 fps, a partir de `de`), medir as âncoras (cues.js), regenerar os 5 previews com o vídeo
+real e só então o render final com a narração real (-14 LUFS, TP ≤ -1 dBTP, AAC-LC 48 kHz/192k, H.264 yuv420p).
+O MP4 aprovado vai para `PICORELLI MEDIA LAB/12-Conteudos-Finalizados/`.

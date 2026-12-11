@@ -1,17 +1,22 @@
 {
-  "_leia": "Manifesto de mídia (versionado). Só IDs do PICORELLI MEDIA LAB e critérios; os arquivos ficam no Drive. Ver tools/media/README.md.",
-  "catalogo": null,
+  "_leia": "Manifesto de mídia (versionado, repositório PÚBLICO): só códigos PL do Media Lab e critérios. Nada de IDs do Drive, links, caminhos ou descrições do catálogo. A fonte central é o catálogo do Picorelli Digital Studio (privado), lido no clone local por tools/media/midia.py.",
+  "fonte": "picorelli-digital-studio/02-media-lab/catalogo.json",
   "candidatos": ["PL-2026-0029", "PL-2026-0041", "PL-2026-0042", "PL-2026-0043", "PL-2026-0044", "PL-2026-0045", "PL-2026-0095", "PL-2026-0096"],
   "papeis": {
-    "clipe-01": { "beat": "B1 hook", "precisa": "Agachamento ou aterrissagem de salto em vista FRONTAL, quadril, joelhos e pés inteiros no quadro. O eixo de valgo só entra se o joelho realmente for para dentro no vídeo; se não for, o overlay vira 'alinhamento a observar' sem vetor vermelho.", "id": null, "aprovado": false },
-    "clipe-02": { "beat": "B3 avaliação", "precisa": "Step down unipodal (descida de um degrau/caixa em uma perna) e/ou apoio unipodal, vista FRONTAL, pelve e tronco visíveis. Sem esse movimento no acervo, o B3 usa só o 3D.", "id": null, "aprovado": false },
-    "clipe-03": { "beat": "B4 1º", "precisa": "Slide leg curl (ponte com deslizamento dos calcanhares), vista lateral ou 3/4.", "id": null, "aprovado": false },
-    "clipe-04": { "beat": "B4 2º", "precisa": "Flexão de joelhos na bola suíça (stability ball leg curl), vista lateral ou 3/4.", "id": null, "aprovado": false },
-    "clipe-05": { "beat": "B4 3º", "precisa": "Elevação pélvica / flexão de joelhos com os pés no TRX (suspensão), vista lateral ou 3/4.", "id": null, "aprovado": false }
+    "clipe-01": { "beat": "B1 hook 0–3,2 s", "proposto": "PL-2026-0029", "precisa": "Agachamento em vista FRONTAL, quadril, joelhos e pés no quadro. Overlay = linha quadril–joelho–pé 'o que observar'; vetor de valgo NÃO entra sobre o atleta.", "id": null, "aprovado": false },
+    "clipe-02": { "beat": "B1 hook 3,2–6 s", "proposto": "PL-2026-0095", "alternativa": "PL-2026-0096", "precisa": "Salto com aterrissagem no quadro (lateral serve: só ilustra 'no salto', sem análise de plano frontal).", "id": null, "aprovado": false },
+    "clipe-03": { "beat": "B3 avaliação", "proposto": "PL-2026-0042", "alternativa": "PL-2026-0044", "precisa": "Apoio unipodal em vista FRONTAL com pelve e tronco visíveis (o acervo não tem step down).", "id": null, "aprovado": false },
+    "clipe-04": { "beat": "B4 1º", "proposto": "PL-2026-0043", "precisa": "Levantamento terra unilateral, corpo inteiro; entrar depois da anotação branca do início (de: 4,0 s provisório).", "id": null, "aprovado": false },
+    "clipe-05": { "beat": "B4 2º", "proposto": "PL-2026-0045", "precisa": "Agachamento búlgaro; enquadrar/zoom para tirar do quadro o objeto no canto (origem provisória 45% 60%).", "id": null, "aprovado": false },
+    "clipe-06": { "beat": "B4 3º", "proposto": "PL-2026-0041", "precisa": "Avanço com carga, corpo inteiro.", "id": null, "aprovado": false },
+    "clipe-07": { "beat": "B4 salto", "proposto": "PL-2026-0096", "alternativa": "PL-2026-0095", "precisa": "Salto e aterrissagem inteiros antes de o atleta sair do quadro.", "id": null, "aprovado": false }
   },
+  "fora_do_acervo": ["slide leg curl", "flexão de joelhos na bola suíça", "TRX (elevação pélvica / flexão)", "single leg step down", "transverse hop", "drop jump frontal"],
   "regras": [
     "Não inventar movimento, medição ou exercício: o overlay descreve só o que está no quadro.",
     "Ângulos numéricos só se medidos no próprio vídeo (câmera frontal, perpendicular, sem grande-angular); senão, sem número.",
-    "Vídeo mudo, cores naturais (sem P&B); scrim escuro apenas atrás do texto."
+    "Selo visível em cada plano: ARQUIVO (vídeo real), ESQUEMÁTICO (3D), QUALITATIVO (ficha).",
+    "Vídeo mudo, cores naturais (sem P&B); scrim escuro apenas atrás do texto.",
+    "Papel só recebe 'id' e 'aprovado: true' depois da folha de contato conferida e aprovada pelo Ramon."
   ]
 }
