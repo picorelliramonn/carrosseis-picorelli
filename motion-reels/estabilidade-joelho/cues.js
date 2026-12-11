@@ -21,7 +21,7 @@ window.CUES = {
     { id: "ficha", tipo: "ficha", t0: 29.0, t1: 35.0 },
   ],
   // pontos-chave locais (s) do Beat 2, sincronizados com a fala (fatores entram juntos; valgo = resultante)
-  ev2: { explode: 0.2, ligamento: 0.9, quadril: 1.4, tornozelo: 3.6, aterrissagem: 4.9, valgo: 6.1 },
+  ev2: { explode: 0.2, ligamento: 0.9, quadril: 1.4, tornozelo: 3.6, valgo: 6.1 },
   // âncoras provisórias (px); medir nos clipes reais
   ancoras: {
     hook: { quadril: [610, 1010], joelho: [585, 1210], tornozelo: [620, 1420] },
@@ -32,8 +32,8 @@ window.CUES = {
   legendas: [
     { t0: 0.0, t1: 1.6, texto: "Seu joelho entra pra dentro" }, { t0: 1.6, t1: 3.4, texto: "no agachamento ou no salto?" },
     { t0: 3.4, t1: 6.0, texto: "Isso tem nome, e a causa raramente é uma só." },
-    { t0: 6.0, t1: 7.4, texto: "É o valgo dinâmico." }, { t0: 7.4, t1: 9.6, texto: "Controle de quadril e tronco," },
-    { t0: 9.6, t1: 12.2, texto: "mobilidade de tornozelo e técnica de aterrissagem entram juntos." }, { t0: 12.2, t1: 14.0, texto: "Não é só fraqueza." },
+    { t0: 6.0, t1: 7.4, texto: "É o valgo dinâmico." }, { t0: 7.4, t1: 9.6, texto: "Controle de quadril e tronco" },
+    { t0: 9.6, t1: 12.2, texto: "e mobilidade de tornozelo entram juntos." }, { t0: 12.2, t1: 14.0, texto: "Não é só fraqueza." },
     { t0: 14.0, t1: 15.8, texto: "Avalie antes de prescrever:" }, { t0: 15.8, t1: 18.4, texto: "apoio em uma perna, de frente." },
     { t0: 18.4, t1: 21.0, texto: "Olhe joelho, pelve e tronco no movimento." },
     { t0: 21.0, t1: 23.0, texto: "No plano: terra unilateral," }, { t0: 23.0, t1: 25.0, texto: "agachamento búlgaro," },

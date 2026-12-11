@@ -5,7 +5,7 @@
 | Beat | Tempo | Fala |
 |---|---|---|
 | B1 Hook | 0–6 s | Seu joelho entra pra dentro no agachamento ou no salto? Isso tem nome, e a causa raramente é uma só. |
-| B2 Diagnóstico | 6–14 s | É o valgo dinâmico. Controle de quadril e tronco, mobilidade de tornozelo e técnica de aterrissagem entram juntos. Não é só fraqueza. |
+| B2 Diagnóstico | 6–14 s | É o valgo dinâmico. Controle de quadril e tronco e mobilidade de tornozelo entram juntos. Não é só fraqueza. |
 | B3 Como avaliar | 14–21 s | Avalie antes de prescrever: apoio em uma perna, de frente. Olhe joelho, pelve e tronco no movimento. |
 | B4 Treino | 21–29 s | No plano: terra unilateral, agachamento búlgaro, avanço com carga, junto com salto e aterrissagem. |
 | B5 Fechamento | 29–35 s | Três ajustes: foco externo, descida controlada e carga só com técnica estável. Salva pra aplicar no próximo treino. |

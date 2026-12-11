@@ -308,8 +308,8 @@ function pilula(fala, lt, dur) {
 
 // B2 — vista explodida (ESQUEMÁTICO): órbita 0°→30°; camadas do aparelho extensor saem para a frente; LCA/LCM/LCL
 // em oliva. O valgo dinâmico aparece como RESULTANTE de vários fatores que entram juntos (revisão científica, ver
-// ROTEIRO.md): controle de quadril e tronco (acima), tornozelo/dorsiflexão (abaixo) e técnica de aterrissagem (carga do
-// solo). Sem vetor de "cisalhamento por quadríceps" e sem atribuir a causa a um músculo só. Nada aqui é medição.
+// ROTEIRO.md): controle de quadril e tronco (acima), tornozelo/dorsiflexão (abaixo) (a aterrissagem como fator saiu: sem ficha; carga do
+// solo, removido: sem ficha no Science Lab). Sem vetor de "cisalhamento por quadríceps" e sem atribuir a causa a um músculo só. Nada aqui é medição.
 // ev: tempos locais (s) dos pontos-chave da fala, retemporizados pela narração real.
 function arco(y, r, a0, a1, raio, mat) {   // arco horizontal em volta do eixo y, com ponta no fim (a = ângulo a partir de +z)
   const g = new THREE.Group();
@@ -343,13 +343,6 @@ function b2(ctx, lt, ev) {
   // 2) tornozelo: dorsiflexão / giro da tíbia (de baixo)
   const kt = io(pr(lt, ev.tornozelo, 0.8));
   if (kt > 0) { g.add(arco(-8.6, 2.4, 1.3, 1.3 - 2.4 * kt, 0.2, ol)); add("TORNOZELO · DORSIFLEXÃO", V(-2.2, -8.6, 1.0), ev.tornozelo + 0.15, false, "e"); fat.push(V(0, -8.6, 2.4)); }
-  // 3) aterrissagem: carga que sobe do solo (técnica)
-  const ka = oc(pr(lt, ev.aterrissagem, 0.7));
-  if (ka > 0) {
-    g.add(seta(V(0.8, -16.0, 0), V(0.8, -16.0 + 4.4 * ka, 0), 0.22, ol));
-    g.add(tracejada(V(-5, -16.1, 0), V(6, -16.1, 0), COR.ol, 0.8, 0.5, 0.35));
-    add("ATERRISSAGEM · TÉCNICA", V(0.8, -13.8, 0), ev.aterrissagem + 0.15, false, "d"); fat.push(V(0.8, -11.8, 0));
-  }
   // resultante: joelho para dentro (valgo dinâmico), único vetor vermelho
   const vk = oc(pr(lt, ev.valgo, 0.7));
   if (vk > 0) {
