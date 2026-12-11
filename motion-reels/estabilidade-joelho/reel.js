@@ -75,7 +75,7 @@
     }
     svg += reticula(q, 16, OL, kn) + reticula(t, 16, OL, kn);
     const html = `<div class="bloco" style="top:318px"><div class="scrim"><div class="tit">Seu joelho entra<br>para dentro no<br>agachamento ou<br>no salto?</div>
-        <div class="sub" style="${surge(lt, 3.6)}">O problema não é só o joelho.</div></div></div>
+        <div class="sub" style="${surge(lt, 3.4)}">A causa raramente é uma só.</div></div></div>
       ${rot("ALINHAMENTO NEUTRO", q[0] + 40, q[1] - 120, kn)}
       ${rot("VALGO DINÂMICO", j[0] - 40, j[1] + 52, kv, "d al")}`;
     return { svg, html };
@@ -112,7 +112,7 @@
       ${rot("JOELHO", 956, A.joelho[1] - 26, k1, "d")}${rot("TORNOZELO", 956, A.tornozelo[1] - 26, k1, "d")}
       <div class="bloco" style="top:590px;width:520px">
         ${chk("Single leg step down", "triagem confiável do controle do joelho", { lt, t0: 0.8 }, lt >= 2.2)}
-        ${chk("Absorção de impacto", "controle de tronco e quadril na descida", { lt, t0: 4.6 }, lt >= 5.6)}</div>`;
+        ${chk("Joelho, pelve e tronco", "o que observar na descida", { lt, t0: 4.6 }, lt >= 5.6)}</div>`;
     return { svg, html };
   }
 
@@ -128,7 +128,7 @@
     const svg = seta(a, b, OL, 8, k) + seta([a[0], a[1] + 60], [b[0], b[1] + 60], OL, 5, oc(pr(lt, 0.4, 0.6)));
     const html = `<div class="bloco" style="top:318px"><div class="scrim" style="padding:22px"><div class="selo" style="${surge(lt, 0)}">
         <span class="n">${p.ex}<sup>º</sup></span><span class="nome">${nome}<small>${sub}</small></span></div></div></div>
-      ${rot("RELAÇÃO I:Q · CADEIA POSTERIOR", Math.min(a[0], 560), Math.max(a[1], b[1]) + 90, k)}`;
+      ${rot("CADEIA POSTERIOR", Math.min(a[0], 560), Math.max(a[1], b[1]) + 90, k)}`;
     return { svg, html };
   }
   function bonus(lt) {
@@ -143,8 +143,8 @@
     const lin = (n, txt, t0) => `<div class="lin" style="${surge(lt, t0)}"><span class="n">${n}</span><span>${txt}</span></div>`;
     const html = `<div class="bloco" style="top:330px"><div class="tag">Regra de ouro</div>
       <div class="ficha" style="margin-top:22px"><div class="cab">3 ajustes imediatos<br>no treino</div>
-        ${lin(1, "Foco externo com cone/bastão", 0.4)}${lin(2, "Equilíbrio visual e controle excêntrico", 1.3)}
-        ${lin(3, "Equilibrar posterior e quadríceps antes de subir carga", 2.2)}</div>
+        ${lin(1, "Foco externo com cone/bastão", 0.4)}${lin(2, "Equilíbrio e descida controlada", 1.3)}
+        ${lin(3, "Subir carga só com técnica estável", 2.2)}</div>
       <div class="cta" style="margin-top:44px;${surge(lt, 4.2)}"><b>Salve</b> para aplicar no próximo treino →</div></div>`;
     return { svg: "", html };
   }
