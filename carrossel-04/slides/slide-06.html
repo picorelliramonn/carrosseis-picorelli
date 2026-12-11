@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 04 · Slide 06 — Fecho</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="../../carrossel-03/slides/c3.css">
+<link rel="stylesheet" href="c4.css">
+<style>
+  .panel { position: absolute; left: 520px; top: 0; width: 560px; height: 1350px; background: #202D11; }
+  .ramon { position: absolute; left: 470px; top: 383px; width: 700px; height: auto; }
+  .h.f1 { top: 190px; font-size: 92px; line-height: 0.95; }
+  .sub { position: absolute; left: 72px; top: 520px; width: 440px; font: 500 32px/1.36 "InterText", sans-serif; color: var(--fg2); }
+  .sub b { color: var(--fg); font-weight: 600; }
+  .cta { position: absolute; left: 72px; top: 900px; width: 420px; padding: 26px 28px; background: #0B0D0A; border-left: 5px solid var(--acc); font: 700 34px/1.18 "InterDisplay", sans-serif; color: var(--fg); letter-spacing: -0.01em; }
+  .cta small { display: block; margin-top: 12px; font: 600 17px/1 "InterText", sans-serif; letter-spacing: 0.2em; color: var(--acc); text-transform: uppercase; }
+  .footer { z-index: 3; }
+</style>
+</head>
+<body>
+  <i class="panel"></i>
+  <img class="ramon" src="../fotos/ramon-recorte.png" alt="Ramon Picorelli, braços cruzados">
+  <div class="tag"><i></i>Ramon Picorelli</div>
+  <h1 class="h f1"><span class="line">Treine o</span><span class="line">sistema</span><span class="line"><span class="a">inteiro.</span></span></h1>
+  <p class="sub">O coração entrega.<br>O músculo usa.<br><b>O plano cuida dos dois.</b></p>
+  <p class="cta nomap">Manda pra quem só olha a frequência cardíaca.<small>Compartilhe</small></p>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="../../carrossel-03/slides/c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers({ map: 0.7 });
+  // Quadro 0 estático para aprovação visual. Plano de animação no README do episódio.
+  function seek(t) {
+    C3.mapSeek(t, 6);
+    S.footer(t, 1.0, 3.6);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>

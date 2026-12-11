@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 04 · Slide 04 — A conta</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="../../carrossel-03/slides/c3.css">
+<link rel="stylesheet" href="c4.css">
+<style>
+  .h { top: 190px; font-size: 72px; }
+  #fick { left: 72px; top: 400px; }
+  #q { top: 1000px; }
+  #seal { left: 72px; top: 1118px; }
+</style>
+</head>
+<body>
+  <div class="tag"><i></i>A conta que o corpo faz</div>
+  <h1 class="h"><span class="line">Consumo de O₂ =</span><span class="line"><span class="a">entrega × uso.</span></span></h1>
+  <svg id="fick" class="nomap" width="936" height="560" viewBox="0 0 936 560">
+    <!-- eixos -->
+    <line class="t m" x1="90" y1="470" x2="900" y2="470"/>
+    <line class="t m" x1="90" y1="470" x2="90" y2="40"/>
+    <text class="lab2 w" x="900" y="514" text-anchor="end">ENTREGA → CORAÇÃO</text>
+    <text class="lab2" x="900" y="544" text-anchor="end" style="font-size:16px">DÉBITO CARDÍACO</text>
+    <text class="lab2 w" transform="translate(40 470) rotate(-90)">USO → MÚSCULO</text>
+    <text class="lab2" transform="translate(66 470) rotate(-90)" style="font-size:16px">EXTRAÇÃO DE O₂</text>
+    <!-- área = consumo -->
+    <rect x="92" y="190" width="560" height="278" fill="#76823F"/>
+    <text class="word" x="372" y="262" text-anchor="middle" style="fill:#0B0D0A;font-size:44px">CONSUMO</text>
+    <text class="word" x="372" y="310" text-anchor="middle" style="fill:#0B0D0A;font-size:44px">DE O₂</text>
+    <!-- fantasma: o mesmo coração com menos uso -->
+    <rect x="92" y="330" width="560" height="138" fill="none" stroke="#E8E9DF" stroke-width="2" stroke-dasharray="8 8"/>
+    <text class="lab2" x="672" y="350">SE O USO CAI,</text>
+    <text class="lab2" x="672" y="378">A ÁREA CAI</text>
+    <line class="t" x1="652" y1="190" x2="680" y2="190"/><line class="t" x1="652" y1="330" x2="680" y2="330"/>
+    <path class="t o" d="M666 200 V320 M658 310 L666 322 L674 310"/>
+  </svg>
+  <p class="quote" id="q"><i></i>Um lado sozinho não fecha a conta.</p>
+  <div class="seal" id="seal"><i></i>Esquemático · equação de Fick</div>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="../../carrossel-03/slides/c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers();
+  // Quadro 0 estático para aprovação visual. Plano de animação no README do episódio.
+  function seek(t) {
+    C3.mapSeek(t, 6);
+    S.footer(t, 1.0, 3.6);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>

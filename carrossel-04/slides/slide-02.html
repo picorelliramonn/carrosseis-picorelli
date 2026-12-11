@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 04 · Slide 02 — O erro</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="../../carrossel-03/slides/c3.css">
+<link rel="stylesheet" href="c4.css">
+<style>
+  .h { top: 190px; font-size: 80px; }
+  #watch { left: 72px; top: 420px; }
+  #q { top: 990px; font-size: 38px; }
+  #seal { left: 72px; top: 1118px; }
+</style>
+</head>
+<body>
+  <div class="tag"><i></i>O erro</div>
+  <h1 class="h"><span class="line">Medir só</span><span class="line">o <span class="a">coração.</span></span></h1>
+  <svg id="watch" class="nomap" width="936" height="500" viewBox="0 0 936 500">
+    <!-- relógio esportivo esquemático: sem dado de atleta -->
+    <rect x="150" y="0" width="140" height="60" rx="12" class="fsurf"/>
+    <rect x="150" y="440" width="140" height="60" rx="12" class="fsurf"/>
+    <circle cx="220" cy="250" r="205" fill="#11150E" stroke="#76823F" stroke-width="4"/>
+    <circle cx="220" cy="250" r="182" class="t h"/>
+    <text class="lab2" x="220" y="150" text-anchor="middle">FC</text>
+    <path d="M220 214 C 196 186, 160 206, 172 236 C 182 260, 220 284, 220 296 C 220 284, 258 260, 268 236 C 280 206, 244 186, 220 214 Z" class="facc"/>
+    <path class="t" style="stroke-width:2.5" d="M88 330 H150 L162 330 L170 312 L180 350 L190 300 L200 342 L208 330 H352"/>
+    <text class="lab2 w" x="220" y="392" text-anchor="middle">CORAÇÃO</text>
+    <!-- o que o relógio não mostra -->
+    <line class="t m" x1="440" y1="250" x2="520" y2="250" stroke-dasharray="4 8"/>
+    <rect x="540" y="120" width="396" height="260" fill="none" stroke="rgba(232,233,223,0.3)" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <text class="lab2" x="572" y="172">MÚSCULO</text>
+    <text class="word" x="572" y="240">Quanto O₂</text>
+    <text class="word" x="572" y="290">ele usa?</text>
+    <text class="lab2 o" x="572" y="346">SEM LEITURA NO PULSO</text>
+  </svg>
+  <p class="quote" id="q"><i></i>A frequência fala do coração.<br>Não conta o que o músculo aproveita.</p>
+  <div class="seal" id="seal"><i></i>Qualitativo · interface esquemática</div>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="../../carrossel-03/slides/c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers();
+  // Quadro 0 estático para aprovação visual. Plano de animação no README do episódio.
+  function seek(t) {
+    C3.mapSeek(t, 6);
+    S.footer(t, 1.0, 3.6);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>

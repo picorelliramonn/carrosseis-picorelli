@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 04 · Slide 05 — Impacto</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="../../carrossel-03/slides/c3.css">
+<link rel="stylesheet" href="c4.css">
+<style>
+  .h.i1 { top: 176px; font-size: 80px; }
+  .imp { position: absolute; left: 70px; top: 270px; font-size: 128px; line-height: 0.95; color: var(--acc); }
+  #prof { left: 72px; top: 480px; }
+  #q { top: 920px; font-size: 52px; }
+  #seal { left: 72px; top: 1118px; }
+</style>
+</head>
+<body>
+  <div class="tag"><i></i>Quebra de crença</div>
+  <h1 class="h i1"><span class="line">Mesmo VO₂máx.</span></h1>
+  <div class="imp anton">Pace diferente.</div>
+  <svg id="prof" class="nomap" width="936" height="400" viewBox="0 0 936 400">
+    <text class="lab2 w" x="0" y="30">CORREDOR A</text>
+    <text class="lab2" x="0" y="90" style="font-size:16px">TETO · VO₂MÁX</text>
+    <rect x="0" y="104" width="320" height="40" fill="rgba(232,233,223,0.85)"/>
+    <rect x="0" y="104" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
+    <text class="lab2" x="0" y="202" style="font-size:16px">FRAÇÃO SUSTENTÁVEL</text>
+    <rect x="0" y="216" width="220" height="40" fill="rgba(232,233,223,0.28)"/>
+    <rect x="0" y="216" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
+    <text class="lab2" x="0" y="314" style="font-size:16px">ECONOMIA</text>
+    <rect x="0" y="328" width="200" height="40" fill="rgba(232,233,223,0.28)"/>
+    <rect x="0" y="328" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
+    <text class="lab2 w" x="476" y="30">CORREDOR B</text>
+    <text class="lab2" x="476" y="90" style="font-size:16px">TETO · VO₂MÁX</text>
+    <rect x="476" y="104" width="320" height="40" fill="rgba(232,233,223,0.85)"/>
+    <rect x="476" y="104" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
+    <text class="lab2" x="476" y="202" style="font-size:16px">FRAÇÃO SUSTENTÁVEL</text>
+    <rect x="476" y="216" width="320" height="40" fill="#76823F"/>
+    <rect x="476" y="216" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
+    <text class="lab2" x="476" y="314" style="font-size:16px">ECONOMIA</text>
+    <rect x="476" y="328" width="312" height="40" fill="#76823F"/>
+    <rect x="476" y="328" width="400" height="40" fill="none" stroke="rgba(232,233,223,0.18)" stroke-width="1"/>
+    <line class="t h" x1="456" y1="0" x2="456" y2="380"/>
+  </svg>
+  <p class="quote" id="q"><i></i>Teto igual<br>não é pace igual.</p>
+  <div class="seal" id="seal"><i></i>Ilustrativo · perfis de exemplo, sem valores</div>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="../../carrossel-03/slides/c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers();
+  // Quadro 0 estático para aprovação visual. Plano de animação no README do episódio.
+  function seek(t) {
+    C3.mapSeek(t, 6);
+    S.footer(t, 1.0, 3.6);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>

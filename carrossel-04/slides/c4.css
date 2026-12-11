@@ -1,0 +1,15 @@
+/* Carrossel 04 — Episódio 3: sistema cardiovascular. Continua o carrossel 03 (c3.css, Oliva Fosco)
+   e acrescenta só o que este episódio pede: Anton para impacto e peças de interface/diagrama. */
+@font-face { font-family: "Anton"; src: url("fonts/Anton-Regular.ttf") format("truetype"); }
+
+.anton { font-family: "Anton", sans-serif; font-weight: 400; letter-spacing: 0.005em; text-transform: uppercase; }
+
+/* Diagramas: rótulos maiores para leitura no celular */
+.lab2 { font: 600 20px "InterText", sans-serif; letter-spacing: 0.18em; fill: var(--fg2); text-transform: uppercase; }
+.lab2.w { fill: var(--fg); }
+.lab2.o { fill: var(--acc); }
+.word { font: 900 40px "InterDisplay", sans-serif; letter-spacing: -0.01em; fill: var(--fg); }
+.word.o { fill: var(--acc); }
+.fsurf { fill: #202D11; }
+.facc { fill: var(--acc); }
+.ffg { fill: var(--fg); }

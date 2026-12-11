@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 04 · Slide 03 — O caminho do oxigênio</title>
+<link rel="stylesheet" href="../../slides/base.css">
+<link rel="stylesheet" href="../../carrossel-03/slides/c3.css">
+<link rel="stylesheet" href="c4.css">
+<style>
+  .h { top: 190px; font-size: 80px; }
+  #path { left: 72px; top: 440px; }
+  #p1 { top: 1000px; }
+  #seal { left: 72px; top: 1118px; }
+</style>
+</head>
+<body>
+  <div class="tag"><i></i>O sistema</div>
+  <h1 class="h"><span class="line">O oxigênio</span><span class="line">tem <span class="a">três paradas.</span></span></h1>
+  <svg id="path" class="nomap" width="936" height="500" viewBox="0 0 936 500">
+    <!-- trilho do O2 -->
+    <path class="t o" style="stroke-width:3;stroke-dasharray:1 12" d="M140 170 H468 M468 170 H796"/>
+    <g fill="#E8E9DF"><circle cx="230" cy="170" r="6"/><circle cx="304" cy="170" r="6"/><circle cx="560" cy="170" r="6"/><circle cx="632" cy="170" r="6"/><circle cx="704" cy="170" r="6"/></g>
+    <!-- 1 pulmões: dois lobos geométricos -->
+    <g>
+      <circle cx="140" cy="170" r="118" class="fsurf"/>
+      <path class="t" d="M140 96 V150 M140 150 C 120 160, 100 150, 92 130 C 70 150, 66 210, 84 236 C 100 254, 128 240, 132 214 Z M140 150 C 160 160, 180 150, 188 130 C 210 150, 214 210, 196 236 C 180 254, 152 240, 148 214 Z"/>
+    </g>
+    <!-- 2 coração: bomba (formato estilizado, traço fino) -->
+    <g>
+      <circle cx="468" cy="170" r="118" class="fsurf"/>
+      <path class="t" style="stroke-width:2.5" d="M468 140 C 444 104, 388 118, 398 168 C 406 206, 452 232, 468 252 C 484 232, 530 206, 538 168 C 548 118, 492 104, 468 140 Z"/>
+      <path class="t o" d="M440 170 H458 L466 152 L476 192 L484 170 H500"/>
+    </g>
+    <!-- 3 músculo: fibra + capilares + mitocôndrias -->
+    <g>
+      <circle cx="796" cy="170" r="118" class="fsurf"/>
+      <rect x="722" y="128" width="148" height="84" rx="42" class="t"/>
+      <path class="t o" d="M712 112 C 760 100, 820 124, 880 108 M712 230 C 760 242, 820 218, 880 234"/>
+      <g class="t" style="stroke-width:2"><ellipse cx="766" cy="170" rx="18" ry="10"/><ellipse cx="814" cy="160" rx="16" ry="9"/><ellipse cx="826" cy="186" rx="14" ry="8"/></g>
+    </g>
+    <text class="lab2 o" x="140" y="342" text-anchor="middle">1 · CAPTAR</text>
+    <text class="word" x="140" y="392" text-anchor="middle" style="font-size:34px">Pulmão</text>
+    <text class="lab2 o" x="468" y="342" text-anchor="middle">2 · ENTREGAR</text>
+    <text class="word" x="468" y="392" text-anchor="middle" style="font-size:34px">Coração e vasos</text>
+    <text class="lab2 o" x="796" y="342" text-anchor="middle">3 · USAR</text>
+    <text class="word" x="796" y="392" text-anchor="middle" style="font-size:34px">Músculo</text>
+    <text class="lab2" x="796" y="430" text-anchor="middle" style="font-size:17px">CAPILARES · MITOCÔNDRIAS</text>
+  </svg>
+  <p class="p" id="p1">O relógio acompanha a parada 2.<br><b>O pace depende das três.</b></p>
+  <div class="seal" id="seal"><i></i>Esquemático · caminho do oxigênio</div>
+  <div class="footer">
+    <div class="rule"><div class="runner" id="runner"></div></div>
+    <div class="label">PICORELLI ASSESSORIA ESPORTIVA</div>
+  </div>
+
+<script src="../../slides/engine.js"></script>
+<script src="../../slides/scene.js"></script>
+<script src="../../carrossel-03/slides/c3.js"></script>
+<script>
+  const E = Engine, S = Scene, B = E.BEAT, f = S.f, mk = S.mk;
+  C3.layers();
+  // Quadro 0 estático para aprovação visual. Plano de animação no README do episódio.
+  function seek(t) {
+    C3.mapSeek(t, 6);
+    S.footer(t, 1.0, 3.6);
+  }
+  C3.boot(seek);
+</script>
+</body>
+</html>
