@@ -1,0 +1,6 @@
+{
+  "name": "ep01-quadril-core-3d",
+  "private": true,
+  "description": "Cenas 3D do ep01 (Three.js r180 + modelo Écorché CC BY-SA 4.0). Instalar: npm install",
+  "dependencies": { "three": "0.180.0" }
+}

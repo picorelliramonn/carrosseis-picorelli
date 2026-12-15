@@ -1,0 +1,73 @@
+{
+  "_leia": "Mapa de cortes do ep01, provisório. Todo tempo é global (s) e múltiplo de 0,5 (120 BPM). Os tempos finais saem da narração gravada: transcrição com tempo por palavra, cada palavra-gatilho arredondada para a batida mais próxima, movimento começando 2 quadros antes. Os campos 'gatilho' dizem qual palavra da NARRACAO.md ancora cada evento.",
+  "bpm": 120,
+  "batida_s": 0.5,
+  "fps": 30,
+  "formato": [1080, 1920],
+  "duracao_s": 70.0,
+  "virada_de_energia_s": 35.0,
+  "atos": [
+    {
+      "ato": 1, "nome": "Gancho", "inicio": 0.0, "fim": 8.0, "fonte": "cards/cards.html?card=1",
+      "eventos": [
+        { "t": 0.0, "gatilho": "Você começou a correr", "heroi": "quadro 0 completo: corredor real + manchete", "efeito": "zoomPunch (só no fundo)" },
+        { "t": 2.0, "gatilho": "Tênis novo", "heroi": "tags decodificam", "efeito": "telemetryDecode" },
+        { "t": 3.0, "gatilho": "quilometragem subindo", "heroi": "linha da quilometragem se desenha subindo", "efeito": "drawPath" },
+        { "t": 4.5, "gatilho": "Mas me diz", "heroi": "corte: SEU CORPO ESTÁ [PREPARADO?], faixa fecha na batida", "efeito": "clipReveal" }
+      ]
+    },
+    {
+      "ato": 2, "nome": "O estudo", "inicio": 8.0, "fim": 21.0, "fonte": "cards/cards.html?card=2",
+      "eventos": [
+        { "t": 8.0, "gatilho": "Num estudo publicado em 2024", "heroi": "corte seco; tag RUN RCT decodifica", "efeito": "telemetryDecode" },
+        { "t": 10.5, "gatilho": "325", "heroi": "325 pousa (pop)", "efeito": "clipReveal + outBack 1.6" },
+        { "t": 12.5, "gatilho": "24 semanas", "heroi": "matriz acende uma linha por batida e se divide em 3 grupos", "efeito": "drawPath" },
+        { "t": 16.0, "gatilho": "mesmo treino de corrida", "heroi": "pista atravessa os 3 grupos", "efeito": "drawPath" },
+        { "t": 19.0, "gatilho": "antes", "heroi": "faixa oliva fecha em 'antes'", "efeito": "clipReveal" }
+      ]
+    },
+    {
+      "ato": 3, "nome": "O resultado", "inicio": 21.0, "fim": 35.0, "fonte": "cards/cards.html?card=3",
+      "eventos": [
+        { "t": 21.0, "gatilho": "Quem fortaleceu quadril e core", "heroi": "corte seco; linha 1,0 = controle se desenha, IC abre, 0,66 pousa", "efeito": "drawPath" },
+        { "t": 24.5, "gatilho": "lesões por sobrecarga", "heroi": "barra −39% cresce contra o contorno do controle", "efeito": "drawPath + pop no número" },
+        { "t": 27.5, "gatilho": "alongamento estático", "heroi": "barra −52% cresce", "efeito": "drawPath + pop no número" },
+        { "t": 31.0, "gatilho": "de tanto repetir a passada", "heroi": "nota de IC e limite em repouso (≥ 2 s na tela)", "efeito": "nenhum" }
+      ]
+    },
+    {
+      "ato": 4, "nome": "O carro | 3D", "inicio": 35.0, "fim": 47.0, "fonte": "3d/cena.html?ato=4",
+      "tempos3d": { "dur": 12.0, "pneus": 4.5, "suspensao": 6.5, "direcao": 8.5 },
+      "eventos": [
+        { "t": 35.0, "gatilho": "Pensa no seu corpo como um carro", "heroi": "virada de energia: corte para o corpo 3D; câmera orbita −38° → −78° no ato inteiro", "efeito": "câmera inOutSine" },
+        { "t": 39.5, "gatilho": "pneus", "heroi": "pé e tornozelo acendem em oliva + chamada PNEUS", "efeito": "zona outCubic 0,4 s + linha" },
+        { "t": 41.5, "gatilho": "suspensão", "heroi": "quadril acende + chamada SUSPENSÃO", "efeito": "zona outCubic 0,4 s + linha" },
+        { "t": 43.5, "gatilho": "direção", "heroi": "core acende + chamada DIREÇÃO", "efeito": "zona outCubic 0,4 s + linha" },
+        { "t": 44.5, "gatilho": "Não adianta cuidar só dos pneus", "heroi": "legenda palavra a palavra", "efeito": "nenhum" }
+      ]
+    },
+    {
+      "ato": 5, "nome": "A cadeia | 3D", "inicio": 47.0, "fim": 56.0, "fonte": "3d/cena.html?ato=5",
+      "tempos3d": { "dur": 9.0, "pulso0": 3.0 },
+      "eventos": [
+        { "t": 47.0, "gatilho": "sistema integrado", "heroi": "match cut: o quadril do ato 4 cai no mesmo ponto da tela; glúteo médio e core acendem", "efeito": "zona outCubic" },
+        { "t": 50.0, "gatilho": "A força sobe do pé", "heroi": "pulso sobe 1 articulação por batida: pé, tornozelo, joelho, quadril, core", "efeito": "drawPath por segmento" }
+      ]
+    },
+    {
+      "ato": 6, "nome": "Método e fecho", "inicio": 56.0, "fim": 70.0, "fonte": "cards/cards.html?card=6",
+      "eventos": [
+        { "t": 56.0, "gatilho": "correr é só uma parte", "heroi": "corte: CORRIDA como 1 bloco entre 4", "efeito": "clipReveal" },
+        { "t": 59.0, "gatilho": "força, estabilidade e controle", "heroi": "FORÇA, ESTABILIDADE, CONTROLE empilham, 1 por batida", "efeito": "clipReveal" },
+        { "t": 62.0, "gatilho": "Eu não quero só", "heroi": "legenda grande, sem outro movimento", "efeito": "nenhum" },
+        { "t": 65.5, "gatilho": "Performance não se improvisa", "heroi": "corte para o corredor real; manchete; faixa fecha em SE CONSTRÓI", "efeito": "clipReveal" },
+        { "t": 69.0, "gatilho": "(silêncio)", "heroi": "repouso total: últimos 0,8 s parados", "efeito": "nenhum" }
+      ]
+    }
+  ],
+  "som": {
+    "trilha": "própria, grave e sutil, 120 BPM (_base/trilha.py)",
+    "impactos": [0.0, 4.5, 10.5, 24.5, 27.5, 35.0, 39.5, 41.5, 43.5, 50.0, 65.5],
+    "mix": "-14 LUFS integrado, true peak ≤ -1 dBTP, narração do Ramon por cima"
+  }
+}

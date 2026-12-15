@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>ep01 | cenas 3D (atos 4 e 5)</title>
+<!-- Cenas 3D do ep01 (quadril e core), 1080x1920, 30 fps.
+     Uma página, dois atos: cena.html?ato=4 (metáfora do carro no corpo) e ?ato=5 (cadeia cinética).
+     Anatomia: Écorché (CC BY-SA 4.0), derivado de BodyParts3D (DBCLS, CC BY 4.0) e Z-Anatomy (G. Kervyn, CC BY-SA 4.0).
+     Motor: Three.js r180 (npm, ./node_modules). window.seek(t) é a única fonte de tempo (t local do ato, em s):
+     sem relógio, sem aleatório, sem requestAnimationFrame. Servir por HTTP (módulos ES + GLB): ver captura-3d.cjs. -->
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>
+  @font-face { font-family: "Anton"; src: url("../../../../fonts/Anton-Regular-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2212; }
+  @font-face { font-family: "Anton"; src: url("../../../../fonts/Anton-Regular-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+  @font-face { font-family: "InterText"; font-weight: 600; src: url("../../../../fonts/Inter-SemiBold.otf") format("opentype"); }
+  :root {
+    --bg: #0B0D0A; --fg: #E8E9DF; --sec: #A5AA9D; --dim: rgba(232, 233, 223, 0.34);
+    --militar: #202D11; --olive: #76823F;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { position: relative; color: var(--fg); -webkit-font-smoothing: antialiased; font-family: "InterText", sans-serif; }
+  #gl, #ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .ui > * { position: absolute; left: 72px; }
+  .tag { top: 290px; display: flex; align-items: center; gap: 16px; font: 600 24px/1.3 "InterText", sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sec); width: 888px; }
+  .tag i { flex: none; display: block; width: 34px; height: 2px; background: var(--olive); }
+  .manchete { top: 350px; font: 400 128px/0.98 "Anton", sans-serif; text-transform: uppercase; color: var(--fg); letter-spacing: 0.005em; }
+  .manchete .l { display: block; white-space: nowrap; }
+  .manchete .l + .l { margin-top: 0.06em; }
+  .hl { position: relative; display: inline-block; padding: 0 0.16em; }
+  .hl .word { position: relative; z-index: 2; }
+  .hl .band { position: absolute; left: 10px; right: 10px; top: 0.02em; bottom: 0; background: var(--olive); z-index: 1; transform-origin: left center; }
+  .hl .haste { position: absolute; width: 5px; top: -0.08em; bottom: -0.1em; background: var(--olive); z-index: 1; }
+  .hl .haste.l { left: 0; } .hl .haste.r { right: 0; }
+  .leg { top: 1330px; width: 888px; font: 600 42px/1.28 "InterText", sans-serif; display: flex; gap: 22px; }
+  .leg > i { flex: none; width: 4px; background: var(--olive); }
+  .leg .f { color: var(--fg); } .leg .p { color: var(--dim); }
+  .rodape { top: 1480px; }
+  .rodape .rule { width: 420px; height: 1px; background: rgba(165, 170, 157, 0.45); margin-bottom: 16px; }
+  .rodape .label { font: 600 20px/1 "InterText", sans-serif; letter-spacing: 0.22em; color: var(--sec); }
+  .lab { font: 600 23px "InterText", sans-serif; letter-spacing: 0.16em; fill: var(--sec); }
+  .lab.w { fill: var(--fg); }
+  .lab.o { fill: #A9B76B; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<svg id="ov" viewBox="0 0 1080 1920" fill="none"></svg>
+<div class="ui" id="ui"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const ATO = Number(new URLSearchParams(location.search).get('ato') || 4);
+/* Tempos locais do ato (s). Provisórios até a narração gravada: vêm de ../batidas.json (atos 4 e 5) e podem ser sobrescritos por window.TEMPOS3D. */
+const TEMPOS = Object.assign({
+  4: { dur: 12.0, pneus: 4.5, suspensao: 6.5, direcao: 8.5 },
+  5: { dur: 9.0, pulso0: 3.0 },
+}, window.TEMPOS3D || {})[ATO];
+
+const C = { fundo: '#0B0D0A', militar: '#202D11', oliva: '#76823F', osso: '#CFCABB', musculo: '#6A4A3A', fg: '#E8E9DF', sec: '#A5AA9D' };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const deg = (d) => d * Math.PI / 180;
+const outCubic = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const inOutSine = (u) => -(Math.cos(Math.PI * clamp(u)) - 1) / 2;
+const prog = (t, a, d) => clamp((t - a) / d);
+
+/* ── Three.js ── */
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1920, false); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(C.fundo);
+scene.add(new THREE.HemisphereLight(0xE8E9DF, 0x202D11, 1.05));
+const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(1.6, 2.4, 2.6); scene.add(key);
+const rim = new THREE.DirectionalLight(0xE8E9DF, 0.9); rim.position.set(-2.2, 1.6, -2.0); scene.add(rim);
+const fill = new THREE.DirectionalLight(0x76823F, 0.45); fill.position.set(-2, 0.4, 1.6); scene.add(fill);
+
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./model/ecorche.meshopt.glb');
+const model = gltf.scene; scene.add(model);
+const byName = {}; model.traverse((o) => { if (o.isMesh) byName[o.name] = o; });
+const tissue = {}; (await (await fetch('./model/ecorche.structures.json')).json()).forEach((s) => { tissue[s.name.replace(/ /g, '_')] = s; });
+
+/* Materiais: osso marfim, músculo terroso; foco em oliva (cor sólida, sem brilho). Cada zona tem o seu material para acender sozinha. */
+const std = (c, r = 0.62) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, vertexColors: true });
+const M = { osso: std(C.osso, 0.55), musculo: std(C.musculo, 0.7), tendao: std('#D8D2C0', 0.6) };
+/* Material de zona: igual ao músculo em q = 0; em q = 1 vira oliva sólido, mantendo o sombreamento
+   do modelo (luminância da cor de vértice = tinta do tecido + oclusão ambiente). Sem emissivo, sem brilho. */
+const zonaMat = () => {
+  const m = std(C.musculo, 0.66);
+  m.userData.u = { uMix: { value: 0 }, uOliva: { value: new THREE.Color(C.oliva) } };
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, m.userData.u);
+    sh.fragmentShader = 'uniform float uMix; uniform vec3 uOliva;\n' + sh.fragmentShader.replace('#include <color_fragment>',
+      'diffuseColor.rgb = mix(diffuseColor.rgb * vColor.rgb, uOliva * clamp(dot(vColor.rgb, vec3(0.299, 0.587, 0.114)) * 2.3, 0.0, 1.2), uMix);');
+  };
+  m.customProgramCacheKey = () => 'zona';
+  return m;
+};
+const acende = (m, q) => { m.userData.u.uMix.value = q; };
+const ehOsso = (n) => { const s = tissue[n]; return s ? s.tissue === 'bone' || s.tissue === 'cartilage' || s.tissue === 'tooth' : false; };
+Object.values(byName).forEach((m) => {
+  const s = tissue[m.name];
+  m.material = ehOsso(m.name) ? M.osso : (s && s.tissue === 'tendon') ? M.tendao : M.musculo;
+});
+const has = (n) => !!byName[n];
+const pick = (re, lado = null) => Object.keys(byName).filter((n) => re.test(n) && (!lado || n.includes(lado)) && !ehOsso(n));
+const B = (n) => new THREE.Box3().setFromObject(byName[n]);
+const centro = (n) => B(n).getCenter(new THREE.Vector3());
+
+/* Zonas da metáfora (músculos; ossos ficam marfim) */
+const ZONAS = {
+  pneus: pick(/(tibialis|fibularis|gastrocnemius|soleus|calcaneal_tendon|flexor_digitorum|extensor_digitorum|extensor_hallucis|flexor_hallucis|abductor_hallucis|abductor_digiti|interosseous|lumbrical|quadratus_plantae|plantaris)/i).filter((n) => !/hand|pollicis|carpi|indicis/i.test(n)),
+  suspensao: pick(/(gluteus|piriformis|tensor_fasciae|obturator|gemellus|quadratus_femoris|iliacus|psoas)/i),
+  direcao: pick(/(rectus_abdominis|external_oblique|internal_oblique|transversus_abdominis|quadratus_lumborum|multifidus_lumborum|iliocostalis_lumborum|longissimus_thoracis)/i),
+};
+const MZ = {};
+for (const z in ZONAS) { MZ[z] = zonaMat(); ZONAS[z].forEach((n) => { byName[n].material = MZ[z]; }); }
+const corZona = (z, q) => acende(MZ[z], q);
+
+const cam = new THREE.PerspectiveCamera(20, 1080 / 1920, 0.05, 80);
+/* Enquadra: a altura visível (m) ocupa a tela toda; o ponto alvo cai na linha telaY (px). */
+function enquadrar(yaw, elev, alvo, visivelH, telaY) {
+  const R = visivelH / (2 * Math.tan(deg(cam.fov / 2)));
+  cam.position.set(alvo.x + R * Math.sin(yaw) * Math.cos(elev), alvo.y + R * Math.sin(elev), alvo.z + R * Math.cos(yaw) * Math.cos(elev));
+  cam.lookAt(alvo); cam.setViewOffset(1080, 1920, 0, 960 - telaY, 1080, 1920); cam.updateMatrixWorld();
+  /* luzes acompanham a câmera: chave 40° à direita e acima, recorte por trás, preenchimento oliva do outro lado */
+  key.position.set(3 * Math.sin(yaw + 0.7), 2.6, 3 * Math.cos(yaw + 0.7));
+  rim.position.set(2.5 * Math.sin(yaw + Math.PI - 0.5), 1.8, 2.5 * Math.cos(yaw + Math.PI - 0.5));
+  fill.position.set(2.2 * Math.sin(yaw - 1.1), 0.5, 2.2 * Math.cos(yaw - 1.1));
+}
+const proj = (p) => { const v = p.clone().project(cam); return [(v.x * 0.5 + 0.5) * 1080, (-v.y * 0.5 + 0.5) * 1920]; };
+const ov = document.getElementById('ov'), ui = document.getElementById('ui');
+const f1 = (x) => x.toFixed(1);
+
+const HL = (w) => `<span class="hl"><i class="band"></i><i class="haste l"></i><i class="haste r"></i><span class="word">${w}</span></span>`;
+const RODAPE = `<div class="rodape"><div class="rule"></div><div class="label">PICORELLI ASSESSORIA ESPORTIVA</div></div>`;
+
+/* ═════════ ATO 4 | O CARRO DENTRO DO CORPO (corpo inteiro, 3/4) ═════════ */
+function montarAto4() {
+  ui.innerHTML = `<div class="tag"><i></i><span>Imagine seu corpo como um carro</span></div>
+    <h1 class="manchete"><span class="l">Não é só</span><span class="l">o ${HL('pneu.')}</span></h1>
+    <div class="leg"><i></i><div id="leg"></div></div>${RODAPE}`;
+  const alvos = {
+    pneus: centro('Left_soleus').lerp(centro('Left_calcaneus'), 0.55),
+    suspensao: centro('Left_gluteus_medius'),
+    direcao: centro('Left_external_oblique'),
+  };
+  const ROT = [
+    ['pneus', 'PNEUS', 'PÉ E TORNOZELO'],
+    ['suspensao', 'SUSPENSÃO', 'QUADRIL'],
+    ['direcao', 'DIREÇÃO', 'CORE E TRONCO'],
+  ];
+  const LEG = 'Não adianta cuidar só dos pneus.';
+  return (t) => {
+    const T = TEMPOS;
+    /* câmera: arco lento pelo lado esquerdo, de 3/4 anterior (−38°) a quase perfil (−78°),
+       revelando oblíquo, glúteo médio e panturrilha; pousa 1 s antes do fim */
+    const yaw = deg(lerp(-38, -78, inOutSine(t / (T.dur - 1.0))));
+    enquadrar(yaw, deg(4), new THREE.Vector3(0.30 * Math.cos(yaw), 0.89, -0.30 * Math.sin(yaw)), 4.9, 962);
+    /* zonas acendem na batida */
+    const q = { pneus: outCubic(prog(t, T.pneus - 0.07, 0.4)), suspensao: outCubic(prog(t, T.suspensao - 0.07, 0.4)), direcao: outCubic(prog(t, T.direcao - 0.07, 0.4)) };
+    for (const z in q) corZona(z, q[z]);
+    renderer.render(scene, cam);
+    /* chamadas: linha do ponto anatômico até a coluna da direita (x 700–960) */
+    let s = '';
+    ROT.forEach(([z, a, b], i) => {
+      if (q[z] <= 0) return;
+      const p = proj(alvos[z]), y = [1085, 760, 640][i], xL = 700;
+      const k = q[z];
+      const x2 = p[0] + (xL - 14 - p[0]) * k;
+      s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="9" fill="${C.fundo}" stroke="${C.oliva}" stroke-width="4" opacity="${k}"/>`;
+      s += `<path d="M${f1(p[0] + 9)} ${f1(p[1])} L${f1(x2)} ${f1(p[1] + (y - p[1]) * k)}" stroke="${C.fg}" stroke-opacity="0.6" stroke-width="1.6"/>`;
+      s += `<g opacity="${k}"><text class="lab w" x="${xL}" y="${y - 6}">${a}</text><text class="lab o" x="${xL}" y="${y + 24}">${b}</text></g>`;
+    });
+    ov.innerHTML = s;
+    /* legenda: palavra falada em branco (provisório: a última frase do ato, depois da DIREÇÃO) */
+    const w = LEG.split(' '), n = Math.round(w.length * clamp((t - T.direcao - 1.0) / 1.6));
+    document.getElementById('leg').innerHTML = `<span class="f">${w.slice(0, n).join(' ')}</span> <span class="p">${w.slice(n).join(' ')}</span>`;
+  };
+}
+
+/* ═════════ ATO 5 | CADEIA CINÉTICA (passada: apoio médio à direita, vista lateral) ═════════ */
+function montarAto5() {
+  ui.innerHTML = `<div class="tag"><i></i><span>Cadeia cinética | apoio médio</span></div>
+    <h1 class="manchete"><span class="l">Um sistema</span><span class="l">${HL('integrado.')}</span></h1>
+    <div class="leg"><i></i><div id="leg"></div></div>${RODAPE}`;
+  /* lista branca: só tronco, pelve e membros inferiores (sem braços, cabeça e pescoço) */
+  const pe = /(of_(right|left)_foot|(right|left)_(big|second|third|fourth|little)_toe|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal|hallucis|sesamoid)/i;
+  const tronco = /(vertebra|disk|rib|sternum|sacrum|coccyx|abdominis|oblique|quadratus_lumborum|multifidus|iliocostalis|longissimus|spinalis|rotatores|intercostal|serratus_posterior|thoracolumbar|interspinal|intertransvers|levatores_costarum|subcostal|diaphragm)/i;
+  const pelve = /(hip_bone|gluteus|piriformis|obturator|gemellus|quadratus_femoris|iliacus|psoas|tensor_fasciae|pectineus|adductor_(longus|brevis|magnus|minimus)|gracilis)/i;
+  const coxa = /(femur|patella|rectus_femoris|vastus|biceps_femoris|semitendinosus|semimembranosus|sartorius|iliotibial|articularis_genus|popliteus)/i;
+  const perna = /(tibia|fibula|tibialis|fibularis|gastrocnemius|soleus|plantaris|calcaneal_tendon|flexor_digitorum_longus|flexor_hallucis_longus|extensor_digitorum_longus|extensor_hallucis_longus)/i;
+  /* tudo o que sobra abaixo do joelho e não é perna (pé: ossos e músculos curtos) */
+  const lado = (n) => /(^|_)right|right_/i.test(n) ? 'R' : /(^|_)left|left_/i.test(n) ? 'L' : 'M';
+  const visiveis = [];
+  const naCadeia = (n) => !/(hand|carp|pollicis|index_finger|middle_finger|ring_finger|little_finger|thumb|cervic|capitis|atlas|axis)/i.test(n) &&
+    (tronco.test(n) || pelve.test(n) || coxa.test(n) || perna.test(n) || pe.test(n));
+  Object.values(byName).forEach((m) => { m.visible = naCadeia(m.name); if (m.visible) visiveis.push(m); });
+
+  const fe = (L) => B(`${L}_femur`), ti = (L) => B(`${L}_tibia`);
+  const piv = {};
+  for (const L of ['Right', 'Left']) {
+    const f = fe(L), tb = ti(L);
+    piv[L] = {
+      hip: new THREE.Vector3((f.min.x + f.max.x) / 2, f.max.y - 0.015, (f.min.z + f.max.z) / 2),
+      knee: new THREE.Vector3((f.min.x + f.max.x) / 2, (f.min.y + tb.max.y) / 2, (f.min.z + f.max.z) / 2),
+      ankle: centro(`${L}_talus`),
+    };
+  }
+  const sac = B('Sacrum'), l5 = B('Fifth_lumbar_vertebra');
+  const PIVO = new THREE.Vector3((sac.min.x + sac.max.x) / 2, (sac.max.y + l5.min.y) / 2, (sac.min.z + sac.max.z) / 2);
+  const T8 = centro('Eighth_thoracic_vertebra');
+
+  /* cadeia aninhada (cinemática direta): pelve → tronco / coxa → perna → pé, nos dois lados */
+  const gP = new THREE.Group(); scene.add(gP);
+  const gT = new THREE.Group(); gT.position.copy(PIVO); gP.add(gT);
+  const G = {};
+  for (const L of ['Right', 'Left']) {
+    const p = piv[L];
+    const th = new THREE.Group(); th.position.copy(p.hip); gP.add(th);
+    const sh = new THREE.Group(); sh.position.copy(p.knee).sub(p.hip); th.add(sh);
+    const ft = new THREE.Group(); ft.position.copy(p.ankle).sub(p.knee); sh.add(ft);
+    G[L] = { th, sh, ft };
+  }
+  const ladoDe = (n) => n.includes('right') || n.startsWith('Right') || n.includes('_right_') ? 'Right' : (n.includes('left') || n.startsWith('Left') || n.includes('_left_') ? 'Left' : null);
+  visiveis.forEach((m) => {
+    const n = m.name, L = ladoDe(n), c = centro(n);
+    if (tronco.test(n) && !/sacrum|coccyx/i.test(n)) gT.attach(m);
+    else if (pelve.test(n) || /sacrum|coccyx/i.test(n) || !L) gP.attach(m);
+    else if (coxa.test(n)) G[L].th.attach(m);
+    else if (perna.test(n)) G[L].sh.attach(m);
+    else if (c.y < piv[L].ankle.y + 0.06) G[L].ft.attach(m);
+    else if (c.y < piv[L].knee.y) G[L].sh.attach(m);
+    else if (c.y < piv[L].hip.y) G[L].th.attach(m);
+    else gP.attach(m);
+  });
+  const T8_LOCAL = T8.clone().sub(PIVO);
+  /* destaque permanente: glúteo médio do lado de apoio (suspensão) e core (direção) em oliva */
+  const mGlu = zonaMat(), mCore = zonaMat();
+  ['Right_gluteus_medius', 'Right_gluteus_minimus'].forEach((n) => { if (has(n)) byName[n].material = mGlu; });
+  ZONAS.direcao.forEach((n) => { byName[n].material = mCore; });
+  ZONAS.pneus.forEach((n) => { byName[n].material = M.musculo; });
+  ZONAS.suspensao.forEach((n) => { if (!/Right_gluteus_(medius|minimus)/.test(n)) byName[n].material = M.musculo; });
+
+  /* pose ilustrativa de apoio médio (valores típicos, 3D-05): direita apoio, esquerda em balanço */
+  const POSE = { Right: { q: 0, j: 15, t: 10 }, Left: { q: 22, j: 62, t: 0 }, tronco: 6, quadril_y: 0.93 };
+  gP.position.y = POSE.quadril_y - piv.Right.hip.y;
+  for (const L of ['Right', 'Left']) { G[L].th.rotation.x = -deg(POSE[L].q); G[L].sh.rotation.x = deg(POSE[L].j); G[L].ft.rotation.x = -deg(POSE[L].t); }
+  gT.rotation.x = deg(POSE.tronco);
+  scene.updateMatrixWorld(true);
+  /* assenta o pé de apoio no solo (y = 0) */
+  const caixaPe = new THREE.Box3(); G.Right.ft.children.forEach((o) => caixaPe.expandByObject(o));
+  gP.position.y -= caixaPe.min.y; scene.updateMatrixWorld(true);
+  const W = (g) => g.getWorldPosition(new THREE.Vector3());
+  const toe = G.Right.ft.localToWorld(centro('Distal_phalanx_of_right_big_toe').clone().sub(piv.Right.ankle));
+  const NOS = [
+    ['PÉ NO SOLO', new THREE.Vector3(W(G.Right.ft).x, 0, (W(G.Right.ft).z + toe.z) / 2), C.fg],
+    ['TORNOZELO', W(G.Right.ft), C.oliva],
+    ['JOELHO', W(G.Right.sh), C.oliva],
+    ['QUADRIL', W(G.Right.th), C.oliva],
+    ['CORE', gT.localToWorld(T8_LOCAL.clone()), C.oliva],
+  ];
+  const LEG = 'Seu corpo funciona como um sistema integrado.';
+  const gluC = centro('Right_gluteus_medius');
+  return (t) => {
+    const T = TEMPOS;
+    /* câmera: lateral direita levemente anterior; deriva lenta que pousa 1 s antes do fim */
+    const u = inOutSine(t / (T.dur - 1.0));
+    const yaw = deg(lerp(64, 56, u));
+    enquadrar(yaw, deg(4), new THREE.Vector3(0.30 * Math.cos(yaw), 0.74, -0.30 * Math.sin(yaw)), 4.3, 950);
+    const qG = outCubic(prog(t, 0.4, 0.4)); acende(mGlu, qG); acende(mCore, qG);
+    renderer.render(scene, cam);
+    /* pulso: sobe uma articulação por batida (0,5 s), do solo ao tronco */
+    const P = NOS.map(([, p]) => proj(p));
+    const k = (t - T.pulso0) / 0.5;                     // nº de batidas desde o início do pulso
+    let s = `<path d="M${f1(P[0][0] - 170)} ${f1(P[0][1])} H${f1(P[0][0] + 230)}" stroke="${C.sec}" stroke-width="3" stroke-dasharray="12 12"/>`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const q = clamp(k - i);                            // segmento i acende entre a batida i e i+1
+      if (q <= 0) { s += `<path d="M${f1(P[i][0])} ${f1(P[i][1])} L${f1(P[i + 1][0])} ${f1(P[i + 1][1])}" stroke="${C.fg}" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>`; continue; }
+      const e = outCubic(q), x = lerp(P[i][0], P[i + 1][0], e), y = lerp(P[i][1], P[i + 1][1], e);
+      s += `<path d="M${f1(P[i][0])} ${f1(P[i][1])} L${f1(P[i + 1][0])} ${f1(P[i + 1][1])}" stroke="${C.fg}" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+      s += `<path d="M${f1(P[i][0])} ${f1(P[i][1])} L${f1(x)} ${f1(y)}" stroke="${C.oliva}" stroke-width="7" stroke-linecap="round"/>`;
+    }
+    /* nós e rótulos na coluna da direita */
+    const ys = [1250, 1150, 1030, 880, 690];
+    NOS.forEach(([nome], i) => {
+      const on = clamp(k - i + 1), p = P[i], y = ys[i], xL = 724;
+      s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${i === 0 ? 9 : 12}" fill="${C.fundo}" stroke="${on > 0 ? C.oliva : C.sec}" stroke-width="5"/>`;
+      s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="4" fill="${on > 0 ? C.oliva : C.sec}"/>`;
+      s += `<path d="M${f1(p[0] + 16)} ${f1(p[1])} L${xL - 16} ${y - 8}" stroke="${C.fg}" stroke-opacity="${0.25 + 0.35 * on}" stroke-width="1.5"/>`;
+      s += `<text class="lab ${on > 0 ? 'w' : ''}" x="${xL}" y="${y}">${nome}</text>`;
+    });
+    const g = proj(gluC);
+    s += `<path d="M${f1(g[0] + 12)} ${f1(g[1])} L708 ${f1(ys[3] + 36)}" stroke="${C.oliva}" stroke-width="1.6" opacity="${qG}"/><text class="lab o" x="724" y="${f1(ys[3] + 44)}" opacity="${qG}">GLÚTEO MÉDIO</text>`;
+    ov.innerHTML = s;
+    const w = LEG.split(' '), n = Math.round(w.length * clamp((t - 0.3) / 3.2));
+    document.getElementById('leg').innerHTML = `<span class="f">${w.slice(0, n).join(' ')}</span> <span class="p">${w.slice(n).join(' ')}</span>`;
+  };
+}
+
+const draw = ATO === 5 ? montarAto5() : montarAto4();
+await Promise.all(['400 100px Anton', '600 30px InterText'].map((f) => document.fonts.load(f)));
+await document.fonts.ready;
+window.seek = (t) => { draw(clamp(t, 0, TEMPOS.dur)); };
+window.DURACAO = TEMPOS.dur;
+window.seek(0);
+window.ready = true;
+</script>
+</body>
+</html>
