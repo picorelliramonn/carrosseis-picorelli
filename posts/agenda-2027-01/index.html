@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Agenda Janeiro 2027 · Picorelli Assessoria</title>
+<style>
+  @font-face { font-family: "Anton"; src: url("fonts/Anton-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url("../../fonts/Inter-Medium.otf"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url("../../fonts/Inter-SemiBold.otf"); }
+  @font-face { font-family: "Inter"; font-weight: 800; src: url("../../fonts/InterDisplay-Bold.otf"); }
+  @font-face { font-family: "Inter"; font-weight: 900; src: url("../../fonts/InterDisplay-Black.otf"); }
+  :root {
+    --oliva: #1d2611; --oliva-fundo: #0e1308; --papel: #ece9dc; --tinta: #141710;
+    --lima: #b8c474; --marcador: #5d6e29; --claro: #f2f3ec; --apagado: rgba(242,243,236,0.5);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--oliva-fundo); }
+  .poster { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: var(--claro);
+    font-family: "Inter", sans-serif; font-variant-numeric: tabular-nums;
+    background: radial-gradient(ellipse 80% 60% at 50% 34%, #2b3818 0%, var(--oliva) 55%, var(--oliva-fundo) 100%); }
+  .grao { position: absolute; inset: 0; opacity: 0.07; mix-blend-mode: screen; }
+
+  /* topo */
+  .marca { position: absolute; left: 72px; right: 72px; top: 72px; display: flex; align-items: center; gap: 26px; }
+  .marca::before, .marca::after { content: ""; flex: 1; height: 2px; background: rgba(242,243,236,0.32); }
+  .marca span { font-weight: 800; font-size: 22px; letter-spacing: 0.3em; }
+
+  /* folha destacada */
+  .folha { position: absolute; left: 100px; width: 880px; top: 150px; padding: 58px 50px 34px;
+    background: var(--papel); color: var(--tinta); transform: rotate(-1.6deg);
+    box-shadow: 0 34px 60px rgba(0,0,0,0.55), 0 4px 10px rgba(0,0,0,0.35);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 98.6%, 95% 100%, 88% 98.6%, 80% 99.8%, 71% 98.4%, 62% 100%, 53% 98.6%,
+      44% 99.9%, 35% 98.5%, 26% 100%, 17% 98.6%, 8% 99.8%, 2% 98.7%, 0% 99.4%); }
+  .folha .papel { position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: multiply; pointer-events: none; }
+  .furos { position: absolute; left: 40px; right: 40px; top: 18px; display: flex; justify-content: space-between; }
+  .furos i { width: 16px; height: 16px; border-radius: 50%; background: var(--oliva-fundo); box-shadow: inset 0 2px 3px rgba(0,0,0,0.6); }
+  .cab { position: relative; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 26px; }
+  .mes { font-family: "Anton"; font-size: 92px; line-height: 0.9; letter-spacing: 0.01em; }
+  .ano { font-weight: 900; font-size: 40px; letter-spacing: 0.04em; }
+  .semana, .dias { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+  .semana { font-weight: 800; font-size: 20px; letter-spacing: 0.1em; color: #4a4e42; padding-bottom: 16px; border-bottom: 2px solid rgba(20,23,16,0.16); margin-bottom: 8px; }
+  .semana .sab { color: var(--marcador); }
+  .dia { position: relative; height: 60px; display: grid; place-items: center; font-weight: 800; font-size: 30px; }
+  .dia.sab { color: #2f3a15; }
+  .dia svg { position: absolute; left: 50%; top: 50%; width: 92px; height: 70px; transform: translate(-50%, -50%) rotate(-7deg); overflow: visible; }
+
+  /* agenda */
+  .agenda { position: absolute; left: 72px; right: 72px; top: 806px; }
+  .titulo { font-family: "Anton"; font-size: 66px; line-height: 1; letter-spacing: 0.015em; color: var(--lima); text-transform: uppercase; margin-bottom: 18px; }
+  .item { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 22px; padding: 11px 0; border-top: 2px solid rgba(242,243,236,0.13); }
+  .data { display: flex; align-items: baseline; gap: 10px; }
+  .data b { font-family: "Anton"; font-weight: 400; font-size: 46px; line-height: 1; color: var(--lima); }
+  .data small { font-weight: 800; font-size: 16px; letter-spacing: 0.14em; color: var(--apagado); }
+  .evento { font-weight: 800; font-size: 32px; letter-spacing: 0.005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .evento.vazio { color: var(--apagado); font-weight: 500; font-style: italic; }
+</style>
+</head>
+<body>
+<article class="poster">
+  <svg class="grao" width="1080" height="1350"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1350" filter="url(#g)"/></svg>
+  <header class="marca"><span>PICORELLI ASSESSORIA</span></header>
+
+  <section class="folha" aria-label="Calendário de janeiro de 2027">
+    <svg class="papel" width="100%" height="100%"><filter id="p"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.43  0 0 0 0 0.36  0 0 0 0.35 0"/></filter><rect width="100%" height="100%" filter="url(#p)"/></svg>
+    <div class="furos" id="furos"></div>
+    <div class="cab"><h1 class="mes">JANEIRO</h1><span class="ano">2027</span></div>
+    <div class="semana"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span class="sab">SÁB</span></div>
+    <div class="dias" id="dias"></div>
+  </section>
+
+  <section class="agenda" aria-label="Agenda de janeiro">
+    <h2 class="titulo">Agenda de sábado</h2>
+    <div id="lista"></div>
+  </section>
+</article>
+<script>
+  // ── EVENTOS DOS SÁBADOS (janeiro/2027: 2, 9, 16, 23, 30). Título vazio = "Evento a confirmar". ──
+  const SAB_EVENTS = [
+    { day: 2,  title: "" },
+    { day: 9,  title: "" },
+    { day: 16, title: "" },
+    { day: 23, title: "" },
+    { day: 30, title: "" },
+  ];
+  // 1º de janeiro de 2027 é sexta-feira (DOM = 0 … SÁB = 6)
+  const INICIO = 5, TOTAL = 31;
+  const sabados = new Set(SAB_EVENTS.map((e) => e.day));
+  // círculo de marcador feito à mão: duas voltas levemente desencontradas
+  const circulo = (d) => `<svg viewBox="0 0 92 70"><path d="M78 20 C 70 6, 26 4, 12 22 C 2 36, 16 60, 46 62 C 74 64, 90 48, 84 30 C 80 20, 66 12, 50 11" fill="none" stroke="#5d6e29" stroke-width="3.6" stroke-linecap="round" transform="rotate(${(d % 3) * 3 - 3} 46 35)"/></svg>`;
+  let h = "";
+  for (let i = 0; i < INICIO; i++) h += '<div class="dia"></div>';
+  for (let d = 1; d <= TOTAL; d++) {
+    const s = sabados.has(d);
+    h += `<div class="dia${s ? " sab" : ""}">${s ? circulo(d) : ""}<span style="position:relative">${d}</span></div>`;
+  }
+  document.getElementById("dias").innerHTML = h;
+  document.getElementById("furos").innerHTML = "<i></i>".repeat(14);
+  document.getElementById("lista").innerHTML = SAB_EVENTS.map((e) => {
+    const t = (e.title || "").trim();
+    return `<div class="item"><span class="data"><b>${String(e.day).padStart(2, "0")}</b><small>JAN</small></span>
+      <span class="evento${t ? "" : " vazio"}">${t || "Evento a confirmar"}</span></div>`;
+  }).join("");
+</script>
+</body>
+</html>
