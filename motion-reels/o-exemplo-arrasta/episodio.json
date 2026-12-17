@@ -1,0 +1,19 @@
+{
+  "nome": "o-exemplo-arrasta",
+  "titulo": "O exemplo arrasta — treino noturno na orla",
+  "duracao": 18.0,
+  "cortes": [0, 3.0, 6.5, 9.0, 14.0],
+  "previews": [1.6, 5.4, 8.2, 12.6, 17.4],
+  "audio": "original",
+  "tratamento": {"saturacao": 1.08, "contraste": 1.07, "brilho": 0.025},
+  "fundos": {
+    "c1": {"clips": [{"video": "midia/bruto.mp4", "de": 0.0, "ate": 3.0, "dur": 3.0}]},
+    "c2": {"clips": [{"video": "midia/bruto.mp4", "de": 3.9, "ate": 6.9, "dur": 3.5, "suave": true}]},
+    "c3": {"clips": [{"video": "midia/bruto.mp4", "de": 13.0, "ate": 14.3, "dur": 1.3},
+                     {"video": "midia/bruto.mp4", "de": 16.6, "ate": 17.8, "dur": 1.2}]},
+    "c4": {"clips": [{"video": "midia/bruto.mp4", "de": 25.4, "ate": 30.0, "dur": 5.0, "suave": true}]},
+    "c5": {"clips": [{"video": "midia/bruto.mp4", "de": 31.0, "ate": 32.2, "dur": 1.8, "suave": true},
+                     {"video": "midia/bruto.mp4", "de": 32.195, "ate": 32.215, "dur": 2.2}]}
+  },
+  "pos": {"grao": 4, "vinheta": true}
+}

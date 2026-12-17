@@ -53,15 +53,44 @@ def lufs(arquivo, filtro=None):
 
 
 # ── Áudio ───────────────────────────────────────────────────────────────────
-def gerar_audio(ep, modo, destino, tmp, limite=0.70):
-    """Trilha (ou só impactos) normalizada a -14 LUFS com limitador (≤ -1 dBTP)."""
+def audio_original(ep, pasta, bruto):
+    """"audio": "original" — som ambiente dos próprios clipes, na ordem das cenas (fundos), cortado nos mesmos
+    trechos. Câmera lenta até 4× estica o som (atempo); acima disso (quadro congelado) entra silêncio.
+    Microfades de 15 ms em cada emenda evitam estalos."""
+    partes, filtros = [], []
+    for cfg in (ep.get("fundos") or {}).values():
+        partes += cfg.get("clips") or []
+    entradas = []
+    for i, c in enumerate(partes):
+        dur, fator = c["dur"], c["dur"] / (c["ate"] - c["de"])
+        if fator > 4:
+            filtros.append(f"anullsrc=r={SR}:cl=stereo,atrim=0:{dur:.4f}[a{i}]")
+            continue
+        entradas += ["-i", str(pasta / c["video"])]
+        k = len(entradas) // 2 - 1
+        tempo, cadeia = 1 / fator, []
+        while tempo < 0.5:
+            cadeia.append("atempo=0.5"); tempo /= 0.5
+        cadeia.append(f"atempo={tempo:.5f}")
+        filtros.append(f"[{k}:a]atrim={c['de']}:{c['ate']},asetpts=PTS-STARTPTS,aresample={SR},aformat=channel_layouts=stereo,"
+                       + ",".join(cadeia) + f",apad,atrim=0:{dur:.4f},afade=t=in:d=0.015,afade=t=out:st={dur - 0.015:.4f}:d=0.015[a{i}]")
+    filtros.append("".join(f"[a{i}]" for i in range(len(partes))) + f"concat=n={len(partes)}:v=0:a=1,atrim=0:{ep['duracao']}[s]")
+    run(["ffmpeg", "-v", "error", "-y", *entradas, "-filter_complex", ";".join(filtros), "-map", "[s]", "-c:a", "pcm_s24le", str(bruto)])
+
+
+def gerar_audio(ep, modo, destino, tmp, limite=0.70, pasta=None):
+    """Trilha (ou só impactos) normalizada a -14 LUFS com limitador (≤ -1 dBTP).
+    Com "audio": "original" no episodio.json, usa o som ambiente dos clipes em vez da trilha sintetizada."""
     lim = LIMITADOR.replace("limit=0.70", f"limit={limite:.3f}")
     d = ep["duracao"]
-    x = trilha.gerar(d, ep.get("cortes", []), ep.get("alertas", []), modo=modo, base_dir=BASE, extras=ep.get("impactos_extra", []), batida_de=ep.get("batida_inicio", 0.0))
-    x = (x / max(float(np.abs(x).max()), 1e-9) * 0.5).astype(np.float32)        # sem clip ao gravar o bruto
     bruto = tmp / f"bruto-{modo}.wav"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", str(bruto)],
-                   input=x.tobytes(), check=True)
+    if ep.get("audio") == "original":
+        audio_original(ep, pasta, bruto)
+    else:
+        x = trilha.gerar(d, ep.get("cortes", []), ep.get("alertas", []), modo=modo, base_dir=BASE, extras=ep.get("impactos_extra", []), batida_de=ep.get("batida_inicio", 0.0))
+        x = (x / max(float(np.abs(x).max()), 1e-9) * 0.5).astype(np.float32)        # sem clip ao gravar o bruto
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", str(bruto)],
+                       input=x.tobytes(), check=True)
     ganho = LUFS - lufs(bruto)[0]
     for _ in range(5):
         erro = LUFS - lufs(bruto, f"volume={ganho:.2f}dB,{lim}")[0]
@@ -80,7 +109,7 @@ def mixar_saidas(ep, pasta, video, tmp):
     for modo, saida in saidas:
         wav, limite = tmp / f"audio-{modo}.wav", 0.70
         for _ in range(5):
-            gerar_audio(ep, modo, wav, tmp, limite)
+            gerar_audio(ep, modo, wav, tmp, limite, pasta)
             run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
                  *AUDIO_IOS, "-t", str(d), "-movflags", "+faststart", str(saida)])
             tp = lufs(saida)[1]

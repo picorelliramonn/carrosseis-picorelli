@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O exemplo arrasta</title>
+<style>
+  @font-face { font-family: "Inter Display"; font-weight: 900; src: url("../../fonts/InterDisplay-Black.otf"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url("../../fonts/Inter-SemiBold.otf"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0B0C; }
+  #tela { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #F5F5F5; font-family: "Inter Display", sans-serif; }
+  #fundo { position: absolute; inset: 0; }
+  #fundo img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 50%; }
+  #flash { position: absolute; inset: 0; background: #F5F5F5; opacity: 0; }
+  .bloco { position: absolute; left: 72px; width: 880px; }
+  .linha { display: block; overflow: hidden; padding: 0 0 0.06em; }
+  .linha > span { display: inline-block; }
+  .tit { font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.94;
+    text-shadow: 0 6px 34px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.45); }
+  .g { font-size: 150px; white-space: nowrap; } .m { font-size: 116px; }
+  .kick { font-family: "Inter"; font-weight: 600; font-size: 24px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #F5F5F5; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
+  .kick::before { content: ""; display: inline-block; width: 12px; height: 12px; background: #73874D; margin-right: 16px; vertical-align: 2px; }
+  .tarja { position: relative; display: inline-block; background: #4F5E34; padding: 0.02em 0.14em 0.04em; margin: 0 0.08em; text-shadow: none; }
+  .tarja::before, .tarja::after { content: ""; position: absolute; top: -0.08em; bottom: -0.08em; width: 7px; background: #73874D; }
+  .tarja::before { left: -7px; } .tarja::after { right: -7px; }
+  #assin { position: absolute; left: 72px; top: 1494px; font-family: "Inter"; font-weight: 600; font-size: 22px; letter-spacing: 0.18em;
+    color: #F5F5F5; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
+  #assin i { display: block; width: 380px; height: 2px; background: rgba(245,245,245,0.75); margin-bottom: 14px; transform-origin: left center; }
+</style>
+</head>
+<body>
+<div id="tela">
+  <div id="fundo"><img alt=""></div>
+  <div id="flash"></div>
+  <div id="texto"></div>
+  <div id="assin"><i></i>PICORELLI ASSESSORIA ESPORTIVA</div>
+</div>
+<script src="../prova-dos-guerreiros/_base/engine.js"></script>
+<script>
+// Função pura do tempo: window.seek(t). Página recarregada a cada quadro pela captura.
+(function () {
+  const E = window.Engine, oc = E.ease.outCubic, io = E.ease.inOutCubic;
+  const pr = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+  const f = (x, n = 3) => Number(x.toFixed(n));
+  const CENAS = [
+    { id: "c1", t0: 0.0, t1: 3.0 }, { id: "c2", t0: 3.0, t1: 6.5 }, { id: "c3", t0: 6.5, t1: 9.0 },
+    { id: "c4", t0: 9.0, t1: 14.0 }, { id: "c5", t0: 14.0, t1: 18.0 },
+  ];
+  const marca = (s) => s.replace(/\[([^\]]+)\]/g, '<span class="tarja">$1</span>');
+  // linha que sobe de dentro de uma máscara (clip reveal), em t0 local
+  const linha = (txt, lt, t0, cls = "") => {
+    const k = oc(pr(lt, t0, 0.38));
+    return `<span class="linha"><span class="${cls}" style="transform:translate(0px,${f((1 - k) * 105, 2)}%);opacity:${f(Math.min(1, k * 1.6))}">${marca(txt)}</span></span>`;
+  };
+  const kick = (txt, lt, t0) => `<div class="kick" style="opacity:${f(oc(pr(lt, t0, 0.4)))}">${txt}</div>`;
+
+  function texto(c, lt) {
+    switch (c.id) {
+      case "c1": return `<div class="bloco" style="top:290px">${kick("Treino noturno · equipe Picorelli", lt, 0.2)}
+          <div class="tit g" style="margin-top:22px">${linha("O exemplo", lt, 0.5)}</div></div>`;
+      case "c2": return `<div class="bloco" style="top:290px"><div class="tit m">${linha("Eles", lt, 0.0)}${linha("sobem.", lt, 0.12)}</div></div>`;
+      case "c3": return `<div class="bloco" style="top:290px"><div class="tit m">${linha("Ele sobe", lt, 0.0)}${linha("também.", lt, 0.12)}</div></div>`;
+      case "c4": return lt < 2.5
+          ? `<div class="bloco" style="top:290px"><div class="tit m">${linha("Eles", lt, 0.0)}${linha("correm.", lt, 0.12)}</div></div>`
+          : `<div class="bloco" style="top:290px"><div class="tit m">${linha("Ele corre", lt, 2.5)}${linha("junto.", lt, 2.62)}</div></div>`;
+      case "c5": return `<div class="bloco" style="top:1196px"><div class="tit g" style="font-size:132px">${linha("O exemplo", lt, 1.85)}${linha("[arrasta.]", lt, 2.1)}</div></div>`;
+    }
+    return "";
+  }
+
+  const img = document.querySelector("#fundo img");
+  function seek(t) {
+    const c = CENAS.find((x) => t >= x.t0 && t < x.t1) || CENAS[CENAS.length - 1];
+    const lt = t - c.t0, total = Math.round((c.t1 - c.t0) * 30);
+    const n = Math.min(Math.floor(lt * 30 + 1e-6) + 1, total);
+    const src = `.frames-video/${c.id}/${String(n).padStart(4, "0")}.jpg`;
+    // corte na batida: leve "punch" de 1,035 → 1 em 0,25 s; no congelamento final, aproximação lenta e para antes do fim
+    let z = 1 + 0.035 * (1 - oc(pr(lt, 0, 0.25)));
+    if (c.id === "c5") z *= 1 + 0.05 * io(pr(lt, 1.8, 1.4));
+    img.style.transform = `scale(${f(z, 5)})`;
+    if (c.id === "c5") img.style.transformOrigin = "70% 44%"; else img.style.transformOrigin = "50% 50%";
+    document.getElementById("flash").style.opacity = String(c.id === "c5" ? f(0.42 * Math.exp(-Math.max(0, lt - 1.8) * 14) * (lt >= 1.8 ? 1 : 0)) : 0);
+    document.getElementById("texto").innerHTML = texto(c, lt);
+    const a = document.getElementById("assin"), ka = c.id === "c5" ? oc(pr(lt, 2.4, 0.5)) : 0;
+    a.style.opacity = String(f(ka));
+    a.querySelector("i").style.transform = `scale(${f(ka)}, 1)`;
+    if (img.getAttribute("src") !== src) { img.setAttribute("src", src); return img.decode().catch(() => {}); }
+    return Promise.resolve();
+  }
+  window.seek = seek;
+  window.ready = document.fonts.ready.then(() => true);
+})();
+</script>
+</body>
+</html>
