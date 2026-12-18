@@ -1,0 +1,5 @@
+midia/
+.frames-video/
+.tmp/
+*.mp4
+preview-*.png

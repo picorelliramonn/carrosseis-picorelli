@@ -1,0 +1,18 @@
+{
+  "nome": "o-exemplo-arrasta-one-take",
+  "titulo": "O exemplo arrasta — plano-sequência (sem cortes, com rampas de velocidade)",
+  "duracao": 21.5,
+  "cortes": [0],
+  "previews": [1.6, 5.8, 9.0, 15.6, 20.9],
+  "audio": "original",
+  "tratamento": {"saturacao": 1.08, "contraste": 1.07, "brilho": 0.025},
+  "fundos": {
+    "c1": {"clips": [
+      {"video": "../o-exemplo-arrasta/midia/bruto.mp4", "de": 0.0, "ate": 7.0, "dur": 7.0},
+      {"video": "../o-exemplo-arrasta/midia/bruto.mp4", "de": 7.0, "ate": 24.5, "dur": 4.5},
+      {"video": "../o-exemplo-arrasta/midia/bruto.mp4", "de": 24.5, "ate": 32.2, "dur": 7.7},
+      {"video": "../o-exemplo-arrasta/midia/bruto.mp4", "de": 32.195, "ate": 32.215, "dur": 2.3}
+    ]}
+  },
+  "pos": {"grao": 4, "vinheta": true}
+}
