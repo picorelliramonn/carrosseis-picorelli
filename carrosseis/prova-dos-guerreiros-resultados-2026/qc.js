@@ -22,6 +22,9 @@ const esperado = {
   "slide-07": porCol(A.classificacao_geral, "posicao").filter((r) => r.posicao <= 3).map((r) => ({ col: r.posicao + "º", equipe: r.equipe, total: String(r.total) })),
   "slide-01": null,
 };
+// Desempate homologado: a ordem da tela deve seguir dados/homologacao-desempate.json.
+const H = JSON.parse(fs.readFileSync(D("dados/homologacao-desempate.json"), "utf8"));
+H.ordem_300.forEach((h) => { const g = A.classificacao_geral.find((r) => r.equipe === h.equipe); if (!g || g.posicao !== h.posicao || g.total !== h.total) throw new Error("homologação diverge do JSON auditado: " + h.equipe); });
 const capa = { campea: A.classificacao_geral.find((r) => r.posicao === 1).equipe, campea_total: String(A.classificacao_geral.find((r) => r.posicao === 1).total) };
 
 // ---------- (b) conferência cruzada: reapuração das fórmulas da mesa a partir do placar bruto ----------

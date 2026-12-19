@@ -3,10 +3,12 @@ no formato dos slides: resultados.json + resultados.js. Não recalcula nada: só
 import json, pathlib
 D = pathlib.Path(__file__).parent
 A = json.loads((D / "resultados-validados.json").read_text())
+H = json.loads((D / "homologacao-desempate.json").read_text())  # homologação do Ramon, registrada à parte
+assert H["criterio"] == A["desempate_geral"]["criterio"]
 mmss = lambda s: f"{s // 60:02d}:{s % 60:02d}"
 out = {
     "fonte": "dados/resultados-validados.json (auditoria 19/12/2026)",
-    "desempate_geral": A["desempate_geral"],
+    "desempate_geral": dict(A["desempate_geral"], **{k: H[k] for k in ("status", "homologado_por", "data")}),
     "penalidade_p2": A["penalidade_p2"],
     "alpha_p2": A["alpha_p2"],
     "cerco_da_penha": [dict(col=r["colocacao"], equipe=r["equipe"], tempo=r["tempo"], pontos=r["pontos"]) for r in A["prova1"]],

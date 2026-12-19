@@ -9,7 +9,7 @@
 PDG.boot((R) => {
   const rows = R.ranking_geral;
   const tags = {};
-  rows.forEach((r) => { if (rows.some((o) => o !== r && o.total === r.total)) tags[r.equipe] = "Empate"; });
+  rows.forEach((r) => { if (rows.some((o) => o !== r && o.total === r.total)) tags[r.equipe] = "Desempate"; });
   PDG.cabecalho({ eyebrow: "Classificação final / Resultado oficial", selo: "MEDIDO", titulo: "Ranking geral", subTop: 222,
     sub: "Soma dos pontos das quatro provas.<br>Máximo de 400 pontos." });
   PDG.anim.geral(PDG.tabela({ top: 318, rowH: 56, rowHPod: 80, podio: 3, rows, tags, cols: [
@@ -22,8 +22,11 @@ PDG.boot((R) => {
     { k: "total", label: "Total", w: 136, cls: "total" } ] }));
   let txt = "P1 Cerco da Penha / P2 Caminho dos Gigantes / P3 Ascensão dos Guerreiros / P4 Rei do Endurance.";
   const emp = rows.filter((r) => tags[r.equipe]);
-  if (emp.length) txt += "<br><b>Empate em " + emp[0].total + " pontos:</b> " + emp.map((r) => PDG.esc(r.equipe)).join(" e ") +
-    ". Critério proposto (" + PDG.esc(R.desempate_geral.criterio) + ") aguarda homologação da organização.";
+  if (emp.length) {
+    const p4 = (e) => R.rei_do_endurance.find((r) => r.equipe === e).col;
+    txt += "<br><b>Desempate homologado (" + PDG.esc(R.desempate_geral.criterio) + "):</b> " +
+      emp.map((r) => PDG.esc(r.equipe) + " fica em " + r.col + "º (" + p4(r.equipe) + "º na Prova 4)").join(" e ") + ", ambas com " + emp[0].total + " pontos.";
+  }
   PDG.nota(1064, txt);
 });
 </script></body></html>

@@ -1,6 +1,12 @@
-# QC final: Carrossel Vivo, Prova dos Guerreiros 2026 (pré-definitivo)
+# QC final: Carrossel Vivo, Prova dos Guerreiros 2026 (versão definitiva)
 
-Status: **pré-definitivo, 7 slides**. A versão definitiva espera só a homologação do desempate geral (Picorelli Team Noite × Ninguém é de Ferro, 300 pontos).
+Status: **versão definitiva, 7 slides, pronta para publicação**. A publicação depende da aprovação final do Ramon e é feita manualmente por ele.
+
+Desempate geral **homologado pelo Ramon em 2026-12-19**: melhor colocação na Prova 4.
+- 5º Picorelli Team Noite, 300 pontos (5º na Prova 4).
+- 6º Ninguém é de Ferro, 300 pontos (6º na Prova 4).
+
+A homologação está registrada em `dados/homologacao-desempate.json`, à parte; o JSON auditado não foi editado. O `qc.js` confere que a homologação bate com a ordem auditada. O empate oficial da Prova 3 continua (X4 Performance e Quarteto Fantástico, 1º com 100 pontos).
 
 Mídia: **AUTORIZADO POR RAMON 2026-12-19**, cobrindo:
 - as fotos do 1º (X4 Performance), do 2º (Quarteto Fantástico) e do 3º (Apex);
@@ -16,7 +22,7 @@ Mesmo autorizadas, as mídias continuam fora do repositório público, porque um
   - Por slide: capa 2, P1 44, P2 66, P3 44, P4 66, Ranking 77, Pódio 9.
 - Conferência cruzada com a reapuração do placar bruto: 0 divergências.
 - Empate da P3 preservado: X4 Performance e Quarteto Fantástico, 07:42, ambos 1º com 100 pontos. A próxima colocação é o 3º.
-- Empate geral em 300 pontos: mantido com tag EMPATE e nota "critério proposto aguarda homologação". Nenhum desempate foi inventado.
+- Empate geral em 300 pontos: tag DESEMPATE nas duas linhas e nota com o critério homologado e a colocação de cada equipe na Prova 4.
 
 ## Vídeo (render.js oficial, sem alteração)
 | Slide | Codec | Resolução | FPS | Quadros | Duração | Loop | Áudio |
@@ -58,8 +64,32 @@ Pódio de cada prova: 3º, 2º e 1º batem em 3,5 / 4,0 / 4,5 s (no Ranking, 3,0
 - Nenhuma imagem gerada por IA. A parte com o troféu composto da foto enviada foi cortada.
 
 ## Pendências para a versão definitiva
-- [ ] Desempate geral homologado pela organização.
+- [x] Desempate geral homologado (Ramon, 2026-12-19): melhor colocação na Prova 4.
 - [x] Autorização da foto da capa e das fotos do pódio (Ramon, 2026-12-19).
 - [x] Destino das fotos do 2º e do 3º lugar e dos vídeos: slide 07, Pódio geral.
 - [x] Slide 07 aprovado pelo Ramon (2026-12-19), incluindo o texto.
 - [ ] Aprovação final e publicação, que fica com o Ramon.
+
+## Auditoria técnica final (render definitivo dos 7 slides)
+| Slide | Vídeo | Áudio | Duração | faststart | Erros de decodificação | Loop no render.js | PSNR quadro 0 × 179 no MP4 | PSNR PNG × quadro 0 |
+|---|---|---|---|---|---|---|---|---|
+| 01 | H.264 High 1080×1350 yuv420p bt709 30 fps | AAC 48 kHz estéreo | 6,000 s | sim | 0 | idêntico | 44,7 dB | 39,9 dB |
+| 02 | idem | idem | 6,000 s | sim | 0 | idêntico | 54,0 dB | 41,0 dB |
+| 03 | idem | idem | 6,000 s | sim | 0 | idêntico | 47,0 dB | 40,4 dB |
+| 04 | idem | idem | 6,000 s | sim | 0 | idêntico | 50,3 dB | 40,5 dB |
+| 05 | idem | idem | 6,000 s | sim | 0 | idêntico | 51,5 dB | 40,9 dB |
+| 06 | idem | idem | 6,000 s | sim | 0 | idêntico | 49,7 dB | 40,4 dB |
+| 07 | idem | idem | 6,000 s | sim | 0 | idêntico | 46,9 dB | 39,3 dB |
+
+Como ler a tabela:
+- O render.js confirma que os últimos 0,8 s são idênticos ao quadro 0 já na captura. A pequena diferença de PSNR no MP4 vem só da compressão H.264 (quadro-chave × quadro P).
+- O PNG é lossless e o MP4 é comprimido, por isso o PSNR entre os dois fica em torno de 40 dB. A imagem é a mesma.
+- Áudio de todos os slides: -14,2 LUFS integrado, true peak -1,0 dBFS.
+
+Outras verificações:
+- Nenhuma API proibida nos slides: setTimeout, setInterval, requestAnimationFrame, Math.random, Date.now, translate3d, will-change, transition, keyframes.
+- O motor oficial (`render.js`, `slides/`, `motion-reels/`) não tem diferença em relação à `main`.
+- O kit Motion FX v1.2 bate com o sha256 do registro (`d5a22087…`).
+- Auditoria visual dos 7 PNG: margens, cantos livres, sem ponto mediano e sem @, assinatura presente, selo MEDIDO nos resultados.
+- A capa não tem o troféu gigante composto do arquivo original, cortado fora. O troféu que a equipe segura é real.
+- Formato compatível com o feed do Instagram: carrossel 4:5 com vídeo H.264 e AAC, até 60 s por item.

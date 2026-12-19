@@ -2,8 +2,10 @@
   "fonte": "dados/resultados-validados.json (auditoria 19/12/2026)",
   "desempate_geral": {
     "criterio": "melhor colocação na Prova 4",
-    "status": "proposto, depende homologação organizador",
-    "aplicacao_300": "Picorelli Team Noite P4 5º à frente Ninguém é de Ferro P4 6º"
+    "status": "homologado",
+    "aplicacao_300": "Picorelli Team Noite P4 5º à frente Ninguém é de Ferro P4 6º",
+    "homologado_por": "Ramon",
+    "data": "2026-12-19"
   },
   "penalidade_p2": "10 segundos por contato indevido do galão com o chão",
   "alpha_p2": "40:00 por extrapolar tempo geral da prova + 50s de 5 contatos indevidos = 40:50",
