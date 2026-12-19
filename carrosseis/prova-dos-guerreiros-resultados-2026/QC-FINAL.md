@@ -61,3 +61,5 @@ Pódio de cada prova: 3º, 2º e 1º batem em 3,5 / 4,0 / 4,5 s (no Ranking, 3,0
 - [ ] Desempate geral homologado pela organização.
 - [x] Autorização da foto da capa e das fotos do pódio (Ramon, 2026-12-19).
 - [x] Destino das fotos do 2º e do 3º lugar e dos vídeos: slide 07, Pódio geral.
+- [x] Slide 07 aprovado pelo Ramon (2026-12-19), incluindo o texto.
+- [ ] Aprovação final e publicação, que fica com o Ramon.
