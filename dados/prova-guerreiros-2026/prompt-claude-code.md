@@ -1,0 +1,2 @@
+# Prompt Claude Code
+Produzir carrossel oficial resultados Prova dos Guerreiros usando somente resultados-validados.json. Identidade Oliva Fosco, assinatura PICORELLI ASSESSORIA ESPORTIVA, nunca TEAM, sem ponto mediano. Fotos reais autorizadas somente; nenhuma foto autorizada localizada no Media Lab nesta auditoria, não usar IA nem avatar. Não publicar sem aprovação Ramon. Destacar pódio X4 390, Quarteto 385, Apex 345, empate P3 07:42 e empate geral 300 sem inventar desempate.
