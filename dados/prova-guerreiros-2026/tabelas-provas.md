@@ -1,6 +1,6 @@
 # Tabelas Prova dos Guerreiros
 
-Desempate geral proposto: melhor colocação Prova 4, depende homologação organizador. Penalidade P2: contato indevido galão chão, 10s. Alpha P2: 40:00 por extrapolar tempo geral + 50s de 5 contatos indevidos = 40:50.
+Desempate geral proposto: melhor colocação Prova 4, depende homologação organizador. Penalidade P2: contato indevido galão chão, 10s por contato (Alpha: 5 contatos, +50s). Ninguém é de Ferro: +300s por conduta inadequada durante a prova (corrigido em 19/12/2026, ver relatorio-conferencia.md). Alpha P2: 40:00 por extrapolar tempo geral + 50s de 5 contatos indevidos = 40:50.
 
 ## Prova 1 Cerco da Penha
 |Pos|Equipe|Tempo|Pontos|
@@ -41,7 +41,7 @@ Desempate geral proposto: melhor colocação Prova 4, depende homologação orga
 |4|Apex|09:48|0|0s|09:48|85|
 |5|Heróis da Resistência|11:38|0|0s|11:38|80|
 |6|Picorelli Team Noite|12:22|0|0s|12:22|70|
-|7|Ninguém é de Ferro|10:57|30|300s|15:57|60|
+|7|Ninguém é de Ferro|10:57|0|300s (conduta)|15:57|60|
 |8|Tropa 4x4|19:15|0|0s|19:15|50|
 |9|Trio 21+1|19:19|0|0s|19:19|40|
 |10|Kbdlo|20:00|0|0s|20:00|30|

@@ -257,11 +257,12 @@
     {
       "equipe": "Ninguém é de Ferro",
       "tempo_bruto": "10:57",
-      "contatos_galao_chao": 30,
+      "contatos_galao_chao": 0,
       "penalidade_segundos": 300,
       "tempo_ajustado": "15:57",
       "colocacao": 7,
-      "pontos": 60
+      "pontos": 60,
+      "motivo_penalidade": "conduta inadequada durante a prova"
     },
     {
       "equipe": "Tropa 4x4",
@@ -297,7 +298,8 @@
       "penalidade_segundos": 50,
       "tempo_ajustado": "40:50",
       "colocacao": 11,
-      "pontos": 20
+      "pontos": 20,
+      "motivo_penalidade": "cinco contatos indevidos do galão com o chão"
     }
   ],
   "prova3": [
@@ -467,6 +469,28 @@
       "tempo_ajustado": "12:51",
       "colocacao": 11,
       "pontos": 20
+    }
+  ],
+  "penalidades_p2": [
+    {
+      "equipe": "Ninguém é de Ferro",
+      "penalidade_segundos": 300,
+      "motivo": "conduta inadequada durante a prova"
+    },
+    {
+      "equipe": "Alpha",
+      "penalidade_segundos": 50,
+      "motivo": "cinco contatos indevidos do galão com o chão"
+    }
+  ],
+  "historico_correcoes": [
+    {
+      "data": "2026-12-19",
+      "autor": "Ramon",
+      "campo": "prova2 Ninguém é de Ferro: justificativa da penalidade de 300 s",
+      "antes": "30 contatos indevidos do galão com o chão (contatos_galao_chao 30)",
+      "depois": "conduta inadequada durante a prova (contatos_galao_chao 0, motivo_penalidade)",
+      "inalterado": "tempo bruto 10:57, penalidade 300 s, tempo ajustado 15:57, 7º lugar, 60 pontos e classificação geral"
     }
   ]
 }
