@@ -373,7 +373,6 @@
   "prova4": [
     {
       "equipe": "X4 Performance",
-      "corredor": "Júnior",
       "tempo_corrida": "10:00",
       "burpees_validos": 193,
       "tempo_ajustado": "06:47",
@@ -382,7 +381,6 @@
     },
     {
       "equipe": "Quarteto Fantástico",
-      "corredor": "Jackson",
       "tempo_corrida": "09:56",
       "burpees_validos": 175,
       "tempo_ajustado": "07:01",
@@ -391,7 +389,6 @@
     },
     {
       "equipe": "Apex",
-      "corredor": "Círio",
       "tempo_corrida": "09:40",
       "burpees_validos": 141,
       "tempo_ajustado": "07:19",
@@ -400,7 +397,6 @@
     },
     {
       "equipe": "Titan",
-      "corredor": "Léo",
       "tempo_corrida": "10:24",
       "burpees_validos": 180,
       "tempo_ajustado": "07:24",
@@ -409,7 +405,6 @@
     },
     {
       "equipe": "Picorelli Team Noite",
-      "corredor": "Ewerton",
       "tempo_corrida": "11:48",
       "burpees_validos": 184,
       "tempo_ajustado": "08:44",
@@ -418,7 +413,6 @@
     },
     {
       "equipe": "Ninguém é de Ferro",
-      "corredor": "Wellington",
       "tempo_corrida": "13:48",
       "burpees_validos": 221,
       "tempo_ajustado": "10:07",
@@ -427,7 +421,6 @@
     },
     {
       "equipe": "Heróis da Resistência",
-      "corredor": "Ricardo",
       "tempo_corrida": "13:44",
       "burpees_validos": 172,
       "tempo_ajustado": "10:52",
@@ -436,7 +429,6 @@
     },
     {
       "equipe": "Tropa 4x4",
-      "corredor": "Fábio",
       "tempo_corrida": "14:10",
       "burpees_validos": 161,
       "tempo_ajustado": "11:29",
@@ -445,7 +437,6 @@
     },
     {
       "equipe": "Alpha",
-      "corredor": "Adriano",
       "tempo_corrida": "13:33",
       "burpees_validos": 114,
       "tempo_ajustado": "11:39",
@@ -454,7 +445,6 @@
     },
     {
       "equipe": "Kbdlo",
-      "corredor": "Alan",
       "tempo_corrida": "15:45",
       "burpees_validos": 203,
       "tempo_ajustado": "12:22",
@@ -463,7 +453,6 @@
     },
     {
       "equipe": "Trio 21+1",
-      "corredor": "Wanderlanne",
       "tempo_corrida": "15:18",
       "burpees_validos": 147,
       "tempo_ajustado": "12:51",
@@ -492,5 +481,6 @@
       "depois": "conduta inadequada durante a prova (contatos_galao_chao 0, motivo_penalidade)",
       "inalterado": "tempo bruto 10:57, penalidade 300 s, tempo ajustado 15:57, 7º lugar, 60 pontos e classificação geral"
     }
-  ]
+  ],
+  "nota_publicacao": "Cópia da auditoria (branch auditoria-prova-guerreiros-2026-12-19, commit 41ae6f7) sem o campo prova4.corredor (nome de atleta, dado pessoal, fora do repositório público). Demais campos idênticos."
 }
