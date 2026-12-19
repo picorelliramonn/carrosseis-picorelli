@@ -19,6 +19,7 @@ const esperado = {
   "slide-04": porCol(A.prova3).map((r) => ({ col: r.colocacao + "º", equipe: r.equipe, tempo: r.tempo, pontos: String(r.pontos) })),
   "slide-05": porCol(A.prova4).map((r) => ({ col: r.colocacao + "º", equipe: r.equipe, tempo_corrida: r.tempo_corrida, burpees: String(r.burpees_validos), tempo_ajustado: r.tempo_ajustado, pontos: String(r.pontos) })),
   "slide-06": porCol(A.classificacao_geral, "posicao").map((r) => ({ col: r.posicao + "º", equipe: r.equipe, p1: String(r.pontos_provas[0]), p2: String(r.pontos_provas[1]), p3: String(r.pontos_provas[2]), p4: String(r.pontos_provas[3]), total: String(r.total) })),
+  "slide-07": porCol(A.classificacao_geral, "posicao").filter((r) => r.posicao <= 3).map((r) => ({ col: r.posicao + "º", equipe: r.equipe, total: String(r.total) })),
   "slide-01": null,
 };
 const capa = { campea: A.classificacao_geral.find((r) => r.posicao === 1).equipe, campea_total: String(A.classificacao_geral.find((r) => r.posicao === 1).total) };
@@ -47,7 +48,7 @@ A.classificacao_geral.forEach((r) => { const x = achar(r.equipe); cmp(r.equipe +
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
   const rel = { data: new Date().toISOString().slice(0, 10), fonte: "dados/resultados-validados.json (auditoria 19/12/2026)", conferencia_cruzada: cruz.length ? cruz : "ok: 0 divergências entre o JSON auditado e a reapuração do placar bruto", slides: {} };
   let falhas = 0;
-  for (const s of ["slide-01", "slide-02", "slide-03", "slide-04", "slide-05", "slide-06"]) {
+  for (const s of ["slide-01", "slide-02", "slide-03", "slide-04", "slide-05", "slide-06", "slide-07"]) {
     await page.goto("file://" + D(`slides/${s}.html`));
     await page.evaluate(() => window.ready);
     await page.evaluate(() => window.seek(0));

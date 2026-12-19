@@ -38,6 +38,12 @@
       "linhas": 11,
       "min_fonte_px": 15,
       "valores_conferidos": 77
+    },
+    "slide-07": {
+      "erros": [],
+      "linhas": 3,
+      "min_fonte_px": 15,
+      "valores_conferidos": 9
     }
   }
 }

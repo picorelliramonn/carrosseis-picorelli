@@ -6,3 +6,7 @@ previews/painel-visual.png
 # MP4 de aprovação (o slide-01 contém a foto): versionar só depois do OK do Ramon.
 *.mp4
 vendor/
+midia/podio-*.jpg
+midia/podio-hero.jpg
+midia/clipes/
+previews/preview-07.png
