@@ -71,3 +71,12 @@ body { position: relative; color: var(--off); font-family: "Inter", sans-serif; 
 .c .v { display: inline-block; transform-origin: 50% 55%; }
 .c.pts .v, .c.total .v { transform-origin: 100% 55%; }
 .c.pos .v { transform-origin: 0% 60%; }
+/* Assinaturas de movimento por prova (repouso: opacidade 0, sem transform; nada disso aparece no quadro 0) */
+.tr .camada { position: absolute; inset: 0; pointer-events: none; }
+.tr .barra { position: absolute; left: 0; top: 0; bottom: 0; width: 120px; background: var(--oliva); opacity: 0; }
+.tr .rastro { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: var(--oliva); opacity: 0; transform-origin: 0 50%; }
+.tr .degrau { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--oliva); opacity: 0; }
+.tab .coluna { position: absolute; top: 0; bottom: 0; background: var(--oliva); opacity: 0; }
+.moldura { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.moldura path { fill: none; stroke: var(--oliva); stroke-width: 3; }
+.pmfx { position: absolute; pointer-events: none; opacity: 0; }

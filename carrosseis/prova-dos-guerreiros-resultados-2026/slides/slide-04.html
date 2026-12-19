@@ -1,6 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
 <link rel="stylesheet" href="pdg.css">
 <script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="../vendor/picorelli-motion-fx-v1.2.js"></script>
 <script src="../dados/resultados.js"></script>
 <script src="pdg.js"></script>
 <title>04 Ascensão dos Guerreiros</title></head><body><script>
@@ -10,11 +12,11 @@ PDG.boot((R) => {
   rows.forEach((r) => { if (rows.filter((o) => o.col === r.col).length > 1) tags[r.equipe] = "Empate"; });
   PDG.cabecalho({ eyebrow: "Prova 3 / Resultado oficial", selo: "MEDIDO", titulo: "Ascensão dos Guerreiros", subTop: 222,
     sub: "Classificação das 11 equipes pelo tempo final.<br>Menor tempo vence a prova." });
-  PDG.tabela({ top: 318, rowH: 66, podio: 3, rows, tags, cols: [
+  PDG.anim.ascensao(PDG.tabela({ top: 318, rowH: 66, podio: 3, rows, tags, cols: [
     { k: "col", label: "Pos.", w: 100, cls: "pos" },
     { k: "equipe", label: "Equipe", cls: "eq" },
     { k: "tempo", label: "Tempo final", w: 200 },
-    { k: "pontos", label: "Pts", w: 140, cls: "pts" } ] });
+    { k: "pontos", label: "Pts", w: 140, cls: "pts" } ] }));
   const emp = rows.filter((r) => tags[r.equipe]);
   if (emp.length) {
     const prox = emp[0].col + emp.length;

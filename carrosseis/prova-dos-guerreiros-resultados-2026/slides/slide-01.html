@@ -1,6 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
 <link rel="stylesheet" href="pdg.css">
 <script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="../vendor/picorelli-motion-fx-v1.2.js"></script>
 <script src="../dados/resultados.js"></script>
 <script src="pdg.js"></script>
 <title>01 Capa</title>
@@ -41,7 +43,7 @@ PDG.boot((R) => {
     const z = PDG.pulso(t, 0, 5.0) * 0.04;
     img.style.transform = z === 0 ? "none" : "scale(" + (1 + z).toFixed(5) + ")";
     PDG.escala(cs, PDG.batida(t, 1.0, 0.5, 0.05) + PDG.batida(t, 3.0, 0.5, 0.05));
-    PDG.escala(camp.querySelector(".pts"), PDG.batida(t, 3.5, 0.5, 0.18));
+    PDG.escala(camp.querySelector(".pts"), PDG.punch(t, 3.5, 0.45, 1.2)); // zoomPunch do motor oficial
   });
 });
 </script></body></html>
