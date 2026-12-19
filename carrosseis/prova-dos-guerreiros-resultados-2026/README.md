@@ -1,3 +1,5 @@
+> **Referência aprovada (2026-12-19):** modelo de Carrossel Vivo para resultados esportivos. Catálogo de efeitos, tabelas, hierarquia e sincronização em `REFERENCIA-CARROSSEL-VIVO-RESULTADOS.md`.
+
 # Prova dos Guerreiros 2026: resultados oficiais (carrossel)
 
 Estrutura editável. Nenhum número é digitado nos slides: todos vêm de `dados/`.

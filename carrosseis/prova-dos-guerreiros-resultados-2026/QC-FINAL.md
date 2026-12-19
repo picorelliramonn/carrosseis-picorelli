@@ -1,6 +1,6 @@
 # QC final: Carrossel Vivo, Prova dos Guerreiros 2026 (versão definitiva)
 
-Status: **versão definitiva, 7 slides, pronta para publicação**. A publicação depende da aprovação final do Ramon e é feita manualmente por ele.
+Status: **versão final aprovada pelo Ramon em 2026-12-19, 7 slides, pronta para publicação**. A publicação é manual, feita pelo Ramon. Esta é a produção de referência de Carrossel Vivo de resultados (ver `REFERENCIA-CARROSSEL-VIVO-RESULTADOS.md`).
 
 Desempate geral **homologado pelo Ramon em 2026-12-19**: melhor colocação na Prova 4.
 - 5º Picorelli Team Noite, 300 pontos (5º na Prova 4).
