@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="pdg.css">
+<script src="../../../slides/engine.js"></script>
+<script src="../dados/resultados.js"></script>
+<script src="pdg.js"></script>
+<title>05 Rei do Endurance</title></head><body><script>
+PDG.boot((R) => {
+  PDG.cabecalho({ eyebrow: "Prova 4 / Resultado oficial", selo: "MEDIDO", titulo: "Rei do Endurance", subTop: 222,
+    sub: "Tempo de corrida menos 1 s por burpee válido = tempo ajustado.<br>Menor tempo ajustado vence a prova." });
+  PDG.tabela({ top: 318, rowH: 66, podio: 3, rows: R.rei_do_endurance, cols: [
+    { k: "col", label: "Pos.", w: 86, cls: "pos" },
+    { k: "equipe", label: "Equipe", cls: "eq" },
+    { k: "tempo_corrida", label: "Corrida", w: 132 },
+    { k: "burpees", label: "Burpees", w: 128 },
+    { k: "tempo_ajustado", label: "Ajustado", w: 146 },
+    { k: "pontos", label: "Pts", w: 112, cls: "pts" } ] });
+  PDG.nota(1100, "Burpees válidos são os contados pela arbitragem. Cada um desconta 1 s do tempo de corrida.");
+});
+</script></body></html>

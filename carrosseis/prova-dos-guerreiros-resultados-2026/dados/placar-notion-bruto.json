@@ -1,0 +1,24 @@
+{
+  "fonte": "Notion / MESA DE APURAÇÃO | PROVA DOS GUERREIROS / PLACAR OFICIAL / 11 EQUIPES",
+  "lido_em": "2026-12-19",
+  "regras": {
+    "pontos_por_colocacao": [100, 95, 90, 85, 80, 70, 60, 50, 40, 30, 20],
+    "empate": "Empate exato compartilha colocação e pontos; a próxima colocação é saltada",
+    "p2_tempo_ajustado": "tempo bruto + 10 s por contato indevido",
+    "p4_tempo_ajustado": "max(0, tempo de corrida em s - burpees válidos)",
+    "desempate_geral": "total de pontos; depois menor tempo ajustado P4; depois menor tempo P1"
+  },
+  "equipes": [
+    {"n": 1,  "equipe": "Heróis da resistência", "p1": "16:32", "p2_bruto": "11:38", "p2_contatos": 0,  "p3": "10:22", "p4_corrida": "13:44", "p4_burpees": 172},
+    {"n": 2,  "equipe": "X4 Performance",        "p1": "12:46", "p2_bruto": "07:41", "p2_contatos": 0,  "p3": "07:42", "p4_corrida": "10:00", "p4_burpees": 193},
+    {"n": 3,  "equipe": "Trio 21+1",             "p1": "18:22", "p2_bruto": "19:19", "p2_contatos": 0,  "p3": "13:21", "p4_corrida": "15:18", "p4_burpees": 147},
+    {"n": 4,  "equipe": "Alpha",                 "p1": "18:45", "p2_bruto": "40:00", "p2_contatos": 5,  "p3": "16:18", "p4_corrida": "13:33", "p4_burpees": 114},
+    {"n": 5,  "equipe": "Apex",                  "p1": "13:06", "p2_bruto": "09:48", "p2_contatos": 0,  "p3": "08:46", "p4_corrida": "09:40", "p4_burpees": 141},
+    {"n": 6,  "equipe": "Ninguém é de ferro",    "p1": "13:05", "p2_bruto": "10:57", "p2_contatos": 30, "p3": "09:12", "p4_corrida": "13:48", "p4_burpees": 221},
+    {"n": 7,  "equipe": "Picorelli team noite",  "p1": "13:33", "p2_bruto": "12:22", "p2_contatos": 0,  "p3": "10:13", "p4_corrida": "11:48", "p4_burpees": 184},
+    {"n": 8,  "equipe": "Titan",                 "p1": "13:03", "p2_bruto": "07:10", "p2_contatos": 0,  "p3": "10:56", "p4_corrida": "10:24", "p4_burpees": 180},
+    {"n": 9,  "equipe": "Tropa 4x4",             "p1": "17:06", "p2_bruto": "19:15", "p2_contatos": 0,  "p3": "11:34", "p4_corrida": "14:10", "p4_burpees": 161},
+    {"n": 10, "equipe": "Quarteto fantástico",   "p1": "12:32", "p2_bruto": "09:09", "p2_contatos": 0,  "p3": "07:42", "p4_corrida": "09:56", "p4_burpees": 175},
+    {"n": 11, "equipe": "Kbdlo",                 "p1": "18:42", "p2_bruto": "20:00", "p2_contatos": 0,  "p3": "14:34", "p4_corrida": "15:45", "p4_burpees": 203}
+  ]
+}

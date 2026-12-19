@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="pdg.css">
+<script src="../../../slides/engine.js"></script>
+<script src="../dados/resultados.js"></script>
+<script src="pdg.js"></script>
+<title>01 Capa</title>
+<style>
+  .foto { position: absolute; left: 0; top: 0; width: 1080px; height: 1230px; overflow: hidden; }
+  .foto img { width: 1080px; height: 1230px; display: block; filter: contrast(1.06) saturate(0.92) brightness(0.94); transform-origin: 50% 30%; }
+  .grad { position: absolute; left: 0; width: 1080px; }
+  .lockup { position: absolute; left: 72px; top: 72px; width: 300px; }
+  .quando { position: absolute; left: 72px; top: 196px; font: 700 19px/1 "Inter"; letter-spacing: 0.2em; color: var(--off); text-transform: uppercase; }
+  .capa-t { position: absolute; left: 72px; top: 812px; font: 400 150px/0.9 "Anton"; text-transform: uppercase; letter-spacing: 0.005em; }
+  .capa-s { position: absolute; left: 72px; top: 1104px; font: 900 46px/1 "IDBlack"; text-transform: uppercase; letter-spacing: 0.01em; }
+  .capa-n { position: absolute; left: 72px; top: 1186px; font: 600 20px/1 "Inter"; letter-spacing: 0.16em; color: var(--off-2); text-transform: uppercase; }
+</style></head><body>
+<div class="foto"><img id="foto" src="../midia/equipe-campea.jpg" alt=""></div>
+<div class="grad" style="top:0;height:330px;background:linear-gradient(180deg,rgba(11,13,10,.78),rgba(11,13,10,0))"></div>
+<div class="grad" style="top:690px;height:660px;background:linear-gradient(180deg,rgba(11,13,10,0) 0%,rgba(11,13,10,.86) 36%,#0B0D0A 70%)"></div>
+<script>
+PDG.boot((R) => {
+  const { el, entra } = PDG;
+  const lk = el("img", "lockup"); lk.src = "../midia/lockup-realizacao.png"; lk.alt = "";
+  document.body.appendChild(entra(lk, 0.0, 0.5, 0, 8));
+  document.body.appendChild(entra(el("div", "quando", "19 dez 2026 / Largo da Penha"), 0.15, 0.5, 0, 8));
+  const t = el("div", "capa-t", "Prova dos<br>Guerreiros"); t.dataset.qc = "titulo";
+  document.body.appendChild(entra(t, 0.3, 0.6, 0, 30));
+  document.body.appendChild(entra(el("div", "capa-s", '<span class="faixa">Resultados oficiais</span>'), 0.55, 0.5, 0, 16));
+  document.body.appendChild(entra(el("div", "capa-n", R.ranking_geral.length + " equipes / 4 provas / 1 placar"), 0.75, 0.5, 0, 10));
+});
+</script></body></html>

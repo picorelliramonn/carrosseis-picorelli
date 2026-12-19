@@ -1,0 +1,43 @@
+{
+  "data": "2026-12-19",
+  "fonte": "Notion / MESA DE APURAÇÃO | PROVA DOS GUERREIROS / PLACAR OFICIAL / 11 EQUIPES",
+  "muse": "PENDENTE: dados/muse-auditado.json não fornecido",
+  "slides": {
+    "slide-01": {
+      "erros": [],
+      "linhas": 0,
+      "min_fonte_px": 15
+    },
+    "slide-02": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 44
+    },
+    "slide-03": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 66
+    },
+    "slide-04": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 44
+    },
+    "slide-05": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 66
+    },
+    "slide-06": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 77
+    }
+  },
+  "nomes_oficiais": "ok"
+}

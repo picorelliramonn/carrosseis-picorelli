@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="pdg.css">
+<script src="../../../slides/engine.js"></script>
+<script src="../dados/resultados.js"></script>
+<script src="pdg.js"></script>
+<title>02 Cerco da Penha</title></head><body><script>
+PDG.boot((R) => {
+  PDG.cabecalho({ eyebrow: "Prova 1 / Resultado oficial", selo: "MEDIDO", titulo: "Cerco da Penha", subTop: 222,
+    sub: "Classificação das 11 equipes pelo tempo final.<br>Menor tempo vence a prova." });
+  PDG.tabela({ top: 318, rowH: 66, podio: 3, rows: R.cerco_da_penha, cols: [
+    { k: "col", label: "Pos.", w: 100, cls: "pos" },
+    { k: "equipe", label: "Equipe", cls: "eq" },
+    { k: "tempo", label: "Tempo final", w: 200 },
+    { k: "pontos", label: "Pts", w: 140, cls: "pts" } ] });
+  PDG.nota(1100, "Pontuação por colocação: 100, 95, 90, 85, 80, 70, 60, 50, 40, 30 e 20 pontos.");
+});
+</script></body></html>

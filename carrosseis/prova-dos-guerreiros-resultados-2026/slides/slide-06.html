@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="pdg.css">
+<script src="../../../slides/engine.js"></script>
+<script src="../dados/resultados.js"></script>
+<script src="pdg.js"></script>
+<title>06 Ranking geral</title></head><body><script>
+PDG.boot((R) => {
+  const rows = R.ranking_geral;
+  PDG.cabecalho({ eyebrow: "Classificação final / Resultado oficial", selo: "MEDIDO", titulo: "Ranking geral", subTop: 222,
+    sub: "Soma dos pontos das quatro provas.<br>Máximo de 400 pontos." });
+  PDG.tabela({ top: 318, rowH: 56, rowHPod: 80, podio: 3, rows, cols: [
+    { k: "col", label: "Pos.", w: 86, cls: "pos" },
+    { k: "equipe", label: "Equipe", cls: "eq" },
+    { k: "p1", label: "P1", w: 82 },
+    { k: "p2", label: "P2", w: 82 },
+    { k: "p3", label: "P3", w: 82 },
+    { k: "p4", label: "P4", w: 82 },
+    { k: "total", label: "Total", w: 136, cls: "total" } ] });
+  let txt = "P1 Cerco da Penha / P2 Caminho dos Gigantes / P3 Ascensão dos Guerreiros / P4 Rei do Endurance.";
+  const emp = rows.filter((r) => rows.some((o) => o !== r && o.total === r.total));
+  if (emp.length) {
+    const p4 = Object.fromEntries(R.rei_do_endurance.map((r) => [r.equipe, r.tempo_ajustado]));
+    txt += "<br><b>Desempate:</b> " + emp.map((r) => PDG.esc(r.equipe) + " (" + p4[r.equipe] + ")").join(" e ") +
+      " somam " + emp[0].total + " pontos; decide o menor tempo ajustado no Rei do Endurance.";
+  }
+  PDG.nota(1064, txt);
+});
+</script></body></html>
