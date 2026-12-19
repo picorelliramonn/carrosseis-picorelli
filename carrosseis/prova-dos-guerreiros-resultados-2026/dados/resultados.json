@@ -9,6 +9,16 @@
   },
   "penalidade_p2": "10 segundos por contato indevido do galão com o chão",
   "alpha_p2": "40:00 por extrapolar tempo geral da prova + 50s de 5 contatos indevidos = 40:50",
+  "historico_correcoes": [
+    {
+      "data": "2026-12-19",
+      "autor": "Ramon",
+      "campo": "prova2 Ninguém é de Ferro: justificativa da penalidade de 300 s",
+      "antes": "30 contatos indevidos do galão com o chão (contatos_galao_chao 30)",
+      "depois": "conduta inadequada durante a prova (contatos_galao_chao 0, motivo_penalidade)",
+      "inalterado": "tempo bruto 10:57, penalidade 300 s, tempo ajustado 15:57, 7º lugar, 60 pontos e classificação geral"
+    }
+  ],
   "cerco_da_penha": [
     {
       "col": 1,
@@ -84,6 +94,8 @@
       "tempo_bruto": "07:10",
       "contatos": 0,
       "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
       "tempo_ajustado": "07:10",
       "pontos": 100
     },
@@ -93,6 +105,8 @@
       "tempo_bruto": "07:41",
       "contatos": 0,
       "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
       "tempo_ajustado": "07:41",
       "pontos": 95
     },
@@ -102,6 +116,8 @@
       "tempo_bruto": "09:09",
       "contatos": 0,
       "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
       "tempo_ajustado": "09:09",
       "pontos": 90
     },
@@ -111,6 +127,8 @@
       "tempo_bruto": "09:48",
       "contatos": 0,
       "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
       "tempo_ajustado": "09:48",
       "pontos": 85
     },
@@ -120,6 +138,8 @@
       "tempo_bruto": "11:38",
       "contatos": 0,
       "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
       "tempo_ajustado": "11:38",
       "pontos": 80
     },
@@ -129,6 +149,8 @@
       "tempo_bruto": "12:22",
       "contatos": 0,
       "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
       "tempo_ajustado": "12:22",
       "pontos": 70
     },
@@ -136,8 +158,10 @@
       "col": 7,
       "equipe": "Ninguém é de Ferro",
       "tempo_bruto": "10:57",
-      "contatos": 30,
+      "contatos": 0,
       "penalidade": "+05:00",
+      "penalidade_segundos": 300,
+      "motivo": "conduta inadequada durante a prova",
       "tempo_ajustado": "15:57",
       "pontos": 60
     },
@@ -147,6 +171,8 @@
       "tempo_bruto": "19:15",
       "contatos": 0,
       "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
       "tempo_ajustado": "19:15",
       "pontos": 50
     },
@@ -156,6 +182,8 @@
       "tempo_bruto": "19:19",
       "contatos": 0,
       "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
       "tempo_ajustado": "19:19",
       "pontos": 40
     },
@@ -165,6 +193,8 @@
       "tempo_bruto": "20:00",
       "contatos": 0,
       "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
       "tempo_ajustado": "20:00",
       "pontos": 30
     },
@@ -174,6 +204,8 @@
       "tempo_bruto": "40:00",
       "contatos": 5,
       "penalidade": "+00:50",
+      "penalidade_segundos": 50,
+      "motivo": "cinco contatos indevidos do galão com o chão",
       "tempo_ajustado": "40:50",
       "pontos": 20
     }

@@ -25,6 +25,8 @@ const esperado = {
 // Desempate homologado: a ordem da tela deve seguir dados/homologacao-desempate.json.
 const H = JSON.parse(fs.readFileSync(D("dados/homologacao-desempate.json"), "utf8"));
 H.ordem_300.forEach((h) => { const g = A.classificacao_geral.find((r) => r.equipe === h.equipe); if (!g || g.posicao !== h.posicao || g.total !== h.total) throw new Error("homologação diverge do JSON auditado: " + h.equipe); });
+// Nota de penalidades do slide 03: motivo e valor de cada equipe penalizada, conforme a fonte auditada.
+const notaP2 = A.prova2.filter((r) => r.penalidade_segundos > 0).map((r) => `${r.equipe}: ${penal(r.penalidade_segundos)} por ${r.motivo_penalidade}.`);
 const capa = { campea: A.classificacao_geral.find((r) => r.posicao === 1).equipe, campea_total: String(A.classificacao_geral.find((r) => r.posicao === 1).total) };
 
 // ---------- (b) conferência cruzada: reapuração das fórmulas da mesa a partir do placar bruto ----------
@@ -32,6 +34,8 @@ const bruto = JSON.parse(fs.readFileSync(D("dados/placar-notion-bruto.json"), "u
 const PTS = bruto.regras.pontos_por_colocacao;
 const seg = (s) => { const [m, x] = s.split(":").map(Number); return m * 60 + x; };
 const mmss = (t) => String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+// O placar bruto do Notion lançou a penalidade de conduta de Ninguém é de Ferro como 30 "contatos" (= 300 s);
+// o tempo em segundos confere com a fonte corrigida (motivo: conduta inadequada).
 const eq = bruto.equipes.map((e) => ({ equipe: e.equipe, p1: seg(e.p1), p2: seg(e.p2_bruto) + 10 * e.p2_contatos, p3: seg(e.p3), p4: Math.max(0, seg(e.p4_corrida) - e.p4_burpees) }));
 const col = (k, x) => 1 + eq.filter((o) => o[k] < x[k]).length;
 eq.forEach((x) => ["p1", "p2", "p3", "p4"].forEach((k) => { x[k + "c"] = col(k, x); x[k + "p"] = PTS[x[k + "c"] - 1]; }));
@@ -86,6 +90,7 @@ A.classificacao_geral.forEach((r) => { const x = achar(r.equipe); cmp(r.equipe +
       }));
       r.valores_conferidos = exp.length * Object.keys(exp[0]).length;
     }
+    if (s === "slide-03") { const nota = await page.evaluate(() => document.querySelector(".nota").innerText.replace(/\s+/g, " ")); notaP2.forEach((x) => { if (!nota.includes(x)) r.erros.push("nota P2 sem: " + x); }); if (/30 contatos|contatos \(\+05:00\)/.test(nota)) r.erros.push("nota P2 com justificativa antiga"); r.valores_conferidos += notaP2.length; }
     if (s === "slide-01") { for (const k of Object.keys(capa)) if (info.capa[k] !== capa[k]) r.erros.push(`capa ${k}: tela="${info.capa[k]}" esperado="${capa[k]}"`); r.valores_conferidos = 2; }
     // texto proibido
     const todo = info.textos.map((t) => t.t).join(" ");

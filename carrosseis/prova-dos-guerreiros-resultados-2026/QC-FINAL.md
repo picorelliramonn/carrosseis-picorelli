@@ -18,8 +18,8 @@ Mesmo autorizadas, as mídias continuam fora do repositório público, porque um
 ## Fonte dos dados
 `dados/resultados-validados.json`, cópia literal da auditoria (branch `auditoria-prova-guerreiros-2026-12-19`, pasta `dados/prova-guerreiros-2026/`). Nenhum número está digitado nos slides.
 - `node qc.js` lê o DOM renderizado e compara cada célula com o JSON auditado.
-  - Resultado: **308 valores conferidos, 0 falhas**.
-  - Por slide: capa 2, P1 44, P2 66, P3 44, P4 66, Ranking 77, Pódio 9.
+  - Resultado: **310 valores conferidos, 0 falhas**.
+  - Por slide: capa 2, P1 44, P2 68 (66 da tabela + 2 motivos de penalidade da nota), P3 44, P4 66, Ranking 77, Pódio 9.
 - Conferência cruzada com a reapuração do placar bruto: 0 divergências.
 - Empate da P3 preservado: X4 Performance e Quarteto Fantástico, 07:42, ambos 1º com 100 pontos. A próxima colocação é o 3º.
 - Empate geral em 300 pontos: tag DESEMPATE nas duas linhas e nota com o critério homologado e a colocação de cada equipe na Prova 4.
@@ -93,3 +93,27 @@ Outras verificações:
 - Auditoria visual dos 7 PNG: margens, cantos livres, sem ponto mediano e sem @, assinatura presente, selo MEDIDO nos resultados.
 - A capa não tem o troféu gigante composto do arquivo original, cortado fora. O troféu que a equipe segura é real.
 - Formato compatível com o feed do Instagram: carrossel 4:5 com vídeo H.264 e AAC, até 60 s por item.
+
+## Correção pós-entrega: slide 03, Caminho dos Gigantes (19/12/2026, pedido do Ramon)
+- **Antes:** a penalidade de +05:00 de Ninguém é de Ferro aparecia como "30 contatos indevidos do galão com o chão".
+- **Depois:** +05:00 por conduta inadequada durante a prova. A Alpha segue com +00:50 por cinco contatos indevidos do galão com o chão.
+- **Nota do slide:** "Penalidades: Ninguém é de Ferro: +05:00 por conduta inadequada durante a prova. / Alpha: +00:50 por cinco contatos indevidos do galão com o chão." A linha antiga sobre os 40:00 de tempo bruto da Alpha saiu, para seguir exatamente o texto pedido.
+- **Sem alteração:** tempos, penalidades em segundos, tempos ajustados, pontos, colocações e classificação geral. O QC confirma isso, sem divergências.
+
+Fonte corrigida com histórico:
+- Branch `auditoria-prova-guerreiros-2026-12-19`, commit 41ae6f7.
+- `resultados-validados.json` passa a ter `motivo_penalidade`, `penalidades_p2` e `historico_correcoes`. Ninguém é de Ferro fica com `contatos_galao_chao` 0.
+- O `relatorio-conferencia.md` ganhou a seção Correções e a `tabelas-provas.md` foi ajustada. O valor anterior continua no git (commit f687458).
+- A cópia em `dados/` deste carrossel é idêntica à corrigida.
+
+O placar bruto do Notion lançou a penalidade como 30 "contatos" (= 300 s). Esse arquivo é um retrato histórico e não foi editado; o tempo em segundos confere.
+
+`qc.js` passou a conferir a nota do slide 03:
+- o motivo e o valor de cada penalidade precisam estar na tela;
+- a justificativa antiga não pode aparecer.
+
+Só o slide 03 foi renderizado de novo, em MP4 e PNG:
+- 180 quadros, últimos 0,8 s idênticos ao quadro 0, -14,2 LUFS, decodificação sem erro;
+- o alvo de precisão (PMFX-46) continua marcando as duas penalidades reais.
+
+Os slides 01, 02 e 04 a 07 não foram tocados.

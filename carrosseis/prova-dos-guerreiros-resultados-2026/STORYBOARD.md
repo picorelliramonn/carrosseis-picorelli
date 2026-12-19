@@ -9,7 +9,7 @@ Status: **prévias PNG + MP4 para aprovação**. Sem merge e sem publicação.
 |---|---|---|---|---|
 | 01 | Capa | O placar saiu | Lockup de realização (tfsports apresenta Porto Saúde / Track&Field Experience); "19 dez 2026 / Largo da Penha"; **PROVA DOS GUERREIROS**; faixa "RESULTADOS OFICIAIS"; "Campeã geral X4 Performance 390 pontos"; "11 equipes / 4 provas" | Foto real da premiação, recortada abaixo da montagem do troféu gigante (a parte artificial ficou de fora). Degradê escuro só na área do texto; rostos livres. |
 | 02 | Cerco da Penha | Prova 1 | Pos., equipe, tempo final, pontos (11 equipes) | Tabela de transmissão; pódio 1º a 3º com faixa oliva; coluna de pontos em verde militar |
-| 03 | Caminho dos Gigantes | Prova 2 | Pos., equipe, tempo bruto, penalidade, tempo ajustado, pontos | Nota com a regra (+10 s por contato) e as duas equipes penalizadas |
+| 03 | Caminho dos Gigantes | Prova 2 | Pos., equipe, tempo bruto, penalidade, tempo ajustado, pontos | Nota com as duas penalidades e o motivo de cada uma: Ninguém é de Ferro +05:00 por conduta inadequada; Alpha +00:50 por cinco contatos do galão com o chão |
 | 04 | Ascensão dos Guerreiros | Prova 3 | Pos., equipe, tempo final, pontos | Selo "EMPATE" nas duas equipes empatadas em 1º; nota de empate oficial (próxima colocação: 3º) |
 | 05 | Rei do Endurance | Prova 4 | Pos., equipe, tempo de corrida, burpees válidos, tempo ajustado, pontos | Nota da regra (cada burpee válido desconta 1 s) |
 | 06 | Ranking geral | Classificação final | Pos., equipe, P1 a P4, total | Pódio destacado com linhas maiores e totais em Anton; selo EMPATE no 5º e 6º (300 pontos) e nota: critério proposto aguarda homologação |

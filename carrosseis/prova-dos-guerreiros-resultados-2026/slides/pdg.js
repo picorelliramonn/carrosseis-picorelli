@@ -188,7 +188,7 @@
         rastro.style.transform = a === 0 ? "none" : `scaleX(${Math.min(1, u / 0.35).toFixed(4)})`;
         escala(L.cells.tempo_ajustado.v, batida(t, t0 + 0.25, 0.4, 0.07));
       });
-      if (L.r.contatos > 0) {
+      if (L.r.penalidade_segundos > 0) {
         depois.push(() => {
           const b = L.cells.penalidade.v.getBoundingClientRect();
           pmfx("PMFX-46", { x: b.left + b.width / 2, y: b.top + b.height / 2, size: 150, t0: t0 + 0.1, dur: 0.9 });

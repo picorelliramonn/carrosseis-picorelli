@@ -13,12 +13,12 @@ PDG.boot((R) => {
     { k: "col", label: "Pos.", w: 86, cls: "pos" },
     { k: "equipe", label: "Equipe", cls: "eq" },
     { k: "tempo_bruto", label: "Bruto", w: 128 },
-    { k: "penalidade", label: "Penal.", w: 124, dim: (v, r) => r.contatos === 0 },
+    { k: "penalidade", label: "Penal.", w: 124, dim: (v, r) => r.penalidade_segundos === 0 },
     { k: "tempo_ajustado", label: "Ajustado", w: 146 },
     { k: "pontos", label: "Pts", w: 112, cls: "pts" } ] }));
-  const pen = R.caminho_dos_gigantes.filter((r) => r.contatos > 0)
-    .map((r) => "<b>" + PDG.esc(r.equipe) + "</b>: " + r.contatos + " contatos (" + r.penalidade + ")").join(" / ");
-  PDG.nota(1078, "Penalidade: " + PDG.esc(R.penalidade_p2) + ". " + pen +
-    ".<br>Alpha: " + PDG.esc(R.alpha_p2.replace(/^40:00 por/, "40:00 de tempo bruto por")) + ".");
+  // Penalidades com o motivo registrado na fonte auditada (correção de 19/12/2026 no histórico do JSON).
+  const pen = R.caminho_dos_gigantes.filter((r) => r.penalidade_segundos > 0)
+    .map((r) => "<b>" + PDG.esc(r.equipe) + ":</b> " + r.penalidade + " por " + PDG.esc(r.motivo) + ".").join("<br>");
+  PDG.nota(1084, "<b>Penalidades:</b><br>" + pen);
 });
 </script></body></html>
