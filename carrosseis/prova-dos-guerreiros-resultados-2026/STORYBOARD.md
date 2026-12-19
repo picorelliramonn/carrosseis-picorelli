@@ -2,15 +2,25 @@
 
 Carrossel de 6 slides em 1080 × 1350 (4:5), com identidade Oliva Fosco (`#0B0D0A`, `#202D11`, `#76823F`, `#E8E9DF`).
 Tipografia: Anton nos títulos de impacto, Inter Display Black/ExtraBold/Bold e Inter.
-Status: **PORTÃO 1 (prévias)**. Aguarda aprovação visual do Ramon. Sem merge e sem publicação.
+Fonte única: `dados/resultados-validados.json` (auditoria de 19/12/2026).
+Status: **prévias PNG + MP4 para aprovação**. Sem merge e sem publicação.
 
 | # | Slide | Mensagem | Conteúdo na tela | Visual |
 |---|---|---|---|---|
-| 01 | Capa | O placar saiu | Lockup de realização (tfsports apresenta Porto Saúde / Track&Field Experience); "19 dez 2026 / Largo da Penha"; **PROVA DOS GUERREIROS**; faixa "RESULTADOS OFICIAIS"; "11 equipes / 4 provas / 1 placar" | Foto real da premiação, recortada abaixo da montagem do troféu gigante (a parte artificial ficou de fora). Degradê escuro só na área do texto; rostos livres. |
+| 01 | Capa | O placar saiu | Lockup de realização (tfsports apresenta Porto Saúde / Track&Field Experience); "19 dez 2026 / Largo da Penha"; **PROVA DOS GUERREIROS**; faixa "RESULTADOS OFICIAIS"; "Campeã geral X4 Performance 390 pontos"; "11 equipes / 4 provas" | Foto real da premiação, recortada abaixo da montagem do troféu gigante (a parte artificial ficou de fora). Degradê escuro só na área do texto; rostos livres. |
 | 02 | Cerco da Penha | Prova 1 | Pos., equipe, tempo final, pontos (11 equipes) | Tabela de transmissão; pódio 1º a 3º com faixa oliva; coluna de pontos em verde militar |
 | 03 | Caminho dos Gigantes | Prova 2 | Pos., equipe, tempo bruto, penalidade, tempo ajustado, pontos | Nota com a regra (+10 s por contato) e as duas equipes penalizadas |
 | 04 | Ascensão dos Guerreiros | Prova 3 | Pos., equipe, tempo final, pontos | Selo "EMPATE" nas duas equipes empatadas em 1º; nota de empate oficial (próxima colocação: 3º) |
 | 05 | Rei do Endurance | Prova 4 | Pos., equipe, tempo de corrida, burpees válidos, tempo ajustado, pontos | Nota da regra (cada burpee válido desconta 1 s) |
-| 06 | Ranking geral | Classificação final | Pos., equipe, P1 a P4, total | Pódio destacado com linhas maiores e totais em Anton; nota do desempate 5º/6º (300 pontos) |
+| 06 | Ranking geral | Classificação final | Pos., equipe, P1 a P4, total | Pódio destacado com linhas maiores e totais em Anton; selo EMPATE no 5º e 6º (300 pontos) e nota: critério proposto aguarda homologação |
 
-Movimento (opcional, se virar vídeo): cada slide segue o contrato `window.seek(t)`; título e linhas entram em cascata e param em repouso aos 2,5 s. As prévias são o quadro final (t = 3 s).
+## Movimento (6 s por slide, 120 BPM, loop)
+
+O quadro 0 já é o estado final, legível. O movimento acontece no meio do loop e volta ao repouso antes de 5,2 s.
+
+| Tempo | Slides 02 a 06 | Capa |
+|---|---|---|
+| 0,0 a 0,5 s | repouso | zoom lento da foto começa (1,00 → 1,04 → 1,00 até 5,0 s) |
+| 0,5 a 3,6 s | varredura oliva linha a linha, do 11º ao 1º (uma a cada 0,25 s), com batida nos pontos | batida da faixa RESULTADOS OFICIAIS em 1,0 s e 3,0 s |
+| 3,5 / 4,0 / 4,5 s | pódio bate na ordem 3º, 2º, 1º (destaque da linha + colocação); empates batem juntos | batida no total da campeã em 3,5 s |
+| 5,2 a 6,0 s | repouso total (idêntico ao quadro 0) | repouso total |

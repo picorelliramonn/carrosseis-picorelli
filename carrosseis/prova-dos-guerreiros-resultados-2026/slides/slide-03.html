@@ -7,15 +7,16 @@
 PDG.boot((R) => {
   PDG.cabecalho({ eyebrow: "Prova 2 / Resultado oficial", selo: "MEDIDO", titulo: "Caminho dos Gigantes", subTop: 222,
     sub: "Tempo bruto + penalidades = tempo ajustado.<br>Menor tempo ajustado vence a prova." });
-  PDG.tabela({ top: 318, rowH: 66, podio: 3, rows: R.caminho_dos_gigantes, cols: [
+  PDG.tabela({ top: 318, rowH: 64, podio: 3, rows: R.caminho_dos_gigantes, cols: [
     { k: "col", label: "Pos.", w: 86, cls: "pos" },
     { k: "equipe", label: "Equipe", cls: "eq" },
     { k: "tempo_bruto", label: "Bruto", w: 128 },
-    { k: "penalidade", label: "Penal.", w: 124, dim: (v, r) => r.contatos === 0, fmt: (v, r) => (r.contatos === 0 ? "0" : v) },
+    { k: "penalidade", label: "Penal.", w: 124, dim: (v, r) => r.contatos === 0 },
     { k: "tempo_ajustado", label: "Ajustado", w: 146 },
     { k: "pontos", label: "Pts", w: 112, cls: "pts" } ] });
   const pen = R.caminho_dos_gigantes.filter((r) => r.contatos > 0)
     .map((r) => "<b>" + PDG.esc(r.equipe) + "</b>: " + r.contatos + " contatos (" + r.penalidade + ")").join(" / ");
-  PDG.nota(1100, "Penalidade: +10 s por contato indevido. " + pen + ".");
+  PDG.nota(1078, "Penalidade: " + PDG.esc(R.penalidade_p2) + ". " + pen +
+    ".<br>Alpha: " + PDG.esc(R.alpha_p2.replace(/^40:00 por/, "40:00 de tempo bruto por")) + ".");
 });
 </script></body></html>

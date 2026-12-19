@@ -63,3 +63,11 @@ body { position: relative; color: var(--off); font-family: "Inter", sans-serif; 
 .th .c.total { font: 700 15px/1 "Inter"; color: var(--off-3); }
 .c.pos .o { font: 700 17px/1 "Inter"; vertical-align: 13px; margin-left: 2px; color: var(--off-2); }
 .th .c.eq { font: 700 15px/1 "Inter"; letter-spacing: 0.16em; color: var(--off-3); }
+/* Carrossel Vivo: varredura sequencial e batida do pódio (repouso: opacidade 0, sem transform) */
+.tr:not(.th) { overflow: hidden; }
+.tr .scan { position: absolute; left: 0; top: 0; bottom: 0; width: 130px; background: var(--oliva); opacity: 0; }
+.tr .flash { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: var(--oliva); opacity: 0; }
+.tr .c { position: relative; }
+.c .v { display: inline-block; transform-origin: 50% 55%; }
+.c.pts .v, .c.total .v { transform-origin: 100% 55%; }
+.c.pos .v { transform-origin: 0% 60%; }

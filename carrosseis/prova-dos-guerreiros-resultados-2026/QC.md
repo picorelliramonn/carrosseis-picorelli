@@ -1,39 +1,41 @@
-# Relatório de QC: Prova dos Guerreiros 2026 / Resultados oficiais
+# Relatório de QC: Prova dos Guerreiros 2026 / Resultados oficiais (Carrossel Vivo)
 
 Data: 2026-12-19. Gerado por `node qc.js` (detalhe em `qc/relatorio-qc.json`).
 
-## 1. Números renderizados x dados
+## 1. Fonte e conferência dos números
 
-- **297 valores** lidos do texto renderizado (DOM após `seek`) e conferidos um a um com uma reapuração independente das fórmulas oficiais do Notion: **0 divergências**.
-- Comparação com o **JSON auditado pelo Muse: PENDENTE: dados/muse-auditado.json não fornecido**. O relatório e o JSON do Muse não estão em `picorelli-digital-studio` nem em `carrosseis-picorelli` (main e branches) nem no Notion. Assim que `dados/muse-auditado.json` for adicionado, o `qc.js` compara automaticamente e falha se houver qualquer diferença.
-- Nomes das equipes: ok (texto idêntico ao placar; a caixa alta é só estilo CSS e o prefixo numérico de inscrição foi omitido).
+- **Fonte única da arte:** `dados/resultados-validados.json`, cópia literal da auditoria (branch `auditoria-prova-guerreiros-2026-12-19`, `dados/prova-guerreiros-2026/`). `dados/converter.py` só formata; não recalcula.
+- **299 valores** lidos do texto renderizado (DOM no quadro 0, que é o estado final do loop) e conferidos um a um com o JSON auditado, com nomes de equipe exatos: **0 divergências**.
+- **Conferência cruzada:** ok: 0 divergências entre o JSON auditado e a reapuração do placar bruto. A reapuração usa as fórmulas da mesa (Notion) sobre o placar bruto e serve só como alerta.
 
 | Slide | Linhas | Valores conferidos | Fonte mínima | Erros |
 |---|---|---|---|---|
-| slide-01 | 0 | 0 | 15 px | 0 |
+| slide-01 | 0 | 2 | 15 px | 0 |
 | slide-02 | 11 | 44 | 15 px | 0 |
 | slide-03 | 11 | 66 | 15 px | 0 |
 | slide-04 | 11 | 44 | 15 px | 0 |
 | slide-05 | 11 | 66 | 15 px | 0 |
 | slide-06 | 11 | 77 | 15 px | 0 |
 
-## 2. Regras aplicadas (fórmulas lidas do Notion)
+## 2. Vídeo (motor oficial `render.js`)
 
-- Pontos por colocação: 100, 95, 90, 85, 80, 70, 60, 50, 40, 30, 20 (máx. 400).
-- Empate exato divide colocação e pontos; a próxima colocação é saltada.
-- Caminho dos Gigantes: tempo ajustado = tempo bruto + 10 s por contato indevido.
-- Rei do Endurance: tempo ajustado = tempo de corrida − 1 s por burpee válido (mínimo 0).
-- Geral: total de pontos; desempate pelo menor tempo ajustado no Rei do Endurance, depois pelo menor tempo do Cerco da Penha.
+| Item | Resultado |
+|---|---|
+| Formato | 6 MP4, 1080 × 1350, 30 fps, H.264 High, yuv420p, 6,000 s cada |
+| Loop | últimos 0,8 s idênticos ao quadro 0 nos 6 slides (checagem do render.js) |
+| Decodificação | `ffmpeg -f null` sem erro nos 6 |
+| Áudio | trilha grave do motor, −14,2 LUFS, pico −1,0 dBFS |
 
-## 3. Pontos de atenção para o Ramon
+## 3. Pontos que dependem de decisão
 
-- **Empate oficial (Ascensão):** X4 Performance e Quarteto fantástico, 07:42, ambos 1º com 100 pontos; Apex é 3º.
-- **Empate em pontos no geral:** Picorelli team noite e Ninguém é de ferro, 300 pontos. Pela fórmula oficial, Picorelli team noite fica em 5º (08:44 contra 10:07 no Rei do Endurance).
-- **Tempos redondos no Caminho dos Gigantes:** Alpha 40:00 bruto (5 contatos) e Kbdlo 20:00. Parecem tempo-limite; confirmar com a arbitragem se devem aparecer assim.
-- **Foto da capa:** a imagem enviada tem uma montagem artificial (troféu gigante no céu). Usei só a parte real (equipe com o troféu e as medalhas). A foto **não está registrada no Media Lab** (`catalogo.json`); registrar com `AUTORIZADO POR RAMON 2026-12-19` antes de publicar. Não identifiquei a equipe na arte.
+- **Empate geral em 300 pontos** (Picorelli Team Noite e Ninguém é de Ferro): o JSON lista 5º e 6º, mas o critério (melhor colocação na Prova 4) está como *proposto, depende homologação organizador*. A arte mantém 5º e 6º do JSON, marca as duas linhas com EMPATE e diz que o critério aguarda homologação. Nada de desempate inventado.
+- **Empate da Prova 3** preservado: X4 Performance e Quarteto Fantástico em 1º com 100 pontos, Apex em 3º. As duas linhas batem juntas na animação.
+- **Alpha, Prova 2:** 40:00 de tempo bruto por extrapolar o tempo geral + 5 contatos (+00:50) = 40:50, como no JSON. Está na nota do slide.
+- **Foto da capa:** a auditoria não localizou foto autorizada no Media Lab. A capa usa a foto dos campeões enviada no chat, só a parte real, sem a montagem do troféu no céu. Ela, o `slide-01.mp4` e as prévias com a foto ficam fora do GitHub (repositório público) até o registro `AUTORIZADO POR RAMON` no Media Lab.
+- **"TEAM":** a assinatura é sempre PICORELLI ASSESSORIA ESPORTIVA; "Picorelli Team Noite" aparece só por ser o nome oficial de uma equipe.
 
 ## 4. Identidade e área segura
 
-- Paleta Oliva Fosco, Anton + Inter Display + Inter. Margens de 72 px respeitadas em todos os textos e no lockup; cantos superior e inferior direitos livres.
-- Sem ponto mediano, sem @, sem numeração de slide, sem imagem gerada por IA. Rodapé "PICORELLI ASSESSORIA ESPORTIVA" sobre linha fina.
-- Selo **MEDIDO** em todos os slides com números.
+- Oliva Fosco (`#0B0D0A`, `#202D11`, `#76823F`, `#E8E9DF`); Anton, Inter Display e Inter.
+- Margens de 72 px respeitadas; cantos direitos livres; sem ponto mediano, sem @, sem numeração de slide, sem IA. Selo MEDIDO nos slides com números.
+- Pódio 1º a 3º destacado em todas as provas (faixa oliva lateral, fundo militar e batida da colocação).
