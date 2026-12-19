@@ -1,0 +1,486 @@
+{
+  "evento": "Prova dos Guerreiros",
+  "data": "2026-12-19",
+  "desempate_geral": {
+    "criterio": "melhor colocação na Prova 4",
+    "status": "proposto, depende homologação organizador",
+    "aplicacao_300": "Picorelli Team Noite P4 5º à frente Ninguém é de Ferro P4 6º"
+  },
+  "penalidade_p2": "10 segundos por contato indevido do galão com o chão",
+  "alpha_p2": "40:00 por extrapolar tempo geral da prova + 50s de 5 contatos indevidos = 40:50",
+  "classificacao_geral": [
+    {
+      "posicao": 1,
+      "equipe": "X4 Performance",
+      "total": 390,
+      "pontos_provas": [
+        95,
+        95,
+        100,
+        100
+      ]
+    },
+    {
+      "posicao": 2,
+      "equipe": "Quarteto Fantástico",
+      "total": 385,
+      "pontos_provas": [
+        100,
+        90,
+        100,
+        95
+      ]
+    },
+    {
+      "posicao": 3,
+      "equipe": "Apex",
+      "total": 345,
+      "pontos_provas": [
+        80,
+        85,
+        90,
+        90
+      ]
+    },
+    {
+      "posicao": 4,
+      "equipe": "Titan",
+      "total": 335,
+      "pontos_provas": [
+        90,
+        100,
+        60,
+        85
+      ]
+    },
+    {
+      "posicao": 5,
+      "equipe": "Picorelli Team Noite",
+      "total": 300,
+      "pontos_provas": [
+        70,
+        70,
+        80,
+        80
+      ]
+    },
+    {
+      "posicao": 6,
+      "equipe": "Ninguém é de Ferro",
+      "total": 300,
+      "pontos_provas": [
+        85,
+        60,
+        85,
+        70
+      ]
+    },
+    {
+      "posicao": 7,
+      "equipe": "Heróis da Resistência",
+      "total": 270,
+      "pontos_provas": [
+        60,
+        80,
+        70,
+        60
+      ]
+    },
+    {
+      "posicao": 8,
+      "equipe": "Tropa 4x4",
+      "total": 200,
+      "pontos_provas": [
+        50,
+        50,
+        50,
+        50
+      ]
+    },
+    {
+      "posicao": 9,
+      "equipe": "Trio 21+1",
+      "total": 140,
+      "pontos_provas": [
+        40,
+        40,
+        40,
+        20
+      ]
+    },
+    {
+      "posicao": 10,
+      "equipe": "Kbdlo",
+      "total": 120,
+      "pontos_provas": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "posicao": 11,
+      "equipe": "Alpha",
+      "total": 100,
+      "pontos_provas": [
+        20,
+        20,
+        20,
+        40
+      ]
+    }
+  ],
+  "prova1": [
+    {
+      "equipe": "Quarteto Fantástico",
+      "tempo": "12:32",
+      "colocacao": 1,
+      "pontos": 100
+    },
+    {
+      "equipe": "X4 Performance",
+      "tempo": "12:46",
+      "colocacao": 2,
+      "pontos": 95
+    },
+    {
+      "equipe": "Titan",
+      "tempo": "13:03",
+      "colocacao": 3,
+      "pontos": 90
+    },
+    {
+      "equipe": "Ninguém é de Ferro",
+      "tempo": "13:05",
+      "colocacao": 4,
+      "pontos": 85
+    },
+    {
+      "equipe": "Apex",
+      "tempo": "13:06",
+      "colocacao": 5,
+      "pontos": 80
+    },
+    {
+      "equipe": "Picorelli Team Noite",
+      "tempo": "13:33",
+      "colocacao": 6,
+      "pontos": 70
+    },
+    {
+      "equipe": "Heróis da Resistência",
+      "tempo": "16:32",
+      "colocacao": 7,
+      "pontos": 60
+    },
+    {
+      "equipe": "Tropa 4x4",
+      "tempo": "17:06",
+      "colocacao": 8,
+      "pontos": 50
+    },
+    {
+      "equipe": "Trio 21+1",
+      "tempo": "18:22",
+      "colocacao": 9,
+      "pontos": 40
+    },
+    {
+      "equipe": "Kbdlo",
+      "tempo": "18:42",
+      "colocacao": 10,
+      "pontos": 30
+    },
+    {
+      "equipe": "Alpha",
+      "tempo": "18:45",
+      "colocacao": 11,
+      "pontos": 20
+    }
+  ],
+  "prova2": [
+    {
+      "equipe": "Titan",
+      "tempo_bruto": "07:10",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 0,
+      "tempo_ajustado": "07:10",
+      "colocacao": 1,
+      "pontos": 100
+    },
+    {
+      "equipe": "X4 Performance",
+      "tempo_bruto": "07:41",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 0,
+      "tempo_ajustado": "07:41",
+      "colocacao": 2,
+      "pontos": 95
+    },
+    {
+      "equipe": "Quarteto Fantástico",
+      "tempo_bruto": "09:09",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 0,
+      "tempo_ajustado": "09:09",
+      "colocacao": 3,
+      "pontos": 90
+    },
+    {
+      "equipe": "Apex",
+      "tempo_bruto": "09:48",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 0,
+      "tempo_ajustado": "09:48",
+      "colocacao": 4,
+      "pontos": 85
+    },
+    {
+      "equipe": "Heróis da Resistência",
+      "tempo_bruto": "11:38",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 0,
+      "tempo_ajustado": "11:38",
+      "colocacao": 5,
+      "pontos": 80
+    },
+    {
+      "equipe": "Picorelli Team Noite",
+      "tempo_bruto": "12:22",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 0,
+      "tempo_ajustado": "12:22",
+      "colocacao": 6,
+      "pontos": 70
+    },
+    {
+      "equipe": "Ninguém é de Ferro",
+      "tempo_bruto": "10:57",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 300,
+      "tempo_ajustado": "15:57",
+      "colocacao": 7,
+      "pontos": 60,
+      "motivo_penalidade": "conduta inadequada durante a prova"
+    },
+    {
+      "equipe": "Tropa 4x4",
+      "tempo_bruto": "19:15",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 0,
+      "tempo_ajustado": "19:15",
+      "colocacao": 8,
+      "pontos": 50
+    },
+    {
+      "equipe": "Trio 21+1",
+      "tempo_bruto": "19:19",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 0,
+      "tempo_ajustado": "19:19",
+      "colocacao": 9,
+      "pontos": 40
+    },
+    {
+      "equipe": "Kbdlo",
+      "tempo_bruto": "20:00",
+      "contatos_galao_chao": 0,
+      "penalidade_segundos": 0,
+      "tempo_ajustado": "20:00",
+      "colocacao": 10,
+      "pontos": 30
+    },
+    {
+      "equipe": "Alpha",
+      "tempo_bruto": "40:00",
+      "contatos_galao_chao": 5,
+      "penalidade_segundos": 50,
+      "tempo_ajustado": "40:50",
+      "colocacao": 11,
+      "pontos": 20,
+      "motivo_penalidade": "cinco contatos indevidos do galão com o chão"
+    }
+  ],
+  "prova3": [
+    {
+      "equipe": "X4 Performance",
+      "tempo": "07:42",
+      "colocacao": 1,
+      "pontos": 100
+    },
+    {
+      "equipe": "Quarteto Fantástico",
+      "tempo": "07:42",
+      "colocacao": 1,
+      "pontos": 100
+    },
+    {
+      "equipe": "Apex",
+      "tempo": "08:46",
+      "colocacao": 3,
+      "pontos": 90
+    },
+    {
+      "equipe": "Ninguém é de Ferro",
+      "tempo": "09:12",
+      "colocacao": 4,
+      "pontos": 85
+    },
+    {
+      "equipe": "Picorelli Team Noite",
+      "tempo": "10:13",
+      "colocacao": 5,
+      "pontos": 80
+    },
+    {
+      "equipe": "Heróis da Resistência",
+      "tempo": "10:22",
+      "colocacao": 6,
+      "pontos": 70
+    },
+    {
+      "equipe": "Titan",
+      "tempo": "10:56",
+      "colocacao": 7,
+      "pontos": 60
+    },
+    {
+      "equipe": "Tropa 4x4",
+      "tempo": "11:34",
+      "colocacao": 8,
+      "pontos": 50
+    },
+    {
+      "equipe": "Trio 21+1",
+      "tempo": "13:21",
+      "colocacao": 9,
+      "pontos": 40
+    },
+    {
+      "equipe": "Kbdlo",
+      "tempo": "14:34",
+      "colocacao": 10,
+      "pontos": 30
+    },
+    {
+      "equipe": "Alpha",
+      "tempo": "16:18",
+      "colocacao": 11,
+      "pontos": 20
+    }
+  ],
+  "prova4": [
+    {
+      "equipe": "X4 Performance",
+      "tempo_corrida": "10:00",
+      "burpees_validos": 193,
+      "tempo_ajustado": "06:47",
+      "colocacao": 1,
+      "pontos": 100
+    },
+    {
+      "equipe": "Quarteto Fantástico",
+      "tempo_corrida": "09:56",
+      "burpees_validos": 175,
+      "tempo_ajustado": "07:01",
+      "colocacao": 2,
+      "pontos": 95
+    },
+    {
+      "equipe": "Apex",
+      "tempo_corrida": "09:40",
+      "burpees_validos": 141,
+      "tempo_ajustado": "07:19",
+      "colocacao": 3,
+      "pontos": 90
+    },
+    {
+      "equipe": "Titan",
+      "tempo_corrida": "10:24",
+      "burpees_validos": 180,
+      "tempo_ajustado": "07:24",
+      "colocacao": 4,
+      "pontos": 85
+    },
+    {
+      "equipe": "Picorelli Team Noite",
+      "tempo_corrida": "11:48",
+      "burpees_validos": 184,
+      "tempo_ajustado": "08:44",
+      "colocacao": 5,
+      "pontos": 80
+    },
+    {
+      "equipe": "Ninguém é de Ferro",
+      "tempo_corrida": "13:48",
+      "burpees_validos": 221,
+      "tempo_ajustado": "10:07",
+      "colocacao": 6,
+      "pontos": 70
+    },
+    {
+      "equipe": "Heróis da Resistência",
+      "tempo_corrida": "13:44",
+      "burpees_validos": 172,
+      "tempo_ajustado": "10:52",
+      "colocacao": 7,
+      "pontos": 60
+    },
+    {
+      "equipe": "Tropa 4x4",
+      "tempo_corrida": "14:10",
+      "burpees_validos": 161,
+      "tempo_ajustado": "11:29",
+      "colocacao": 8,
+      "pontos": 50
+    },
+    {
+      "equipe": "Alpha",
+      "tempo_corrida": "13:33",
+      "burpees_validos": 114,
+      "tempo_ajustado": "11:39",
+      "colocacao": 9,
+      "pontos": 40
+    },
+    {
+      "equipe": "Kbdlo",
+      "tempo_corrida": "15:45",
+      "burpees_validos": 203,
+      "tempo_ajustado": "12:22",
+      "colocacao": 10,
+      "pontos": 30
+    },
+    {
+      "equipe": "Trio 21+1",
+      "tempo_corrida": "15:18",
+      "burpees_validos": 147,
+      "tempo_ajustado": "12:51",
+      "colocacao": 11,
+      "pontos": 20
+    }
+  ],
+  "penalidades_p2": [
+    {
+      "equipe": "Ninguém é de Ferro",
+      "penalidade_segundos": 300,
+      "motivo": "conduta inadequada durante a prova"
+    },
+    {
+      "equipe": "Alpha",
+      "penalidade_segundos": 50,
+      "motivo": "cinco contatos indevidos do galão com o chão"
+    }
+  ],
+  "historico_correcoes": [
+    {
+      "data": "2026-12-19",
+      "autor": "Ramon",
+      "campo": "prova2 Ninguém é de Ferro: justificativa da penalidade de 300 s",
+      "antes": "30 contatos indevidos do galão com o chão (contatos_galao_chao 30)",
+      "depois": "conduta inadequada durante a prova (contatos_galao_chao 0, motivo_penalidade)",
+      "inalterado": "tempo bruto 10:57, penalidade 300 s, tempo ajustado 15:57, 7º lugar, 60 pontos e classificação geral"
+    }
+  ],
+  "nota_publicacao": "Cópia da auditoria (branch auditoria-prova-guerreiros-2026-12-19, commit 41ae6f7) sem o campo prova4.corredor (nome de atleta, dado pessoal, fora do repositório público). Demais campos idênticos."
+}

@@ -1,0 +1,49 @@
+{
+  "data": "2026-12-19",
+  "fonte": "dados/resultados-validados.json (auditoria 19/12/2026)",
+  "conferencia_cruzada": "ok: 0 divergências entre o JSON auditado e a reapuração do placar bruto",
+  "slides": {
+    "slide-01": {
+      "erros": [],
+      "linhas": 0,
+      "min_fonte_px": 15,
+      "valores_conferidos": 2
+    },
+    "slide-02": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 44
+    },
+    "slide-03": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 68
+    },
+    "slide-04": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 44
+    },
+    "slide-05": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 66
+    },
+    "slide-06": {
+      "erros": [],
+      "linhas": 11,
+      "min_fonte_px": 15,
+      "valores_conferidos": 77
+    },
+    "slide-07": {
+      "erros": [],
+      "linhas": 3,
+      "min_fonte_px": 15,
+      "valores_conferidos": 9
+    }
+  }
+}

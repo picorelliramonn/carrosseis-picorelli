@@ -1,0 +1,472 @@
+{
+  "fonte": "dados/resultados-validados.json (auditoria 19/12/2026)",
+  "desempate_geral": {
+    "criterio": "melhor colocação na Prova 4",
+    "status": "homologado",
+    "aplicacao_300": "Picorelli Team Noite P4 5º à frente Ninguém é de Ferro P4 6º",
+    "homologado_por": "Ramon",
+    "data": "2026-12-19"
+  },
+  "penalidade_p2": "10 segundos por contato indevido do galão com o chão",
+  "alpha_p2": "40:00 por extrapolar tempo geral da prova + 50s de 5 contatos indevidos = 40:50",
+  "historico_correcoes": [
+    {
+      "data": "2026-12-19",
+      "autor": "Ramon",
+      "campo": "prova2 Ninguém é de Ferro: justificativa da penalidade de 300 s",
+      "antes": "30 contatos indevidos do galão com o chão (contatos_galao_chao 30)",
+      "depois": "conduta inadequada durante a prova (contatos_galao_chao 0, motivo_penalidade)",
+      "inalterado": "tempo bruto 10:57, penalidade 300 s, tempo ajustado 15:57, 7º lugar, 60 pontos e classificação geral"
+    }
+  ],
+  "cerco_da_penha": [
+    {
+      "col": 1,
+      "equipe": "Quarteto Fantástico",
+      "tempo": "12:32",
+      "pontos": 100
+    },
+    {
+      "col": 2,
+      "equipe": "X4 Performance",
+      "tempo": "12:46",
+      "pontos": 95
+    },
+    {
+      "col": 3,
+      "equipe": "Titan",
+      "tempo": "13:03",
+      "pontos": 90
+    },
+    {
+      "col": 4,
+      "equipe": "Ninguém é de Ferro",
+      "tempo": "13:05",
+      "pontos": 85
+    },
+    {
+      "col": 5,
+      "equipe": "Apex",
+      "tempo": "13:06",
+      "pontos": 80
+    },
+    {
+      "col": 6,
+      "equipe": "Picorelli Team Noite",
+      "tempo": "13:33",
+      "pontos": 70
+    },
+    {
+      "col": 7,
+      "equipe": "Heróis da Resistência",
+      "tempo": "16:32",
+      "pontos": 60
+    },
+    {
+      "col": 8,
+      "equipe": "Tropa 4x4",
+      "tempo": "17:06",
+      "pontos": 50
+    },
+    {
+      "col": 9,
+      "equipe": "Trio 21+1",
+      "tempo": "18:22",
+      "pontos": 40
+    },
+    {
+      "col": 10,
+      "equipe": "Kbdlo",
+      "tempo": "18:42",
+      "pontos": 30
+    },
+    {
+      "col": 11,
+      "equipe": "Alpha",
+      "tempo": "18:45",
+      "pontos": 20
+    }
+  ],
+  "caminho_dos_gigantes": [
+    {
+      "col": 1,
+      "equipe": "Titan",
+      "tempo_bruto": "07:10",
+      "contatos": 0,
+      "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
+      "tempo_ajustado": "07:10",
+      "pontos": 100
+    },
+    {
+      "col": 2,
+      "equipe": "X4 Performance",
+      "tempo_bruto": "07:41",
+      "contatos": 0,
+      "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
+      "tempo_ajustado": "07:41",
+      "pontos": 95
+    },
+    {
+      "col": 3,
+      "equipe": "Quarteto Fantástico",
+      "tempo_bruto": "09:09",
+      "contatos": 0,
+      "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
+      "tempo_ajustado": "09:09",
+      "pontos": 90
+    },
+    {
+      "col": 4,
+      "equipe": "Apex",
+      "tempo_bruto": "09:48",
+      "contatos": 0,
+      "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
+      "tempo_ajustado": "09:48",
+      "pontos": 85
+    },
+    {
+      "col": 5,
+      "equipe": "Heróis da Resistência",
+      "tempo_bruto": "11:38",
+      "contatos": 0,
+      "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
+      "tempo_ajustado": "11:38",
+      "pontos": 80
+    },
+    {
+      "col": 6,
+      "equipe": "Picorelli Team Noite",
+      "tempo_bruto": "12:22",
+      "contatos": 0,
+      "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
+      "tempo_ajustado": "12:22",
+      "pontos": 70
+    },
+    {
+      "col": 7,
+      "equipe": "Ninguém é de Ferro",
+      "tempo_bruto": "10:57",
+      "contatos": 0,
+      "penalidade": "+05:00",
+      "penalidade_segundos": 300,
+      "motivo": "conduta inadequada durante a prova",
+      "tempo_ajustado": "15:57",
+      "pontos": 60
+    },
+    {
+      "col": 8,
+      "equipe": "Tropa 4x4",
+      "tempo_bruto": "19:15",
+      "contatos": 0,
+      "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
+      "tempo_ajustado": "19:15",
+      "pontos": 50
+    },
+    {
+      "col": 9,
+      "equipe": "Trio 21+1",
+      "tempo_bruto": "19:19",
+      "contatos": 0,
+      "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
+      "tempo_ajustado": "19:19",
+      "pontos": 40
+    },
+    {
+      "col": 10,
+      "equipe": "Kbdlo",
+      "tempo_bruto": "20:00",
+      "contatos": 0,
+      "penalidade": "0",
+      "penalidade_segundos": 0,
+      "motivo": "",
+      "tempo_ajustado": "20:00",
+      "pontos": 30
+    },
+    {
+      "col": 11,
+      "equipe": "Alpha",
+      "tempo_bruto": "40:00",
+      "contatos": 5,
+      "penalidade": "+00:50",
+      "penalidade_segundos": 50,
+      "motivo": "cinco contatos indevidos do galão com o chão",
+      "tempo_ajustado": "40:50",
+      "pontos": 20
+    }
+  ],
+  "ascensao_dos_guerreiros": [
+    {
+      "col": 1,
+      "equipe": "X4 Performance",
+      "tempo": "07:42",
+      "pontos": 100
+    },
+    {
+      "col": 1,
+      "equipe": "Quarteto Fantástico",
+      "tempo": "07:42",
+      "pontos": 100
+    },
+    {
+      "col": 3,
+      "equipe": "Apex",
+      "tempo": "08:46",
+      "pontos": 90
+    },
+    {
+      "col": 4,
+      "equipe": "Ninguém é de Ferro",
+      "tempo": "09:12",
+      "pontos": 85
+    },
+    {
+      "col": 5,
+      "equipe": "Picorelli Team Noite",
+      "tempo": "10:13",
+      "pontos": 80
+    },
+    {
+      "col": 6,
+      "equipe": "Heróis da Resistência",
+      "tempo": "10:22",
+      "pontos": 70
+    },
+    {
+      "col": 7,
+      "equipe": "Titan",
+      "tempo": "10:56",
+      "pontos": 60
+    },
+    {
+      "col": 8,
+      "equipe": "Tropa 4x4",
+      "tempo": "11:34",
+      "pontos": 50
+    },
+    {
+      "col": 9,
+      "equipe": "Trio 21+1",
+      "tempo": "13:21",
+      "pontos": 40
+    },
+    {
+      "col": 10,
+      "equipe": "Kbdlo",
+      "tempo": "14:34",
+      "pontos": 30
+    },
+    {
+      "col": 11,
+      "equipe": "Alpha",
+      "tempo": "16:18",
+      "pontos": 20
+    }
+  ],
+  "rei_do_endurance": [
+    {
+      "col": 1,
+      "equipe": "X4 Performance",
+      "tempo_corrida": "10:00",
+      "burpees": 193,
+      "tempo_ajustado": "06:47",
+      "pontos": 100
+    },
+    {
+      "col": 2,
+      "equipe": "Quarteto Fantástico",
+      "tempo_corrida": "09:56",
+      "burpees": 175,
+      "tempo_ajustado": "07:01",
+      "pontos": 95
+    },
+    {
+      "col": 3,
+      "equipe": "Apex",
+      "tempo_corrida": "09:40",
+      "burpees": 141,
+      "tempo_ajustado": "07:19",
+      "pontos": 90
+    },
+    {
+      "col": 4,
+      "equipe": "Titan",
+      "tempo_corrida": "10:24",
+      "burpees": 180,
+      "tempo_ajustado": "07:24",
+      "pontos": 85
+    },
+    {
+      "col": 5,
+      "equipe": "Picorelli Team Noite",
+      "tempo_corrida": "11:48",
+      "burpees": 184,
+      "tempo_ajustado": "08:44",
+      "pontos": 80
+    },
+    {
+      "col": 6,
+      "equipe": "Ninguém é de Ferro",
+      "tempo_corrida": "13:48",
+      "burpees": 221,
+      "tempo_ajustado": "10:07",
+      "pontos": 70
+    },
+    {
+      "col": 7,
+      "equipe": "Heróis da Resistência",
+      "tempo_corrida": "13:44",
+      "burpees": 172,
+      "tempo_ajustado": "10:52",
+      "pontos": 60
+    },
+    {
+      "col": 8,
+      "equipe": "Tropa 4x4",
+      "tempo_corrida": "14:10",
+      "burpees": 161,
+      "tempo_ajustado": "11:29",
+      "pontos": 50
+    },
+    {
+      "col": 9,
+      "equipe": "Alpha",
+      "tempo_corrida": "13:33",
+      "burpees": 114,
+      "tempo_ajustado": "11:39",
+      "pontos": 40
+    },
+    {
+      "col": 10,
+      "equipe": "Kbdlo",
+      "tempo_corrida": "15:45",
+      "burpees": 203,
+      "tempo_ajustado": "12:22",
+      "pontos": 30
+    },
+    {
+      "col": 11,
+      "equipe": "Trio 21+1",
+      "tempo_corrida": "15:18",
+      "burpees": 147,
+      "tempo_ajustado": "12:51",
+      "pontos": 20
+    }
+  ],
+  "ranking_geral": [
+    {
+      "col": 1,
+      "equipe": "X4 Performance",
+      "p1": 95,
+      "p2": 95,
+      "p3": 100,
+      "p4": 100,
+      "total": 390
+    },
+    {
+      "col": 2,
+      "equipe": "Quarteto Fantástico",
+      "p1": 100,
+      "p2": 90,
+      "p3": 100,
+      "p4": 95,
+      "total": 385
+    },
+    {
+      "col": 3,
+      "equipe": "Apex",
+      "p1": 80,
+      "p2": 85,
+      "p3": 90,
+      "p4": 90,
+      "total": 345
+    },
+    {
+      "col": 4,
+      "equipe": "Titan",
+      "p1": 90,
+      "p2": 100,
+      "p3": 60,
+      "p4": 85,
+      "total": 335
+    },
+    {
+      "col": 5,
+      "equipe": "Picorelli Team Noite",
+      "p1": 70,
+      "p2": 70,
+      "p3": 80,
+      "p4": 80,
+      "total": 300
+    },
+    {
+      "col": 6,
+      "equipe": "Ninguém é de Ferro",
+      "p1": 85,
+      "p2": 60,
+      "p3": 85,
+      "p4": 70,
+      "total": 300
+    },
+    {
+      "col": 7,
+      "equipe": "Heróis da Resistência",
+      "p1": 60,
+      "p2": 80,
+      "p3": 70,
+      "p4": 60,
+      "total": 270
+    },
+    {
+      "col": 8,
+      "equipe": "Tropa 4x4",
+      "p1": 50,
+      "p2": 50,
+      "p3": 50,
+      "p4": 50,
+      "total": 200
+    },
+    {
+      "col": 9,
+      "equipe": "Trio 21+1",
+      "p1": 40,
+      "p2": 40,
+      "p3": 40,
+      "p4": 20,
+      "total": 140
+    },
+    {
+      "col": 10,
+      "equipe": "Kbdlo",
+      "p1": 30,
+      "p2": 30,
+      "p3": 30,
+      "p4": 30,
+      "total": 120
+    },
+    {
+      "col": 11,
+      "equipe": "Alpha",
+      "p1": 20,
+      "p2": 20,
+      "p3": 20,
+      "p4": 40,
+      "total": 100
+    }
+  ]
+}

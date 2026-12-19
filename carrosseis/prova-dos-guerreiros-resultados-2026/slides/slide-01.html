@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="pdg.css">
+<script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="../vendor/picorelli-motion-fx-v1.2.js"></script>
+<script src="../dados/resultados.js"></script>
+<script src="pdg.js"></script>
+<title>01 Capa</title>
+<style>
+  .foto { position: absolute; left: 0; top: 0; width: 1080px; height: 1230px; overflow: hidden; }
+  .foto img { width: 1080px; height: 1230px; display: block; filter: contrast(1.06) saturate(0.92) brightness(0.94); transform-origin: 50% 30%; }
+  .grad { position: absolute; left: 0; width: 1080px; }
+  .lockup { position: absolute; left: 72px; top: 72px; width: 300px; }
+  .quando { position: absolute; left: 72px; top: 196px; font: 700 19px/1 "Inter"; letter-spacing: 0.2em; color: var(--off); text-transform: uppercase; }
+  .capa-t { position: absolute; left: 72px; top: 742px; font: 400 150px/0.9 "Anton"; text-transform: uppercase; letter-spacing: 0.005em; }
+  .capa-s { transform-origin: 0 50%; position: absolute; left: 72px; top: 1034px; font: 900 46px/1 "IDBlack"; text-transform: uppercase; letter-spacing: 0.01em; }
+  .capa-c { position: absolute; left: 72px; top: 1112px; font: 800 30px/1 "IDXBold"; text-transform: uppercase; letter-spacing: 0.01em; display: flex; gap: 16px; align-items: baseline; }
+  .capa-c .k { font: 700 17px/1 "Inter"; letter-spacing: 0.18em; color: var(--oliva); }
+  .capa-c .pts { font: 400 34px/1 "Anton"; display: inline-block; transform-origin: 50% 60%; }
+  .capa-n { position: absolute; left: 72px; top: 1168px; font: 600 20px/1 "Inter"; letter-spacing: 0.16em; color: var(--off-2); text-transform: uppercase; }
+</style></head><body>
+<div class="foto"><img id="foto" src="../midia/equipe-campea.jpg" alt=""></div>
+<div class="grad" style="top:0;height:330px;background:linear-gradient(180deg,rgba(11,13,10,.78),rgba(11,13,10,0))"></div>
+<div class="grad" style="top:690px;height:660px;background:linear-gradient(180deg,rgba(11,13,10,0) 0%,rgba(11,13,10,.86) 36%,#0B0D0A 70%)"></div>
+<script>
+PDG.boot((R) => {
+  const { el } = PDG;
+  const lk = el("img", "lockup"); lk.src = "../midia/lockup-realizacao.png"; lk.alt = "";
+  document.body.appendChild(lk);
+  document.body.appendChild(el("div", "quando", "19 dez 2026 / Largo da Penha"));
+  const t = el("div", "capa-t", "Prova dos<br>Guerreiros"); t.dataset.qc = "titulo";
+  document.body.appendChild(t);
+  const faixa = el("span", "faixa", "Resultados oficiais");
+  const cs = el("div", "capa-s"); cs.appendChild(faixa); document.body.appendChild(cs);
+  const c = R.ranking_geral[0];
+  const camp = el("div", "capa-c", '<span class="k">Campeã geral</span><span data-qc="campea">' + PDG.esc(c.equipe) +
+    '</span><span class="pts" data-qc="campea_total">' + c.total + '</span><span class="k">pontos</span>');
+  document.body.appendChild(camp);
+  document.body.appendChild(el("div", "capa-n", R.ranking_geral.length + " equipes / 4 provas"));
+  // Movimento: zoom lento da foto 1,00 → 1,04 → 1,00 (só scale) e batida da faixa em 1,0 s e 3,0 s.
+  const img = document.getElementById("foto");
+  PDG.fx.push((t) => {
+    const z = PDG.pulso(t, 0, 5.0) * 0.04;
+    img.style.transform = z === 0 ? "none" : "scale(" + (1 + z).toFixed(5) + ")";
+    PDG.escala(cs, PDG.batida(t, 1.0, 0.5, 0.05) + PDG.batida(t, 3.0, 0.5, 0.05));
+    PDG.escala(camp.querySelector(".pts"), PDG.punch(t, 3.5, 0.45, 1.2)); // zoomPunch do motor oficial
+  });
+});
+</script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="pdg.css">
+<script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="../vendor/picorelli-motion-fx-v1.2.js"></script>
+<script src="../dados/resultados.js"></script>
+<script src="pdg.js"></script>
+<title>06 Ranking geral</title></head><body><script>
+PDG.boot((R) => {
+  const rows = R.ranking_geral;
+  const tags = {};
+  rows.forEach((r) => { if (rows.some((o) => o !== r && o.total === r.total)) tags[r.equipe] = "Desempate"; });
+  PDG.cabecalho({ eyebrow: "Classificação final / Resultado oficial", selo: "MEDIDO", titulo: "Ranking geral", subTop: 222,
+    sub: "Soma dos pontos das quatro provas.<br>Máximo de 400 pontos." });
+  PDG.anim.geral(PDG.tabela({ top: 318, rowH: 56, rowHPod: 80, podio: 3, rows, tags, cols: [
+    { k: "col", label: "Pos.", w: 86, cls: "pos" },
+    { k: "equipe", label: "Equipe", cls: "eq" },
+    { k: "p1", label: "P1", w: 82 },
+    { k: "p2", label: "P2", w: 82 },
+    { k: "p3", label: "P3", w: 82 },
+    { k: "p4", label: "P4", w: 82 },
+    { k: "total", label: "Total", w: 136, cls: "total" } ] }));
+  let txt = "P1 Cerco da Penha / P2 Caminho dos Gigantes / P3 Ascensão dos Guerreiros / P4 Rei do Endurance.";
+  const emp = rows.filter((r) => tags[r.equipe]);
+  if (emp.length) {
+    const p4 = (e) => R.rei_do_endurance.find((r) => r.equipe === e).col;
+    txt += "<br><b>Desempate homologado (" + PDG.esc(R.desempate_geral.criterio) + "):</b> " +
+      emp.map((r) => PDG.esc(r.equipe) + " fica em " + r.col + "º (" + p4(r.equipe) + "º na Prova 4)").join(" e ") + ", ambas com " + emp[0].total + " pontos.";
+  }
+  PDG.nota(1064, txt);
+});
+</script></body></html>

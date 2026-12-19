@@ -1,0 +1,12 @@
+# Fotos e derivados ainda sem registro de autorização no Media Lab: fora do repositório público até a aprovação.
+midia/original/
+midia/equipe-campea.jpg
+previews/preview-01.png
+previews/painel-visual.png
+# MP4 de aprovação (o slide-01 contém a foto): versionar só depois do OK do Ramon.
+*.mp4
+vendor/
+midia/podio-*.jpg
+midia/podio-hero.jpg
+midia/clipes/
+previews/preview-07.png

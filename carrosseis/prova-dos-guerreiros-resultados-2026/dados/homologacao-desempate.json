@@ -1,0 +1,11 @@
+{
+  "criterio": "melhor colocação na Prova 4",
+  "status": "homologado",
+  "homologado_por": "Ramon",
+  "data": "2026-12-19",
+  "ordem_300": [
+    { "posicao": 5, "equipe": "Picorelli Team Noite", "total": 300 },
+    { "posicao": 6, "equipe": "Ninguém é de Ferro", "total": 300 }
+  ],
+  "observacao": "Registro separado: resultados-validados.json (auditoria) não é editado."
+}

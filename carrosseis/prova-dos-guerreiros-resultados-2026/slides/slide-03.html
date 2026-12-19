@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="pdg.css">
+<script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="../vendor/picorelli-motion-fx-v1.2.js"></script>
+<script src="../dados/resultados.js"></script>
+<script src="pdg.js"></script>
+<title>03 Caminho dos Gigantes</title></head><body><script>
+PDG.boot((R) => {
+  PDG.cabecalho({ eyebrow: "Prova 2 / Resultado oficial", selo: "MEDIDO", titulo: "Caminho dos Gigantes", subTop: 222,
+    sub: "Tempo bruto + penalidades = tempo ajustado.<br>Menor tempo ajustado vence a prova." });
+  PDG.anim.caminho(PDG.tabela({ top: 318, rowH: 64, podio: 3, rows: R.caminho_dos_gigantes, cols: [
+    { k: "col", label: "Pos.", w: 86, cls: "pos" },
+    { k: "equipe", label: "Equipe", cls: "eq" },
+    { k: "tempo_bruto", label: "Bruto", w: 128 },
+    { k: "penalidade", label: "Penal.", w: 124, dim: (v, r) => r.penalidade_segundos === 0 },
+    { k: "tempo_ajustado", label: "Ajustado", w: 146 },
+    { k: "pontos", label: "Pts", w: 112, cls: "pts" } ] }));
+  // Penalidades com o motivo registrado na fonte auditada (correção de 19/12/2026 no histórico do JSON).
+  const pen = R.caminho_dos_gigantes.filter((r) => r.penalidade_segundos > 0)
+    .map((r) => "<b>" + PDG.esc(r.equipe) + ":</b> " + r.penalidade + " por " + PDG.esc(r.motivo) + ".").join("<br>");
+  PDG.nota(1084, "<b>Penalidades:</b><br>" + pen);
+});
+</script></body></html>

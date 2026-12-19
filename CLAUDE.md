@@ -66,6 +66,9 @@ Este repositório é **público** e é um módulo de produção de carrosséis s
 - Os slides reaproveitam o motor por referência (`../../slides/engine.js`, `scene.js`, `base.css`) sem editá-los; ajustes próprios ficam em `carrossel-NN/slides/` (ex.: `c2.css`, `c2.js` com a rota de fundo acima do rodapé e o fluxo do mapa ajustado a slides de 4s).
 - Atalhos: `npm run c2:01` … `npm run c2:all`.
 
+## Modelos de referência
+- **Carrossel Vivo de resultados esportivos** (aprovado em 19/12/2026): `carrosseis/prova-dos-guerreiros-resultados-2026/`. O guia está em `REFERENCIA-CARROSSEL-VIVO-RESULTADOS.md` e cobre o fluxo da fonte auditada ao pacote, a estrutura das tabelas, a hierarquia visual, a sincronização a 120 BPM e o catálogo de efeitos homologados. Para um evento novo, copiar a pasta e trocar os dados e as mídias autorizadas; fotos, vídeos e nomes de atletas ficam fora do git.
+
 ## Editor de Reels (vídeos falados 9:16)
 - Sistema separado em `editor-reels/` — manual completo em `editor-reels/EDITOR.md` (formato 1080x1920, áreas seguras do Reels, jump cuts, melhor tomada, punch-ins, legendas da marca, gancho/cards via Playwright e validação com 3 prints antes do `--final`).
 - Não mexe no Carrossel 1 (raiz) nem em `carrossel-02/`. Vídeos brutos e renders (`entrada/`, `saida/`) ficam fora do git.

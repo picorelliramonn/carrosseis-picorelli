@@ -1,0 +1,84 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="pdg.css">
+<script src="../../../slides/engine.js"></script>
+<script src="../../../motion-reels/prova-dos-guerreiros/_base/efeitos.js"></script>
+<script src="../vendor/picorelli-motion-fx-v1.2.js"></script>
+<script src="../dados/resultados.js"></script>
+<script src="pdg.js"></script>
+<title>07 Pódio geral</title>
+<style>
+  /* Fotos e vídeos reais do evento: AUTORIZADO POR RAMON 2026-12-19. */
+  #heroi { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; }
+  .pre { display: none; }
+  .grad { position: absolute; left: 0; width: 1080px; }
+  .tile { position: absolute; top: 540px; width: 300px; }
+  .tile .ft { width: 300px; height: 186px; overflow: hidden; border-bottom: 4px solid var(--militar); }
+  .tile.t1 .ft { border-bottom-color: var(--oliva); }
+  .tile .ft img { width: 300px; height: 186px; display: block; object-fit: cover; filter: contrast(1.05) saturate(0.9); transform-origin: 50% 40%; }
+  .tile .lin { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
+  .tile .pos { display: inline-block; font: 400 46px/1 "Anton"; transform-origin: 0 60%; }
+  .tile .pos .o { font: 700 18px/1 "Inter"; vertical-align: 22px; margin-left: 2px; color: var(--off-2); }
+  .tile .tot { font: 400 34px/1 "Anton"; color: var(--off); }
+  .tile .tot + span { font: 700 15px/1 "Inter"; letter-spacing: 0.14em; color: var(--off-2); text-transform: uppercase; }
+  .tile .eq { margin-top: 10px; font: 800 22px/1.1 "IDXBold"; text-transform: uppercase; white-space: nowrap; }
+  .frase { position: absolute; left: 72px; top: 868px; font: 400 66px/0.98 "Anton"; text-transform: uppercase; }
+  .frase .faixa { padding: 4px 14px 0; transform-origin: 0 60%; }
+  .texto { position: absolute; left: 72px; top: 1012px; width: 900px; font: 500 21px/1.4 "Inter"; color: var(--off-2); }
+  .eyebrow > span:first-child { color: var(--off); }
+  .lockup { position: absolute; left: 72px; top: 1086px; width: 380px; }
+</style></head><body>
+<canvas id="heroi" width="1080" height="640"></canvas>
+<div class="grad" style="top:0;height:260px;background:linear-gradient(180deg,rgba(11,13,10,.92),rgba(11,13,10,.55) 45%,rgba(11,13,10,0))"></div>
+<div class="grad" style="top:400px;height:240px;background:linear-gradient(180deg,rgba(11,13,10,0),#0B0D0A 92%)"></div>
+<div class="grad" style="top:640px;height:710px;background:#0B0D0A"></div>
+<script>
+PDG.boot((R) => {
+  const { el, esc, fx, pulso, escala, punch, batida } = PDG;
+  const eb = el("div", "eyebrow");
+  eb.appendChild(el("span", "", "Pódio geral / Prova dos Guerreiros 2026"));
+  eb.appendChild(el("span", "selo", "MEDIDO"));
+  document.body.appendChild(eb);
+
+  // Pré-carga: foto de repouso e quadros dos três trechos de vídeo (30 quadros por segundo, 1 s cada).
+  const pre = el("div", "pre"); document.body.appendChild(pre);
+  const img = (src) => { const i = el("img"); i.src = src; i.alt = ""; pre.appendChild(i); return i; };
+  const repouso = img("../midia/podio-hero.jpg");
+  const clipes = ["a", "b", "c"].map((c) => Array.from({ length: 30 }, (_, k) => img(`../midia/clipes/${c}-${String(k + 1).padStart(2, "0")}.jpg`)));
+  const ctx = document.getElementById("heroi").getContext("2d");
+  const desenha = (im, s) => {
+    ctx.save(); ctx.clearRect(0, 0, 1080, 640);
+    if (s) { ctx.translate(540, 260); ctx.scale(1 + s, 1 + s); ctx.translate(-540, -260); }
+    ctx.drawImage(im, -36, 0, 1152, 640);
+    ctx.restore();
+  };
+  // Batidas: 0,5 s esforço / 1,5 s exaustão / 2,5 s equipe; 3,5 s volta a campeã com zoomPunch e o pódio sobe.
+  fx.push((t) => {
+    const j = Math.floor((t - 0.5) / 1.0);
+    if (t >= 0.5 && j >= 0 && j < 3) desenha(clipes[j][Math.min(29, Math.floor(((t - 0.5) - j) * 30))], 0);
+    else desenha(repouso, punch(t, 3.5, 0.5, 1.06));
+  });
+
+  const top3 = R.ranking_geral.filter((r) => r.col <= 3);
+  const xs = { 1: 72, 2: 390, 3: 708 };
+  top3.forEach((r, i) => {
+    const tl = el("div", "tile t" + r.col); tl.style.left = xs[r.col] + "px"; tl.dataset.qcRow = i;
+    const ft = el("div", "ft"); const f = el("img"); f.src = "../midia/podio-" + r.col + ".jpg"; f.alt = ""; ft.appendChild(f);
+    const lin = el("div", "lin");
+    const pos = el("span", "pos", r.col + '<span class="o">º</span>'); pos.dataset.qc = "col";
+    const tot = el("span", "tot", String(r.total)); tot.dataset.qc = "total";
+    lin.append(pos, tot, el("span", "", "pontos"));
+    const eq = el("div", "eq", esc(r.equipe)); eq.dataset.qc = "equipe";
+    tl.append(ft, lin, eq); document.body.appendChild(tl);
+    const tb = 3.5 + (3 - r.col) * 0.5; // 3º, 2º e 1º nas batidas de 3,5 / 4,0 / 4,5 s
+    fx.push((t) => { escala(f, punch(t, tb, 0.45, 1.08)); escala(pos, punch(t, tb, 0.42, 1.22)); });
+  });
+
+  const frase = el("div", "frase", 'Ninguém atravessou<br>o Largo <span class="faixa">sozinho</span>');
+  document.body.appendChild(frase);
+  const fx1 = frase.querySelector(".faixa");
+  fx.push((t) => escala(fx1, batida(t, 1.0, 0.5, 0.05) + batida(t, 2.0, 0.5, 0.05) + batida(t, 3.0, 0.5, 0.05)));
+  document.body.appendChild(el("div", "texto",
+    R.ranking_geral.length + " equipes, 4 provas e cada segundo dividido em equipe. Obrigado a quem correu, a quem torceu e a quem fez a Prova dos Guerreiros acontecer."));
+  const lk = el("img", "lockup"); lk.src = "../midia/lockup-realizacao-alfa.png"; lk.alt = ""; document.body.appendChild(lk);
+});
+</script></body></html>
